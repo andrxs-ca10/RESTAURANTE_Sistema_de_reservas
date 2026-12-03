@@ -1,0 +1,13 @@
+/target/
+/.tools/
+/tmp/
+/.m2/
+.env
+.env.*
+!.env.example
+*.log
+*.local.properties
+/.idea/
+*.iml
+.DS_Store
+/.local-mail/

@@ -1,0 +1,80 @@
+{
+  "fecha_local": "2026-12-02",
+  "zona": "America/Bogota",
+  "java": "25.0.4.1",
+  "maven": "3.9.11",
+  "spring_boot": "4.2.0",
+  "build": "SUCCESS",
+  "aprobadas": 13,
+  "omitidas": 1,
+  "suites": [
+    {
+      "name": "com.lamesa.ArranqueSinBaseDatosTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.086"
+    },
+    {
+      "name": "com.lamesa.MysqlIntegracionTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.001"
+    },
+    {
+      "name": "com.lamesa.repository.EsquemaRepositoryTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.142"
+    },
+    {
+      "name": "com.lamesa.service.ComprobacionBaseDatosTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.108"
+    }
+  ],
+  "http_sin_bd": [
+    {
+      "metodo": "GET",
+      "ruta": "/estado/vivo",
+      "estado": 200,
+      "esperado": 200
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/estado/listo",
+      "estado": 503,
+      "esperado": 503
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/admin/usuarios",
+      "estado": 403,
+      "esperado": 403
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/estado/vivo",
+      "estado": 403,
+      "esperado": 403
+    }
+  ],
+  "mysql_sin_variables": "rechazado con codigo 1",
+  "mysql_real": "NO EJECUTADO",
+  "figma": "ACCESO RECHAZADO",
+  "referencias_verificadas": 12,
+  "jar": {
+    "archivo": "target/la-mesa-0.1.0-SNAPSHOT.jar",
+    "bytes": 33765217,
+    "sha256": "d3cb264b800a8a2ee365a0c56cbbb5ca158a37c0e48da5e93bae45650c54ae34"
+  },
+  "maven_distribucion_sha256": "0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb"
+}

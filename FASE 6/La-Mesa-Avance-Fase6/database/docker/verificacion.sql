@@ -1,0 +1,11 @@
+SELECT VERSION() AS version_servidor, @@session.time_zone AS zona_horaria;
+SELECT TABLE_TYPE, COUNT(*) AS cantidad FROM information_schema.TABLES WHERE TABLE_SCHEMA='reservas_restaurante' GROUP BY TABLE_TYPE;
+SELECT ROUTINE_NAME FROM information_schema.ROUTINES WHERE ROUTINE_SCHEMA='reservas_restaurante' ORDER BY ROUTINE_NAME;
+SELECT TRIGGER_NAME FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA='reservas_restaurante' ORDER BY TRIGGER_NAME;
+SELECT TABLE_NAME,CONSTRAINT_TYPE,COUNT(*) AS cantidad FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA='reservas_restaurante' GROUP BY TABLE_NAME,CONSTRAINT_TYPE ORDER BY TABLE_NAME,CONSTRAINT_TYPE;
+SELECT TABLE_NAME,COLUMN_NAME,COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='reservas_restaurante' AND DATA_TYPE='enum';
+SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,GROUP_CONCAT(COLUMN_NAME ORDER BY SEQ_IN_INDEX) AS columnas FROM information_schema.STATISTICS WHERE TABLE_SCHEMA='reservas_restaurante' GROUP BY TABLE_NAME,INDEX_NAME,NON_UNIQUE ORDER BY TABLE_NAME,INDEX_NAME;
+SELECT r.nombre AS rol,GROUP_CONCAT(p.nombre ORDER BY p.nombre) AS permisos FROM roles r JOIN roles_permisos rp ON rp.id_rol=r.id_rol JOIN permisos p ON p.id_permiso=rp.id_permiso GROUP BY r.id_rol,r.nombre;
+SELECT (SELECT COUNT(*) FROM usuarios) AS usuarios,(SELECT COUNT(*) FROM mesas) AS mesas,(SELECT COUNT(*) FROM reservas) AS reservas,(SELECT COUNT(*) FROM registros_cambio) AS auditorias;
+SELECT COUNT(*) AS reservas_huerfanas FROM reservas r LEFT JOIN usuarios u ON u.id_usuario=r.id_cliente LEFT JOIN mesas m ON m.id_mesa=r.id_mesa WHERE u.id_usuario IS NULL OR m.id_mesa IS NULL;
+SHOW GRANTS FOR 'la_mesa_app'@'%';
