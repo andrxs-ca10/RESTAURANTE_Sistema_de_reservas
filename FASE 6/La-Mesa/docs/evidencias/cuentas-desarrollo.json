@@ -1,0 +1,17 @@
+[
+  {
+    "cuenta": "admin@restaurante.test",
+    "panel": "/admin",
+    "resultado": "APROBADO"
+  },
+  {
+    "cuenta": "recepcion@restaurante.test",
+    "panel": "/recepcion",
+    "resultado": "APROBADO"
+  },
+  {
+    "cuenta": "ana.torres@correo.test",
+    "panel": "/cliente",
+    "resultado": "APROBADO"
+  }
+]

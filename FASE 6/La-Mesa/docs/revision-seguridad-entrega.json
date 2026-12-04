@@ -1,0 +1,31 @@
+{
+  "resultado": "APROBADA",
+  "fecha": "2026-12-02",
+  "zona": "America/Bogota",
+  "archivos_incluidos": 140,
+  "env_example_revisado": true,
+  "env_real_incluido": false,
+  "env_original_conservado": true,
+  "secretos_reales_detectados": 0,
+  "referencias_originales_verificadas": 12,
+  "archivos_pdf_revisados": 5,
+  "archivos_docx_revisados": 4,
+  "imagenes_revisadas_visualmente": 7,
+  "hallazgos": 0,
+  "exclusiones": [
+    ".env",
+    "credenciales y secretos reales",
+    ".local-mail/",
+    "correos y códigos recibidos",
+    "logs",
+    "target/",
+    ".git/",
+    "tmp/",
+    ".m2/",
+    ".tools/",
+    ".vscode/",
+    "volúmenes y copias de bases privadas"
+  ],
+  "alcance": "Comparación con secretos locales sin revelarlos, patrones de claves/tokens/URLs, extracción de texto PDF/DOCX, referencias originales verificadas e imágenes revisadas. No sustituye auditoría de vulnerabilidades del software.",
+  "reproduccion": "scripts/preparar-entorno.ps1 genera claves nuevas en el equipo receptor; el ZIP no incluye claves del autor."
+}

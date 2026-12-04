@@ -1,0 +1,32 @@
+# Contexto mínimo: solo los archivos necesarios para compilar.
+**
+!Dockerfile
+!.dockerignore
+!pom.xml
+!mvnw
+!.mvn/
+!.mvn/wrapper/
+!.mvn/wrapper/maven-wrapper.properties
+!src/
+!src/**
+
+# Mantener excluidos secretos/temporales incluso dentro de src.
+**/.env
+**/.env.*
+**/*.local.properties
+**/*.log
+**/*.eml
+**/*.msg
+**/*.pid
+**/*.tmp
+**/*.bak
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.jks
+**/target/**
+**/.git/**
+**/.local-mail/**
+**/node_modules/**
+**/__pycache__/**
