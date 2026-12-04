@@ -1,0 +1,74 @@
+name: la-mesa
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql:8.4}
+    container_name: la-mesa-mysql
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MYSQL_HOST_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configurar .env privado}
+      MYSQL_APP_USER: ${MYSQL_APP_USER:-la_mesa_app}
+      MYSQL_APP_PASSWORD: ${MYSQL_APP_PASSWORD:?Configurar .env privado}
+      TZ: America/Bogota
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--default-time-zone=-05:00", "--log-error-verbosity=2"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/original/fase4_reservas_restaurante_mysql_corregido.sql:/docker-entrypoint-initdb.d/10-original.sql:ro
+      - ./database/docker/90-usuario-app.sh:/docker-entrypoint-initdb.d/90-usuario-app.sh:ro
+      - ./database/migrations/V001__recuperacion_acceso.sql:/docker-entrypoint-initdb.d/95-recuperacion.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_APP_PASSWORD\" mysql --protocol=TCP -h127.0.0.1 -u\"$$MYSQL_APP_USER\" --database=reservas_restaurante --batch --skip-column-names -e 'SELECT COUNT(*) FROM roles' | grep -qx 3"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 40s
+  app:
+    image: la-mesa-app:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: la-mesa-app
+    restart: unless-stopped
+    init: true
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8081}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql,dev
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      DB_URL: jdbc:mysql://mysql:3306/reservas_restaurante?connectionTimeZone=America/Bogota&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8
+      DB_USER: ${DB_USER:-la_mesa_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Configurar .env privado}
+      RECOVERY_SECRET: ${RECOVERY_SECRET:?Configurar secreto IAM existente}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+      DEMO_ACCOUNTS_ENABLED: ${DEMO_ACCOUNTS_ENABLED:-false}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      DEMO_RECEPCION_PASSWORD: ${DEMO_RECEPCION_PASSWORD:-}
+      DEMO_CLIENTE_PASSWORD: ${DEMO_CLIENTE_PASSWORD:-}
+      MAIL_MODE: ${MAIL_MODE:-local}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@lamesa.local}
+      SMTP_AUTH: ${SMTP_AUTH:-true}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      TZ: America/Bogota
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - app-mail-data:/app/.local-mail
+volumes:
+  mysql-data:
+    name: la-mesa-mysql-data
+  app-mail-data:
+    name: la-mesa-app-mail-data

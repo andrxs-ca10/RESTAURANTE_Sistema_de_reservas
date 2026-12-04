@@ -1,0 +1,5 @@
+# Conservar los finales CRLF existentes sin reescribir las fuentes.
+* whitespace=cr-at-eol,-blank-at-eof
+# Los espacios finales en Markdown pueden representar saltos de línea.
+*.md whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+*.MD whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
