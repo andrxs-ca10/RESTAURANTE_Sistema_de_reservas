@@ -1,0 +1,149 @@
+# Inventario actualizado de etapas 2 y 3
+
+Se conservó el proyecto inicial y se extendió. Los doce archivos académicos y la copia SQL original siguen intactos. No hubo commits ni push.
+
+Nuevos grupos: Compose de desarrollo/pruebas; inicialización y diagnóstico Docker; V001; configuración/filtros/principal IAM; repositorio de identidad; servicios de registro, seguridad, recuperación, permisos, sesiones y auditoría; DTO/validadores; controladores/vistas; CSS/JS y logo renderizado del PDF; pruebas JDBC/MockMvc y navegador; manuales/evidencia.
+
+Modificados: configuración de arranque/esquema para privilegios mínimos y perfiles, SeguridadConfig exclusiva de diagnóstico, .env.example/.gitignore y documentación existente. .env se creó con secretos locales y se mantiene excluido; no se lista como fuente versionable. .local-mail también se excluye. El pom y Wrapper conservan la plataforma de etapa 1, sin dependencias IAM adicionales.
+
+El backend de desarrollo queda en segundo plano con control mediante scripts/detener-app.ps1. El entorno de pruebas conserva sus volúmenes; no es información operativa del portal.
+
+## Archivos conservados como fuentes y evidencia
+
+- `.env.example`
+- `.gitignore`
+- `.mvn/wrapper/maven-wrapper.properties`
+- `README.md`
+- `compose.pruebas.yaml`
+- `compose.yaml`
+- `database/docker/90-usuario-app.sh`
+- `database/docker/verificacion.sql`
+- `database/migrations/README.md`
+- `database/migrations/V001__recuperacion_acceso.sql`
+- `database/original/fase4_reservas_restaurante_mysql_corregido.sql`
+- `docs/analisis-fuentes.md`
+- `docs/arquitectura.md`
+- `docs/base-de-datos.md`
+- `docs/docker.md`
+- `docs/evidencias/cuentas-desarrollo.json`
+- `docs/evidencias/etapas-1-2.json`
+- `docs/evidencias/etapas-2-3.json`
+- `docs/evidencias/secretos.json`
+- `docs/evidencias/ui/codigo-390.png`
+- `docs/evidencias/ui/inicio-390.png`
+- `docs/evidencias/ui/listo-390.png`
+- `docs/evidencias/ui/login-1440.png`
+- `docs/evidencias/ui/nueva-390.png`
+- `docs/evidencias/ui/registro-390.png`
+- `docs/iam.md`
+- `docs/informe-etapas-2-3.md`
+- `docs/inventario-entrega.md`
+- `docs/plan-desarrollo.md`
+- `docs/pruebas-etapa1-historico.md`
+- `docs/pruebas.md`
+- `docs/referencias-manifiesto.json`
+- `docs/seguridad.md`
+- `docs/trazabilidad.md`
+- `mvnw`
+- `mvnw.cmd`
+- `pom.xml`
+- `reference-tree.json`
+- `reference/FASE 1/Sistema_reserva_restaurante_Fase1.docx`
+- `reference/FASE 1/Sistema_reserva_restaurante_Fase1.pdf`
+- `reference/FASE 2/Sistema_reservas_restaurante_Fase_2 .docx`
+- `reference/FASE 2/Sistema_reservas_restaurante_Fase_2 .pdf`
+- `reference/FASE 3/FASE-3-DIAGRAMA.docx`
+- `reference/FASE 3/FASE-3-DIAGRAMA.pdf`
+- `reference/FASE 4/Fase_4_con_diagramas_correccion.docx`
+- `reference/FASE 4/Fase_4_con_diagramas_correccion.pdf`
+- `reference/FASE 4/fase4_reservas_restaurante_mysql_corregido.sql`
+- `reference/FASE 5/Documentacion_Fase_5_Corregida_La_Mesa_Desktop_Mobile_Tablet.pdf`
+- `reference/FASE 5/README.MD`
+- `reference/README.md`
+- `scripts/detener-app.ps1`
+- `scripts/detener-bd.ps1`
+- `scripts/ejecutar-local.ps1`
+- `scripts/entorno.ps1`
+- `scripts/iniciar-app.ps1`
+- `scripts/iniciar-bd.ps1`
+- `scripts/migrar-bd.ps1`
+- `scripts/probar.ps1`
+- `scripts/pruebas-ui.cjs`
+- `scripts/verificar-bd.ps1`
+- `scripts/verificar-referencias.ps1`
+- `src/main/java/com/lamesa/LaMesaApplication.java`
+- `src/main/java/com/lamesa/config/CorreoConfig.java`
+- `src/main/java/com/lamesa/config/CuentasDesarrollo.java`
+- `src/main/java/com/lamesa/config/TiempoConfig.java`
+- `src/main/java/com/lamesa/controller/AuthController.java`
+- `src/main/java/com/lamesa/controller/ErroresController.java`
+- `src/main/java/com/lamesa/controller/EstadoController.java`
+- `src/main/java/com/lamesa/controller/PortalController.java`
+- `src/main/java/com/lamesa/dto/ClaveForm.java`
+- `src/main/java/com/lamesa/dto/PerfilForm.java`
+- `src/main/java/com/lamesa/dto/RegistroForm.java`
+- `src/main/java/com/lamesa/dto/package-info.java`
+- `src/main/java/com/lamesa/exception/DatoDuplicadoException.java`
+- `src/main/java/com/lamesa/exception/ErroresAdvice.java`
+- `src/main/java/com/lamesa/exception/package-info.java`
+- `src/main/java/com/lamesa/model/Cuenta.java`
+- `src/main/java/com/lamesa/model/package-info.java`
+- `src/main/java/com/lamesa/repository/EsquemaRepository.java`
+- `src/main/java/com/lamesa/repository/UsuarioRepository.java`
+- `src/main/java/com/lamesa/security/IamConfig.java`
+- `src/main/java/com/lamesa/security/SeguridadConfig.java`
+- `src/main/java/com/lamesa/security/UsuarioAutenticado.java`
+- `src/main/java/com/lamesa/security/UsuariosDetailsService.java`
+- `src/main/java/com/lamesa/security/VigenciaSesionFilter.java`
+- `src/main/java/com/lamesa/service/AuditService.java`
+- `src/main/java/com/lamesa/service/AuthService.java`
+- `src/main/java/com/lamesa/service/ComprobacionBaseDatos.java`
+- `src/main/java/com/lamesa/service/CorreoRecuperacionService.java`
+- `src/main/java/com/lamesa/service/PermisosService.java`
+- `src/main/java/com/lamesa/service/RecuperacionService.java`
+- `src/main/java/com/lamesa/service/SeguridadCuentaService.java`
+- `src/main/java/com/lamesa/service/SesionesService.java`
+- `src/main/java/com/lamesa/validation/PoliticaContrasena.java`
+- `src/main/java/com/lamesa/validation/package-info.java`
+- `src/main/resources/application-dev.properties`
+- `src/main/resources/application-mysql.properties`
+- `src/main/resources/application-prod.properties`
+- `src/main/resources/application-sin-bd.properties`
+- `src/main/resources/application.properties`
+- `src/main/resources/database/contrato-esquema.properties`
+- `src/main/resources/static/css/.gitkeep`
+- `src/main/resources/static/css/la-mesa.css`
+- `src/main/resources/static/img/.gitkeep`
+- `src/main/resources/static/img/logo-pdf.png`
+- `src/main/resources/static/js/.gitkeep`
+- `src/main/resources/static/js/iam.js`
+- `src/main/resources/templates/admin/.gitkeep`
+- `src/main/resources/templates/admin/auditoria.html`
+- `src/main/resources/templates/admin/permisos.html`
+- `src/main/resources/templates/admin/usuarios.html`
+- `src/main/resources/templates/auth/.gitkeep`
+- `src/main/resources/templates/auth/codigo.html`
+- `src/main/resources/templates/auth/listo.html`
+- `src/main/resources/templates/auth/login.html`
+- `src/main/resources/templates/auth/nueva.html`
+- `src/main/resources/templates/auth/panel.html`
+- `src/main/resources/templates/auth/perfil.html`
+- `src/main/resources/templates/auth/recuperar.html`
+- `src/main/resources/templates/auth/registro.html`
+- `src/main/resources/templates/cliente/.gitkeep`
+- `src/main/resources/templates/error/.gitkeep`
+- `src/main/resources/templates/error/403.html`
+- `src/main/resources/templates/error/404.html`
+- `src/main/resources/templates/error/general.html`
+- `src/main/resources/templates/fragments/.gitkeep`
+- `src/main/resources/templates/fragments/iam.html`
+- `src/main/resources/templates/public/.gitkeep`
+- `src/main/resources/templates/public/inicio.html`
+- `src/main/resources/templates/recepcion/.gitkeep`
+- `src/test/java/com/lamesa/ArranqueSinBaseDatosTest.java`
+- `src/test/java/com/lamesa/IamMysqlTest.java`
+- `src/test/java/com/lamesa/MysqlIntegracionTest.java`
+- `src/test/java/com/lamesa/PoliticaContrasenaTest.java`
+- `src/test/java/com/lamesa/ReglasMysqlTest.java`
+- `src/test/java/com/lamesa/repository/EsquemaRepositoryTest.java`
+- `src/test/java/com/lamesa/service/ComprobacionBaseDatosTest.java`

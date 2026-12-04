@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:fragment="head(titulo)">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${titulo}+' · La Mesa'">La Mesa</title>
+<link rel="stylesheet" th:href="@{/css/la-mesa.css}"><script defer th:src="@{/js/iam.js}"></script></head><body>
+<a th:fragment="marca" class="marca" th:href="@{/}"><img th:src="@{/img/logo-pdf.png}" width="28" height="28" alt=""><span>La Mesa</span></a>
+<aside th:fragment="lateral(titulo,tipo)" class="lateral"><a th:replace="~{fragments/iam :: marca}"></a><div class="promesa"><h1 th:text="${titulo}">Tu mesa, a tu hora.</h1>
+<ul th:if="${tipo != 'recuperar'}"><li>Consulta mesas libres por fecha, horario y número de personas.</li><li>Recibe un código único para cada reserva.</li><li>Modifica o cancela tu reserva cuando lo necesites.</li></ul>
+<p th:if="${tipo == 'recuperar'}">Por seguridad, el código de verificación es temporal y no indicamos si un correo está registrado.</p></div><small>Sistema de Reservas de Restaurante · Proyecto académico</small></aside>
+<header th:fragment="movil(titulo)" class="cabecera-movil"><a th:href="@{/}" aria-label="Volver al inicio">‹</a><strong th:text="${titulo}"></strong></header>
+<div th:fragment="politica" class="politica"><div class="fuerza"><meter min="0" max="5" low="2" high="4" optimum="5" value="0" aria-label="Fortaleza de contraseña"></meter><span data-fuerza aria-live="polite">Seguridad: por completar</span></div>
+<ul class="requisitos" aria-label="Requisitos de contraseña"><li data-regla="longitud">Mínimo 8 caracteres</li><li data-regla="mayuscula">Una letra mayúscula</li><li data-regla="minuscula">Una letra minúscula</li><li data-regla="numero">Un número</li><li data-regla="simbolo">Un símbolo</li></ul><small>Máximo 72 bytes UTF-8.</small></div>
+<ol th:fragment="pasos(actual)" class="pasos" aria-label="Pasos de recuperación"><li th:classappend="${actual == 1}?'actual'"><b>1</b><span>Solicitar</span></li><li th:classappend="${actual == 2}?'actual'"><b>2</b><span>Verificar código</span></li><li th:classappend="${actual == 3}?'actual'"><b>3</b><span>Nueva contraseña</span></li><li th:classappend="${actual == 4}?'actual'"><b>4</b><span>Listo</span></li></ol>
+<header th:fragment="navegacion" class="navegacion"><a th:replace="~{fragments/iam :: marca}"></a><nav aria-label="Navegación principal"><a th:href="@{/panel}">Mi portal</a><form th:action="@{/logout}" method="post"><button class="secundario">Cerrar sesión</button></form></nav></header>
+</body></html>
