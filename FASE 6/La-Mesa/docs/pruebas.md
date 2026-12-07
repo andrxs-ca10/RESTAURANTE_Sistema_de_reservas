@@ -49,7 +49,7 @@ El script de navegador es scripts/pruebas-ui.cjs. Requiere Playwright instalado 
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/iniciar-app.ps1 -Pruebas -EnSegundoPlano
-$env:PLAYWRIGHT_MODULE = 'C:\Users\PC\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+$env:PLAYWRIGHT_MODULE = (Read-Host 'Ruta absoluta al modulo playwright instalado como herramienta externa')
 node scripts/pruebas-ui.cjs
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/detener-app.ps1 -Pruebas
 ```

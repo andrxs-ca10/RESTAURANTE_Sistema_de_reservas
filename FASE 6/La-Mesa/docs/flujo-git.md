@@ -1,12 +1,12 @@
-# Git y GitHub para el avance La Mesa
+# Git y GitHub — La Mesa
 
-## Línea base y ramas
+La línea base ya publicada mediante PR#3/#4 conserva las fases anteriores y el historial; no repetir su importación ni fabricar aportes retrospectivos.
 
-Repositorio oficial: https://github.com/andrxs-ca10/RESTAURANTE_Sistema_de_reservas
+## Referencia operativa única
 
-La importación conserva el historial y las fases anteriores. La base inspeccionada de `main` es `09aa11c282933bd9fd146f31b523a9f75819e779`. Al preparar esta copia no existía `dev` remota; se creó localmente desde `origin/main` y después se creó `chore/linea-base-fase6` desde `dev`. No se realizaron commits, push ni merges durante la preparación. Los cambios de importación quedan en el índice para revisión; no pertenecen aún a un commit de la rama.
+Los comandos de clonado, identidad, ramas, staging limitado a la tarea, commits, actualización, conflictos, dependencias B03/B04, revisión y publicación están en la [guía colaborativa](colaboracion/Guia-Trabajo-Colaborativo-La-Mesa.md). Las [responsabilidades, criterios y ramas asignadas](colaboracion/Matriz-Propiedad-Archivos-La-Mesa.md) y los [contratos técnicos](colaboracion/Contratos-Tecnicos-La-Mesa.md) completan esa referencia.
 
-La rama técnica se integra por PR `chore/linea-base-fase6 → dev`. Después de revisar y validar `dev`, se abre otro PR `dev → main`. Las historias siguientes parten de `dev` con la línea base ya integrada y siguen `hu-x_descripcion → dev → main`. No crear ramas de historias para aparentar aportes anteriores ni dividir artificialmente esta importación.
+Flujo: hu-x_descripcion → dev → main. Las HU se integran progresivamente en dev mediante PR aprobado por otro integrante, con revisiones distribuidas y Merge commits. main conserva la línea base hasta un único PR final de todas las funcionalidades terminadas, integradas, probadas y documentadas; solo una entrega parcial solicitada por el instructor permite adelantar una publicación. Cada autor conserva sus correcciones y coordina los conflictos relacionados con su módulo.
 
 ## Historias oficiales y propuesta de nombres
 
@@ -29,75 +29,6 @@ Fuentes primarias conservadas: [Fase 1](../../../FASE%201/Sistema_reserva_restau
 
 Estas doce ramas son una propuesta y no se crearon. La existencia de una HU en el documento no indica que esté terminada. IAM, registro y perfil ya forman parte del avance; cualquier rama posterior de esas HU debe contener trabajo nuevo y verificable. La recuperación RF-20 no tiene HU independiente en la matriz oficial: no se inventa HU-13. Los puntos/prioridades y algunas dependencias cambian entre las fases 1 y 2; no se alteraron los originales ni se trasladaron esas diferencias a nuevas numeraciones.
 
-## Publicar la línea base preparada: ejecutar después de revisar
+## Privacidad y alcance
 
-Estos comandos son para el propietario que publicará el avance; no se ejecutaron durante la preparación. Ejecutarlos en el clon independiente, nunca en la carpeta original que hereda el Git del perfil de Windows.
-
-```powershell
-Set-Location 'C:\Users\Public\Documents\La-Mesa-GitHub\RESTAURANTE_Sistema_de_reservas'
-git branch --show-current
-git status --short
-git diff --cached --check
-git diff --cached --stat
-git config --get user.name
-git config --get user.email
-```
-
-La rama debe ser `chore/linea-base-fase6`. Cada persona configura su identidad real si falta o es incorrecta; no usar identidades de otros integrantes. Revisar el diff preparado y la revisión de seguridad. Antes de publicar, actualizar las referencias sin cambiar archivos:
-
-```powershell
-git fetch origin
-git log -1 --oneline origin/main
-git ls-remote --heads origin dev chore/linea-base-fase6
-```
-
-Si `main` cambió desde la base indicada o alguien ya publicó alguna de esas ramas, coordinar y revisar la divergencia antes de continuar. No sobrescribir con force push. Si las referencias siguen siendo las inspeccionadas:
-
-```powershell
-git commit -m "chore: incorporar linea base del avance fase 6"
-git push --set-upstream origin dev
-git push --set-upstream origin chore/linea-base-fase6
-```
-
-El primer push publica `dev` en el commit base de `main`. El segundo publica el commit real de importación. No se publica directamente a `main`.
-
-## Pull Requests de incorporación y entrega
-
-1. En GitHub abrir Pull requests → New pull request. Seleccionar **base: dev** y **compare: chore/linea-base-fase6**.
-2. Título sugerido: `chore: incorporar linea base del avance fase 6`. Describir que es código existente, sus límites y las verificaciones reales de `revision-linea-base.md`. Confirmar que Files changed solo añade la línea base y sus protecciones Git y no modifica las fases 1 a 5.
-3. Solicitar revisión a un integrante autorizado. Comprobar que no hay secretos y validar instalación/pruebas. El autor del commit debe corresponder a quien realmente incorpora el avance; no crear aportes ficticios.
-4. Integrar el PR únicamente tras la revisión del equipo. Esa acción no se realizó durante esta preparación.
-5. Con `dev` revisada y validada, abrir un segundo PR con **base: main** y **compare: dev**. Revisar el conjunto del avance y aprobarlo antes de integrarlo. No mezclar cambios directamente en `main`.
-
-Si el repositorio dispone de protecciones, respetar sus revisiones y comprobaciones. Es recomendable proteger `main` y `dev` contra pushes directos; esta preparación no cambió ajustes remotos.
-
-## Trabajo real de cada integrante después de integrar la línea base en dev
-
-Clonar en una carpeta nueva fuera de cualquier otro repositorio. Ejemplo para HU-02, siempre que esa tarea haya sido acordada y aún requiera trabajo:
-
-```powershell
-git clone https://github.com/andrxs-ca10/RESTAURANTE_Sistema_de_reservas.git
-Set-Location RESTAURANTE_Sistema_de_reservas
-git switch --track origin/dev
-git pull --ff-only origin dev
-git switch -c hu-02_registro-edicion-mesas
-```
-
-Abrir `FASE 6/La-Mesa` en VS Code y seguir su README para generar las credenciales propias y ejecutar. El `.env` es local de cada integrante. En un equipo que ya tiene la instalación La Mesa, conservar la carpeta original y sus credenciales; no generar otras claves sobre su volumen existente.
-
-Después de realizar cambios propios y ejecutar las pruebas apropiadas, volver a la raíz Git:
-
-```powershell
-git status --short
-git add -- "FASE 6/La-Mesa"
-git diff --cached --check
-git diff --cached --stat
-git diff --cached
-# Confirmar identidad real y que el índice no contiene secretos antes del commit.
-git commit -m "feat(hu-02): registrar y editar mesas"
-git push --set-upstream origin hu-02_registro-edicion-mesas
-```
-
-El mensaje es un ejemplo para un cambio realmente implementado de HU-02; no ejecutarlo para funciones que no se hicieron. Abrir PR **hu-02_registro-edicion-mesas → dev**, describir el problema, lo que cambió y las pruebas, y pedir revisión. Cada integrante usa la HU acordada, su identidad y sus aportes reales. Una rama existente se consulta y coordina antes de crear otra; no trabajar simultáneamente sobre la misma rama sin acuerdo. Los cambios aprobados de `dev` llegan a `main` mediante un PR posterior de entrega.
-
-Nunca agregar `.env` con `git add -f`, ZIP, correos, códigos, volcados privados, `target` ni logs. Los SQL académicos originales y la migración pública sí forman parte de las fuentes.
+No publicar estimaciones internas, comparaciones de esfuerzo, rutas personales ni secretos en archivos, commits, PR o issues. La documentación no declara implementadas las funciones propuestas ni aprobación ajena. Véanse las [instrucciones comunes](../../../AGENTS.md).
