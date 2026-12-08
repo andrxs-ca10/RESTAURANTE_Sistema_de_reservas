@@ -53,3 +53,9 @@ El registro no acepta rol. Perfil y reserva propia usan el ID autenticado; el ID
 /estado/vivo indica proceso HTTP. /estado/listo requiere contrato inicial validado y SELECT 1 actual; no es certificación de todos los módulos. La cuenta web no verifica por sí sola cuerpos completos de rutinas, índices o triggers: esos aspectos se inspeccionaron con el instalador y se complementaron con pruebas de reglas en MySQL real.
 
 El módulo cliente completo y recepción siguen pendientes. Los paneles actuales no contienen indicadores simulados. El frontend público toma el PDF como fuente alternativa autorizada y usa recursos locales; no afirma fidelidad total a Figma. Ver iam.md, base-de-datos.md y pruebas.md para decisiones y evidencia.
+
+## Sincronización de mesas B05
+
+En el perfil `mysql`, `SincronizacionMesasService` se ejecuta después del verificador de BD, al cambiar de día en Bogotá y al recuperar una fecha pendiente. Delega en un repositorio JDBC que invoca el procedimiento académico, con transacción propia y exclusión entre entradas de programación. Mantiene los estados manuales y los diagnósticos existentes. El perfil `sin-bd` no activa la programación.
+
+Funcionamiento, recuperación y resultados de pruebas en [sincronización de mesas](sincronizacion-mesas.md). La consulta de disponibilidad por intervalo conserva su procedimiento y no provoca recálculos masivos por petición.
