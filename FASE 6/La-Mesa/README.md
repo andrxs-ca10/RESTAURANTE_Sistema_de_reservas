@@ -117,6 +117,12 @@ En desarrollo `mysql,dev`, el correo se representa en **.local-mail/**, fuera de
 
 Para SMTP configurar las variables de .env.example y el modo smtp. Producción debe usar mysql,prod y HTTPS; ese perfil fuerza cookies Secure y SMTP, y bloquea la salida local y el inicializador demo. **No se verificó un SMTP externo**.
 
+## Consulta de disponibilidad B01
+
+Con el perfil `mysql` y una cuenta autorizada, abrir `/disponibilidad` para consultar fecha, intervalo y personas. La pantalla 06 usa MySQL real y muestra un resumen o resultado vacío. La selección gráfica 07/07B y la creación de reservas son integraciones pendientes de sus respectivos módulos; este avance no completa HU-03.
+
+Contratos de datos, reglas y resultados de pruebas en [consulta de disponibilidad](docs/consulta-disponibilidad.md).
+
 ## Documentación y fuentes
 
 - [Plan actualizado](docs/plan-desarrollo.md), [trazabilidad](docs/trazabilidad.md), [arquitectura](docs/arquitectura.md).
