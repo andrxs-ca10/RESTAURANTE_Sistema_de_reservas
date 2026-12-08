@@ -2,7 +2,7 @@
 
 Proyecto Integrador SENA · ADSO 3239137 · Grupo 2.
 
-En el repositorio oficial, abrir esta aplicación desde `FASE 6/La-Mesa`. Este avance se incorpora como línea base técnica; consultar [ramas, contribuciones y Pull Requests](docs/flujo-git.md) y [revisión de la copia preparada](docs/revision-linea-base.md).
+En el repositorio oficial, abrir esta aplicación desde `FASE 6/La-Mesa`. La línea base técnica fue publicada mediante PR#3/#4; consultar [ramas, contribuciones y Pull Requests](docs/flujo-git.md) y [revisión histórica de incorporación](docs/revision-linea-base.md).
 
 Para ejecutar una copia del avance sin las credenciales del autor, seguir [las instrucciones de entrega](docs/entrega-avance.md). El script `scripts/preparar-entorno.ps1` genera un .env nuevo solo cuando no existe; conserva las configuraciones privadas existentes.
 
@@ -132,4 +132,11 @@ Contratos de datos, reglas y resultados de pruebas en [consulta de disponibilida
 - [Diseño Figma](https://www.figma.com/design/9tGeDbUiONlMmT0u7ZmVQb/Fase-5---Sistema-de-Reservas-de-Restaurante?node-id=91-4461).
 - [Prototipo oficial](https://www.figma.com/proto/9tGeDbUiONlMmT0u7ZmVQb/Fase-5---Sistema-de-Reservas-de-Restaurante?node-id=4-2&page-id=0%3A1&starting-point-node-id=4%3A2).
 
-Los doce originales permanecen intactos. Se utilizó visualmente el PDF corregido como alternativa autorizada al acceso Figma rechazado. No se declara fidelidad completa a Figma, conformidad WCAG total ni software completo listo para producción. No se realizaron commits ni push.
+Los doce originales permanecen intactos. Se utilizó visualmente el PDF corregido como alternativa autorizada al acceso Figma rechazado. No se declara fidelidad completa a Figma, conformidad WCAG total ni software completo listo para producción. Los resultados anteriores son evidencia histórica; esta incorporación documental no ejecuta nuevas pruebas de producto ni acredita implementación de los módulos pendientes.
+
+
+## Acuerdos de colaboración
+
+Consultar la [guía común](docs/colaboracion/Guia-Trabajo-Colaborativo-La-Mesa.md), los [contratos técnicos](docs/colaboracion/Contratos-Tecnicos-La-Mesa.md) y la [matriz de propiedad](docs/colaboracion/Matriz-Propiedad-Archivos-La-Mesa.md). Los [criterios B01–B17 y ramas asignadas](docs/colaboracion/Matriz-Propiedad-Archivos-La-Mesa.md#8-criterios-particulares-b01b17) están en la matriz; las [instrucciones Codex](../../AGENTS.md) rigen el trabajo autorizado. Los contratos requieren conformidad técnica conjunta; no se declaran implementados ni aprobados por los compañeros por aparecer en la documentación.
+
+Las estimaciones y la planificación de cargas se conservan fuera del repositorio. No incluirlas en commits, Pull Requests, issues ni documentos públicos. Esta separación conserva las contribuciones verificables y las fuentes académicas.
