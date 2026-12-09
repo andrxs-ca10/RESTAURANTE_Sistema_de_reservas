@@ -1,0 +1,27 @@
+/* Pantallas 05 y 09 y detalle propio: estilos propios que reutilizan los tokens existentes. */
+.cliente-contenido{max-width:960px}
+.cliente-contenido h1{font-size:30px;margin:14px 0 8px}
+.cliente-saludo{overflow-wrap:anywhere}
+.cliente-descripcion{color:var(--muted);font-size:14px;margin-bottom:24px}
+.cliente-volver{display:inline-flex;align-items:center;min-height:48px;font-size:14px}
+.cliente-codigo{font-size:15px;margin:0 0 16px;overflow-wrap:anywhere}
+.cliente-codigo strong{font-size:20px;color:var(--vino);letter-spacing:.5px}
+.cliente-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 20px;margin:0 0 22px}
+.cliente-datos div{min-width:0}
+.cliente-datos dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.cliente-datos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.cliente-vacio p{color:var(--muted)}
+.cliente-accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cliente-acceso{display:flex;flex-direction:column;gap:6px;min-height:48px;margin:0;text-decoration:none;color:var(--tinta)}
+.cliente-acceso strong{color:var(--vino);font-size:17px}
+.cliente-acceso span{font-size:13px;color:var(--muted)}
+.cliente-acceso:hover{border-color:var(--vino)}
+.cliente-tabla caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
+.cliente-accion a{display:inline-flex;align-items:center;min-height:48px}
+.cliente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.estado-reserva{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.estado-pendiente{color:#7a4a06;background:#fdf3e2}
+.estado-confirmada{color:var(--exito);background:#eef7f0}
+.estado-cancelada{color:var(--error);background:#fcecee}
+.estado-finalizada{color:var(--muted);background:#efebe5}
+@media(max-width:550px){.cliente-contenido h1{font-size:26px}.cliente-tabla caption{display:block;width:100%}.cliente-tabla td.cliente-accion:before{content:none}.cliente-vacio .boton,.cliente-proxima .boton{width:100%}}

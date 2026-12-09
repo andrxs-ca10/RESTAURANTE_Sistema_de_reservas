@@ -1,0 +1,15 @@
+package com.lamesa.dto;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+
+/**
+ * Proyección de lectura de una reserva propia para el dashboard, el historial y el detalle del cliente.
+ * Contiene solo datos de la reserva (subconjunto de ReservaResumen); nunca datos de contacto ni de otro cliente.
+ * El estado conserva el valor del ENUM SQL: PENDIENTE, CONFIRMADA, CANCELADA o FINALIZADA.
+ */
+public record HistorialReservaItem(long idReserva, String codigoUnico, int numeroMesa, LocalDate fecha,
+                                   LocalTime horaInicio, LocalTime horaFin, int personas, String estado,
+                                   LocalDateTime fechaCreacion) {
+}
