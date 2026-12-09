@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elegir mesa · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/disponibilidad.css}">
+  <link rel="stylesheet" th:href="@{/css/resultados.css}">
+  <script defer th:src="@{/js/resultados.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="resultados-contenido"
+      th:with="dias=${#strings.arraySplit('Lun,Mar,Mié,Jue,Vie,Sáb,Dom', ',')},
+               fechaTexto=${dias[criterios.fecha.dayOfWeek.value - 1] + ' ' + #temporals.format(criterios.fecha, 'dd/MM/yyyy')},
+               inicioTexto=${criterios.horaInicio.second == 0 ? #temporals.format(criterios.horaInicio, 'HH:mm') : #temporals.format(criterios.horaInicio, 'HH:mm:ss')},
+               finTexto=${criterios.horaFin.second == 0 ? #temporals.format(criterios.horaFin, 'HH:mm') : #temporals.format(criterios.horaFin, 'HH:mm:ss')},
+               personasTexto=${criterios.personas == 1 ? '1 persona' : criterios.personas + ' personas'}">
+  <ol class="consulta-pasos" aria-label="Pasos de reserva">
+    <li class="resultados-paso-hecho"><span aria-hidden="true">✓</span> Consultar</li>
+    <li aria-current="step"><span>2</span> Elegir mesa</li>
+    <li aria-disabled="true"><span>3</span> Confirmar</li>
+  </ol>
+
+  <section class="tarjeta resultados-busqueda" aria-labelledby="titulo-busqueda">
+    <p id="titulo-busqueda" class="resultados-busqueda-titulo">Tu búsqueda</p>
+    <ul class="resultados-criterios">
+      <li data-criterio="fecha" th:text="${fechaTexto}">Vie 20/11/2026</li>
+      <li data-criterio="horario" th:text="${inicioTexto} + ' – ' + ${finTexto}">19:00 – 21:00</li>
+      <li data-criterio="personas" th:text="${personasTexto}">4 personas</li>
+    </ul>
+    <details class="resultados-cambiar" th:open="${sinResultados}">
+      <summary>Cambiar búsqueda</summary>
+      <form th:action="@{/disponibilidad/resultados}" method="get" th:object="${consulta}" class="resultados-cambiar-form">
+        <div class="campo">
+          <label for="fecha">Fecha</label>
+          <input id="fecha" type="date" th:field="*{fecha}" th:min="${fechaHoy}" max="9999-12-31" required>
+        </div>
+        <div class="campo">
+          <label for="horaInicio">Hora de inicio</label>
+          <input id="horaInicio" type="time" step="1" th:field="*{horaInicio}" required>
+        </div>
+        <div class="campo">
+          <label for="horaFin">Hora de fin</label>
+          <input id="horaFin" type="time" step="1" th:field="*{horaFin}" required>
+        </div>
+        <div class="campo">
+          <label for="personas">Personas</label>
+          <input id="personas" type="number" th:field="*{personas}" min="1" max="2147483647" step="1" inputmode="numeric" required>
+        </div>
+        <button type="submit">Buscar de nuevo</button>
+      </form>
+    </details>
+  </section>
+
+  <section th:if="${sinResultados}" class="tarjeta resultados-vacio" aria-labelledby="titulo-vacio">
+    <h1 id="titulo-vacio">No hay mesas disponibles</h1>
+    <p>No hay mesas disponibles para esos criterios. Prueba otra fecha, horario o cantidad de personas usando «Cambiar búsqueda».</p>
+    <a class="boton secundario" th:href="@{/disponibilidad}">Nueva búsqueda</a>
+  </section>
+
+  <th:block th:unless="${sinResultados}">
+    <div class="resultados-encabezado">
+      <div>
+        <h1 th:text="${#lists.size(mesas) == 1} ? '1 mesa disponible' : ${#lists.size(mesas) + ' mesas disponibles'}">3 mesas disponibles</h1>
+        <p class="resultados-subtitulo">Con capacidad suficiente y sin cruces en ese horario.</p>
+      </div>
+      <div class="resultados-vista" role="group" aria-label="Forma de ver las mesas" data-selector-vista hidden>
+        <button type="button" class="secundario" data-vista="lista" aria-pressed="true">Lista</button>
+        <button type="button" class="secundario" data-vista="plano" aria-pressed="false">Plano</button>
+      </div>
+    </div>
+
+    <div class="resultados-cuerpo" th:classappend="${puedeReservar} ? 'con-panel'">
+      <fieldset class="resultados-mesas" data-mesas>
+        <legend class="resultados-oculto" th:text="${puedeReservar} ? 'Elige una mesa disponible' : 'Mesas disponibles'">Mesas disponibles</legend>
+        <p class="resultados-plano-ayuda" data-ayuda-plano hidden>Mesas disponibles agrupadas por ubicación. Solo se muestran las que cumplen tu búsqueda.</p>
+        <div class="resultados-lista" data-lista>
+          <div th:each="m : ${mesas}" class="mesa-opcion" th:classappend="${puedeReservar} ? 'mesa-seleccionable' : 'mesa-solo-lectura'" data-mesa
+               th:attr="data-ubicacion=${m.ubicacion},data-numero=${m.numero},data-capacidad=${m.capacidad}">
+            <input th:if="${puedeReservar}" class="mesa-radio" type="radio" name="idMesa" th:value="${m.idMesa}" th:id="'mesa-' + ${m.idMesa}"
+                   th:attr="aria-labelledby='mesa-titulo-' + ${m.idMesa} + ' mesa-ubicacion-' + ${m.idMesa} + ' mesa-capacidad-' + ${m.idMesa}">
+            <span class="mesa-dibujo" aria-hidden="true">
+              <span class="mesa-forma" th:classappend="(${m.capacidad > 4} ? 'mesa-forma-larga' : 'mesa-forma-redonda') + (${m.numero > 999} ? ' mesa-numero-largo' : '')" th:text="${m.numero}">5</span>
+            </span>
+            <span class="mesa-datos">
+              <span class="mesa-titulo"><strong th:id="'mesa-titulo-' + ${m.idMesa}" th:text="'Mesa ' + ${m.numero}">Mesa 5</strong><span class="mesa-ubicacion" th:id="'mesa-ubicacion-' + ${m.idMesa}" th:text="${m.ubicacion}">Terraza</span></span>
+              <span class="mesa-capacidad" th:id="'mesa-capacidad-' + ${m.idMesa}" th:text="'Capacidad: ' + ${m.capacidad} + (${m.capacidad == 1} ? ' persona' : ' personas')">Capacidad: 4 personas</span>
+            </span>
+            <span th:if="${puedeReservar}" class="mesa-accion" aria-hidden="true"><span class="mesa-accion-elegir">Seleccionar mesa</span><span class="mesa-accion-elegida">Seleccionada</span></span>
+          </div>
+        </div>
+        <div class="resultados-plano" data-plano hidden></div>
+        <ul class="resultados-leyenda" data-leyenda hidden aria-label="Leyenda del plano">
+          <li><span class="leyenda-muestra leyenda-disponible" aria-hidden="true"></span> Disponible</li>
+          <li th:if="${puedeReservar}"><span class="leyenda-muestra leyenda-seleccionada" aria-hidden="true"></span> Seleccionada</li>
+        </ul>
+      </fieldset>
+
+      <aside th:if="${puedeReservar}" class="tarjeta resultados-panel" aria-labelledby="titulo-panel" data-panel>
+        <h2 id="titulo-panel" class="resultados-panel-titulo">Mesa seleccionada</h2>
+        <p class="resultados-panel-vacio" data-panel-vacio>Elige una mesa disponible para ver el resumen.</p>
+        <div class="resultados-panel-estado" aria-live="polite" data-panel-anuncio></div>
+        <dl class="resultados-panel-datos">
+          <div data-panel-mesa hidden><dt>Mesa</dt><dd data-campo="numero"></dd></div>
+          <div data-panel-mesa hidden><dt>Ubicación</dt><dd data-campo="ubicacion"></dd></div>
+          <div data-panel-mesa hidden><dt>Capacidad</dt><dd data-campo="capacidad"></dd></div>
+          <div><dt>Fecha</dt><dd th:text="${fechaTexto}"></dd></div>
+          <div><dt>Horario</dt><dd th:text="${inicioTexto} + ' – ' + ${finTexto}"></dd></div>
+          <div><dt>Personas</dt><dd th:text="${criterios.personas}"></dd></div>
+        </dl>
+        <p class="aviso">Seleccionar una mesa no la reserva ni la bloquea. La disponibilidad se vuelve a verificar al confirmar la reserva.</p>
+        <p class="resultados-pendiente">La confirmación (paso 3) se habilitará cuando se integre la creación de reservas.</p>
+      </aside>
+    </div>
+
+    <p th:unless="${puedeReservar}" class="aviso">La selección de mesa para reservar está disponible para cuentas de cliente. Esta consulta es solo informativa.</p>
+  </th:block>
+
+  <div class="resultados-acciones">
+    <a class="resultados-enlace" th:href="@{/disponibilidad/resultados(fecha=${criterios.fecha},horaInicio=${criterios.horaInicio},horaFin=${criterios.horaFin},personas=${criterios.personas})}">Actualizar resultados</a>
+    <a class="resultados-enlace" th:href="@{/disponibilidad}">← Volver a consultar</a>
+  </div>
+</main>
+</body>
+</html>
