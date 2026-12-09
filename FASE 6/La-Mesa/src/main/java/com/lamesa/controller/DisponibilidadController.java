@@ -72,12 +72,13 @@ public class DisponibilidadController {
             var permisos = usuario.getAuthorities().stream().map(a -> a.getAuthority()).toList();
             modelo.addAttribute("puedeReservar", permisos.contains("ROLE_CLIENTE")
                 && permisos.contains("GESTIONAR_RESERVAS_PROPIAS"));
+            // B02: consulta completada → pantallas 07/07B; errores y 503 siguen en el formulario 06.
+            return "disponibilidad/resultados";
         } catch (ConsultaDisponibilidadException exception) {
             if (exception.campo() == null) errores.reject("disponibilidad", exception.getMessage());
             else errores.rejectValue(exception.campo(), "disponibilidad", exception.getMessage());
             if (exception.tipo() == ConsultaDisponibilidadException.Tipo.NO_DISPONIBLE) respuesta.setStatus(503);
         }
-        // B01 usa su formulario 06 y un resumen real. La vista 07/07B se integra con B02, sin rutas inexistentes.
         return "disponibilidad/formulario";
     }
 }

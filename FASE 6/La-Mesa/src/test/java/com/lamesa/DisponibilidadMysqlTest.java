@@ -105,7 +105,7 @@ class DisponibilidadMysqlTest {
         var result = mvc.perform(get("/disponibilidad/resultados").with(actor("CLIENTE"))
                 .param("fecha", fecha).param("horaInicio", inicio).param("horaFin", fin).param("personas", "" + personas))
             .andExpect(status().isOk()).andExpect(model().attributeHasNoErrors("consulta"))
-            .andExpect(view().name("disponibilidad/formulario")).andReturn();
+            .andExpect(view().name("disponibilidad/resultados")).andReturn();
         return (List<MesaDisponible>) result.getModelAndView().getModel().get("mesas");
     }
     int mesa(int capacidad, String estado) {
