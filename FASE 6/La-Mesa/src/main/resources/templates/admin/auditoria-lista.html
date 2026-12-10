@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Trazabilidad administrativa')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
+<main id="principal" class="contenido">
+    <h1>Trazabilidad administrativa</h1>
+    <p>La bitácora muestra hasta cien cambios recientes de roles, permisos y cuentas.</p>
+    <section class="tarjeta" th:if="${#lists.isEmpty(registros)}" role="status">
+        <h2>Sin cambios registrados</h2>
+        <p>Aún no hay cambios administrativos para consultar.</p>
+    </section>
+    <section class="tarjeta" th:unless="${#lists.isEmpty(registros)}">
+        <table class="tabla">
+            <caption class="centrado">Cambios administrativos recientes</caption>
+            <thead><tr><th scope="col">Responsable</th><th scope="col">Afectado</th><th scope="col">Descripción</th><th scope="col">Fecha y hora</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td data-label="Responsable" th:text="${r.responsable}"></td>
+                <td data-label="Afectado" th:text="${r.afectado}"></td>
+                <td data-label="Descripción" th:text="${r.descripcion}"></td>
+                <td data-label="Fecha y hora" th:text="${r.fechaHora}"></td>
+                <td data-label="Detalle"><a class="boton secundario" th:href="@{/admin/auditoria/registros/{id}(id=${r.id})}"
+                    th:attr="aria-label=|Ver detalle del cambio ${r.id}|">Ver detalle</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <p><a class="boton secundario" th:href="@{/admin/auditoria}">Volver al registro de cambios</a></p>
+</main>
+</body>
+</html>

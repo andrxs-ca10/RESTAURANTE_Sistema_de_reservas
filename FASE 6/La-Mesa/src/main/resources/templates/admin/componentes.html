@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navegacionAdmin" class="enlaces-panel" aria-label="Administración">
+    <a th:href="@{/admin/usuarios}">Usuarios</a>
+    <a th:href="@{/admin/permisos}">Roles y permisos</a>
+    <a th:href="@{/admin/auditoria}">Registro de cambios</a>
+</nav>
+</body>
+</html>
