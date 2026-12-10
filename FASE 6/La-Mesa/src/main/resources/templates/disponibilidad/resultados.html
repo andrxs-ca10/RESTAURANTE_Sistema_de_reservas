@@ -79,7 +79,7 @@
         <div class="resultados-lista" data-lista>
           <div th:each="m : ${mesas}" class="mesa-opcion" th:classappend="${puedeReservar} ? 'mesa-seleccionable' : 'mesa-solo-lectura'" data-mesa
                th:attr="data-ubicacion=${m.ubicacion},data-numero=${m.numero},data-capacidad=${m.capacidad}">
-            <input th:if="${puedeReservar}" class="mesa-radio" type="radio" name="idMesa" th:value="${m.idMesa}" th:id="'mesa-' + ${m.idMesa}"
+            <input th:if="${puedeReservar}" class="mesa-radio" type="radio" name="idMesa" form="form-continuar" required th:value="${m.idMesa}" th:id="'mesa-' + ${m.idMesa}"
                    th:attr="aria-labelledby='mesa-titulo-' + ${m.idMesa} + ' mesa-ubicacion-' + ${m.idMesa} + ' mesa-capacidad-' + ${m.idMesa}">
             <span class="mesa-dibujo" aria-hidden="true">
               <span class="mesa-forma" th:classappend="(${m.capacidad > 4} ? 'mesa-forma-larga' : 'mesa-forma-redonda') + (${m.numero > 999} ? ' mesa-numero-largo' : '')" th:text="${m.numero}">5</span>
@@ -111,7 +111,14 @@
           <div><dt>Personas</dt><dd th:text="${criterios.personas}"></dd></div>
         </dl>
         <p class="aviso">Seleccionar una mesa no la reserva ni la bloquea. La disponibilidad se vuelve a verificar al confirmar la reserva.</p>
-        <p class="resultados-pendiente">La confirmación (paso 3) se habilitará cuando se integre la creación de reservas.</p>
+        <!-- Paso 3 (08, B03): los radios del grupo pertenecen a este formulario mediante el atributo form. -->
+        <form id="form-continuar" class="resultados-continuar" th:action="@{/cliente/reservas/nueva}" method="get">
+          <input type="hidden" name="fecha" th:value="${criterios.fecha}">
+          <input type="hidden" name="horaInicio" th:value="${criterios.horaInicio}">
+          <input type="hidden" name="horaFin" th:value="${criterios.horaFin}">
+          <input type="hidden" name="personas" th:value="${criterios.personas}">
+          <button type="submit" data-continuar>Continuar con la mesa seleccionada</button>
+        </form>
       </aside>
     </div>
 

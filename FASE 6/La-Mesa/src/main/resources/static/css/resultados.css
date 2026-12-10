@@ -88,7 +88,8 @@
 .resultados-panel-datos dt{color:var(--muted)}
 .resultados-panel-datos dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
 .resultados-panel .aviso{margin-top:16px}
-.resultados-pendiente{font-size:13px;color:var(--muted);margin:12px 0 0}
+.resultados-continuar{margin:16px 0 0}
+.resultados-continuar button{width:100%}
 
 .resultados-acciones{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
 .resultados-enlace{display:inline-flex;align-items:center;min-height:48px;font-size:14px}

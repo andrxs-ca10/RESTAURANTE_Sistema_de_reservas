@@ -1,7 +1,10 @@
 package com.lamesa;
 
 import com.lamesa.dto.HistorialReservaItem;
+import com.lamesa.dto.ReservaResumen;
+import com.lamesa.model.EstadoReserva;
 import com.lamesa.repository.ConsultaReservaRepository;
+import com.lamesa.repository.ReservaRepository;
 import com.lamesa.repository.UsuarioRepository;
 import com.lamesa.security.UsuarioAutenticado;
 import com.lamesa.service.ConsultaReservaService;
@@ -78,6 +81,7 @@ class HistorialReservasMysqlTest {
     @Autowired Clock reloj;
     @Autowired ConsultaReservaService servicio;
     @MockitoSpyBean ConsultaReservaRepository consultas;
+    @MockitoSpyBean ReservaRepository lecturasPropias;
     MockMvc mvc;
     boolean fechaSqlControlada;
 
@@ -168,7 +172,7 @@ class HistorialReservasMysqlTest {
         assertThat(lista).extracting(HistorialReservaItem::idReserva)
             .containsExactlyInAnyOrder(pendiente, confirmada, cancelada, finalizada).doesNotContain(ajena);
         assertThat(lista).extracting(HistorialReservaItem::estado)
-            .containsExactlyInAnyOrder("PENDIENTE", "CONFIRMADA", "CANCELADA", "FINALIZADA");
+            .containsExactlyInAnyOrder(EstadoReserva.values());
         assertThat(lista).allSatisfy(r -> {
             assertThat(r.codigoUnico()).matches("RES-[0-9]{8}-[0-9]{5,}");
             assertThat(r.numeroMesa()).isPositive();
@@ -218,7 +222,7 @@ class HistorialReservasMysqlTest {
         String codigo = jdbc.queryForObject("SELECT codigo_unico FROM reservas WHERE id_reserva=?", String.class, id);
         var result = mvc.perform(get("/cliente/reservas/{id}/detalle", id).with(como(c)))
             .andExpect(status().isOk()).andExpect(view().name("cliente/detalle")).andReturn();
-        var reserva = (HistorialReservaItem) result.getModelAndView().getModel().get("reserva");
+        var reserva = (ReservaResumen) result.getModelAndView().getModel().get("reserva");
         assertThat(reserva.idReserva()).isEqualTo(id);
         assertThat(reserva.horaFin()).isEqualTo(LocalTime.of(21, 15));
         assertThat(html(result)).contains(codigo, "21/01/2030", "19:00", "21:15", "Finalizada", "no puede reactivarse")
@@ -242,7 +246,7 @@ class HistorialReservasMysqlTest {
         var result = mvc.perform(get("/cliente/reservas/" + id + "/detalle").with(como(c)))
             .andExpect(status().isBadRequest()).andReturn();
         assertThat(html(result)).doesNotContain("Exception", "java.lang");
-        verify(consultas, never()).detalle(anyLong(), anyLong());
+        verify(lecturasPropias, never()).buscarPropia(anyLong(), anyLong());
     }
 
     @Test void dashboardMuestraLaProximaReservaActivaReal() throws Exception {
@@ -276,7 +280,8 @@ class HistorialReservasMysqlTest {
         reserva(c.id(), "2030-01-16", "13:00", "14:00", "PENDIENTE");
         String pagina = html(mvc.perform(get("/cliente").with(como(c))).andExpect(status().isOk()).andReturn());
         assertThat(pagina).contains("href=\"/disponibilidad\"", "href=\"/cliente/reservas\"", "href=\"/mi-perfil\"")
-            .doesNotContain("/cliente/notificaciones", "/editar", "/cancelar", "/comprobante");
+            .contains("/comprobante")
+            .doesNotContain("/cliente/notificaciones", "/editar", "/cancelar");
     }
 
     @Test void jsonPuntualExistenteSeConserva() throws Exception {
