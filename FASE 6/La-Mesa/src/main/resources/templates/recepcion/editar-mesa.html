@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar mesa · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/mesas.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido pagina-mesas">
+  <p class="ruta"><a th:href="@{/panel}">Mi portal</a> / <a th:href="@{/recepcion/mesas}">Mesas</a> / Editar</p>
+  <section class="tarjeta tarjeta-edicion">
+    <span class="etiqueta">Mesa <span th:text="${mesa.numero}">1</span></span>
+    <h1>Editar mesa</h1>
+    <p class="descripcion">Actualiza los datos operativos de esta mesa.</p>
+    <form th:action="@{/recepcion/mesas/{id}/editar(id=${mesa.idMesa})}" th:object="${editarMesa}" method="post" class="formulario-mesa formulario-edicion">
+      <div class="campo">
+        <label for="numero">Número de mesa</label>
+        <input id="numero" type="number" min="1" step="1" inputmode="numeric" th:field="*{numero}"
+               th:attr="aria-invalid=${#fields.hasErrors('numero')}, aria-describedby=${#fields.hasErrors('numero') ? 'numero-error' : null}" required>
+        <small id="numero-error" class="error-campo" th:if="${#fields.hasErrors('numero')}" th:errors="*{numero}"></small>
+      </div>
+      <div class="campo">
+        <label for="capacidad">Capacidad de personas</label>
+        <input id="capacidad" type="number" min="1" step="1" inputmode="numeric" th:field="*{capacidad}"
+               th:attr="aria-invalid=${#fields.hasErrors('capacidad')}, aria-describedby=${#fields.hasErrors('capacidad') ? 'capacidad-error' : null}" required>
+        <small id="capacidad-error" class="error-campo" th:if="${#fields.hasErrors('capacidad')}" th:errors="*{capacidad}"></small>
+      </div>
+      <div class="campo">
+        <label for="ubicacion">Ubicación</label>
+        <input id="ubicacion" type="text" maxlength="50" th:field="*{ubicacion}"
+               th:attr="aria-invalid=${#fields.hasErrors('ubicacion')}, aria-describedby=${#fields.hasErrors('ubicacion') ? 'ubicacion-error' : null}" required>
+        <small id="ubicacion-error" class="error-campo" th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></small>
+      </div>
+      <div class="campo">
+        <label for="estado">Estado manual</label>
+        <select id="estado" th:field="*{estado}"
+                th:attr="aria-invalid=${#fields.hasErrors('estado')}, aria-describedby=${#fields.hasErrors('estado') ? 'estado-error' : null}">
+          <option value="">Conservar estado actual</option>
+          <option value="LIBRE">LIBRE</option>
+          <option value="OCUPADA">OCUPADA</option>
+          <option value="INACTIVA">INACTIVA</option>
+          <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+        </select>
+        <small id="estado-error" class="error-campo" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></small>
+        <small>RESERVADA es un resumen derivado y no se asigna manualmente.</small>
+      </div>
+      <div class="acciones-formulario">
+        <button type="submit">Guardar cambios</button>
+        <a class="boton secundario" th:href="@{/recepcion/mesas}">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
