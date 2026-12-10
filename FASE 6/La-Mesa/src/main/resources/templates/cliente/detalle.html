@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de reserva · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido">
+  <a class="cliente-volver" th:href="@{/cliente/reservas}">‹ Volver a mis reservas</a>
+  <h1>Detalle de la reserva</h1>
+  <section class="tarjeta" aria-labelledby="titulo-codigo">
+    <p class="cliente-codigo" id="titulo-codigo">Código <strong th:text="${reserva.codigoUnico}">RES</strong></p>
+    <dl class="cliente-datos">
+      <div><dt>Estado</dt><dd><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(reserva.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(reserva.estado))}"></span></dd></div>
+      <div><dt>Fecha</dt><dd th:text="${#temporals.format(reserva.fecha, 'dd/MM/yyyy')}"></dd></div>
+      <div><dt>Hora de inicio</dt><dd th:text="${#temporals.format(reserva.horaInicio, 'HH:mm')}"></dd></div>
+      <div><dt>Hora de fin</dt><dd th:text="${#temporals.format(reserva.horaFin, 'HH:mm')}"></dd></div>
+      <div><dt>Mesa</dt><dd th:text="${reserva.numeroMesa}"></dd></div>
+      <div><dt>Personas</dt><dd th:text="${reserva.personas}"></dd></div>
+      <div><dt>Registrada el</dt><dd th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></dd></div>
+    </dl>
+    <p class="aviso" th:if="${reserva.estado == 'CANCELADA' or reserva.estado == 'FINALIZADA'}">Esta reserva se conserva en tu historial y no puede reactivarse.</p>
+  </section>
+</main>
+</body>
+</html>
