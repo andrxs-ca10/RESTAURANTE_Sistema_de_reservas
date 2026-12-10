@@ -125,6 +125,7 @@ Contratos de datos, reglas y resultados de pruebas en [consulta de disponibilida
 
 ## Documentación y fuentes
 
+- [Manual de usuario](docs/manual-usuario.md) y [validación UI B17](docs/b17-validacion-ui.md).
 - [Plan actualizado](docs/plan-desarrollo.md), [trazabilidad](docs/trazabilidad.md), [arquitectura](docs/arquitectura.md).
 - [Docker](docs/docker.md), [base de datos](docs/base-de-datos.md), [IAM](docs/iam.md), [seguridad](docs/seguridad.md).
 - [Resultados y pendientes](docs/pruebas.md), [inventario](docs/inventario-entrega.md), [fuentes](docs/analisis-fuentes.md).
