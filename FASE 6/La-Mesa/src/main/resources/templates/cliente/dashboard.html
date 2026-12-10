@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi portal · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido">
+  <span class="etiqueta">Cliente</span>
+  <h1 class="cliente-saludo" th:text="'Hola, ' + ${cuenta.nombre}">Hola</h1>
+  <p class="cliente-descripcion">Consulta tu próxima reserva y accede a tus opciones de autoservicio.</p>
+
+  <section class="tarjeta cliente-proxima" aria-labelledby="titulo-proxima">
+    <h2 id="titulo-proxima">Tu próxima reserva</h2>
+    <th:block th:if="${proxima != null}">
+      <p class="cliente-codigo">Código <strong th:text="${proxima.codigoUnico}">RES</strong></p>
+      <dl class="cliente-datos">
+        <div><dt>Fecha</dt><dd th:text="${#temporals.format(proxima.fecha, 'dd/MM/yyyy')}"></dd></div>
+        <div><dt>Horario</dt><dd th:text="${#temporals.format(proxima.horaInicio, 'HH:mm')} + ' – ' + ${#temporals.format(proxima.horaFin, 'HH:mm')}"></dd></div>
+        <div><dt>Mesa</dt><dd th:text="${proxima.numeroMesa}"></dd></div>
+        <div><dt>Personas</dt><dd th:text="${proxima.personas}"></dd></div>
+        <div><dt>Estado</dt><dd><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(proxima.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(proxima.estado))}"></span></dd></div>
+      </dl>
+      <a class="boton" th:href="@{/cliente/reservas/{id}/detalle(id=${proxima.idReserva})}">Ver detalle</a>
+    </th:block>
+    <div th:if="${proxima == null}" class="cliente-vacio">
+      <p>No tienes reservas próximas.</p>
+      <a class="boton" th:href="@{/disponibilidad}">Buscar mesa</a>
+    </div>
+  </section>
+
+  <nav class="cliente-accesos" aria-label="Accesos rápidos">
+    <a class="tarjeta cliente-acceso" th:if="${cuenta.permisos.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">
+      <strong>Buscar mesa</strong><span>Consulta disponibilidad por fecha, horario y personas.</span></a>
+    <a class="tarjeta cliente-acceso" th:href="@{/cliente/reservas}">
+      <strong>Mis reservas</strong><span>Revisa tu historial y el estado de cada reserva.</span></a>
+    <a class="tarjeta cliente-acceso" th:if="${cuenta.permisos.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">
+      <strong>Mi perfil</strong><span>Actualiza tu nombre, correo y teléfono.</span></a>
+  </nav>
+</main>
+</body>
+</html>

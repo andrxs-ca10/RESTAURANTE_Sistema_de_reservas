@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultar disponibilidad · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/disponibilidad.css}">
+  <script defer th:src="@{/js/disponibilidad.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="consulta-contenido">
+  <ol class="consulta-pasos" aria-label="Pasos de reserva">
+    <li aria-current="step"><span>1</span> Consultar</li>
+    <li aria-disabled="true"><span>2</span> Elegir mesa</li>
+    <li aria-disabled="true"><span>3</span> Confirmar</li>
+  </ol>
+  <h1>Consultar disponibilidad</h1>
+  <p class="consulta-descripcion">Indica cuándo y para cuántas personas necesitas la mesa. Todos los campos son obligatorios.</p>
+  <form th:action="@{/disponibilidad/resultados}" method="get" th:object="${consulta}">
+    <div class="tarjeta consulta-tarjeta">
+      <div class="mensaje" role="alert" th:if="${#fields.hasErrors('*')}">
+        <strong>Revisa los datos antes de continuar.</strong>
+        <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+      </div>
+      <section class="consulta-bloque" aria-labelledby="titulo-fecha">
+        <h2 id="titulo-fecha">¿Qué día?</h2>
+        <div class="campo">
+          <label for="fecha">Fecha <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input id="fecha" type="date" th:field="*{fecha}" th:min="${fechaHoy}" max="9999-12-31" required
+                 th:attr="aria-invalid=${#fields.hasErrors('fecha') or #fields.hasErrors('fechaCompatible')}" aria-describedby="error-fecha error-fecha-compatible">
+          <span id="error-fecha" class="error-campo"><span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></span></span>
+          <span id="error-fecha-compatible" class="error-campo"><span th:if="${#fields.hasErrors('fechaCompatible')}" th:errors="*{fechaCompatible}"></span></span>
+        </div>
+      </section>
+      <section class="consulta-bloque" aria-labelledby="titulo-horario">
+        <h2 id="titulo-horario">¿En qué horario?</h2>
+        <div class="consulta-horas">
+          <div class="campo">
+            <label for="horaInicio">Hora de inicio <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="horaInicio" type="time" step="1" th:field="*{horaInicio}" required
+                   th:attr="aria-invalid=${#fields.hasErrors('horaInicio') or #fields.hasErrors('intervaloValido') or #fields.hasErrors('segundosCompletos')}" aria-describedby="error-inicio error-intervalo error-segundos">
+            <span id="error-inicio" class="error-campo"><span th:if="${#fields.hasErrors('horaInicio')}" th:errors="*{horaInicio}"></span></span>
+          </div>
+          <div class="campo">
+            <label for="horaFin">Hora de fin <span class="obligatorio" aria-hidden="true">*</span></label>
+            <input id="horaFin" type="time" step="1" th:field="*{horaFin}" required
+                   th:attr="aria-invalid=${#fields.hasErrors('horaFin') or #fields.hasErrors('intervaloValido') or #fields.hasErrors('segundosCompletos')}" aria-describedby="error-fin error-intervalo error-segundos">
+            <span id="error-fin" class="error-campo"><span th:if="${#fields.hasErrors('horaFin')}" th:errors="*{horaFin}"></span></span>
+          </div>
+        </div>
+        <span id="error-intervalo" class="error-campo"><span th:if="${#fields.hasErrors('intervaloValido')}" th:errors="*{intervaloValido}"></span></span>
+        <span id="error-segundos" class="error-campo"><span th:if="${#fields.hasErrors('segundosCompletos')}" th:errors="*{segundosCompletos}"></span></span>
+      </section>
+      <section class="consulta-bloque" aria-labelledby="titulo-personas">
+        <h2 id="titulo-personas">¿Cuántas personas?</h2>
+        <label class="consulta-label" for="personas">Número de personas <span class="obligatorio" aria-hidden="true">*</span></label>
+        <div class="consulta-contador">
+          <button class="secundario" type="button" data-personas="-1" aria-label="Disminuir personas">−</button>
+          <input id="personas" type="number" th:field="*{personas}" min="1" max="2147483647" step="1" inputmode="numeric" required
+                 th:attr="aria-invalid=${#fields.hasErrors('personas')}" aria-describedby="error-personas">
+          <button class="secundario" type="button" data-personas="1" aria-label="Aumentar personas">+</button>
+          <span>personas</span>
+        </div>
+        <span id="error-personas" class="error-campo"><span th:if="${#fields.hasErrors('personas')}" th:errors="*{personas}"></span></span>
+      </section>
+      <p class="consulta-nota">Verificaremos la capacidad, el horario de atención, la anticipación y las reservas existentes. Consultar no crea ni bloquea una reserva.</p>
+    </div>
+    <div class="consulta-acciones">
+      <a th:href="@{/panel}" class="consulta-volver">← Volver</a>
+      <a th:href="@{/disponibilidad}" class="boton secundario">Limpiar</a>
+      <button type="submit">Buscar mesas disponibles</button>
+    </div>
+  </form>
+  <section class="mensaje exito consulta-resumen" role="status" th:if="${consultaRealizada == true}">
+    <h2>Consulta completada</h2>
+    <p th:if="${sinResultados}">No hay mesas disponibles para esos criterios. Prueba otra fecha, horario o cantidad de personas.</p>
+    <p th:unless="${sinResultados}"><strong th:text="${#lists.size(mesas)}">0</strong> mesas cumplen los criterios indicados.</p>
+  </section>
+</main>
+</body></html>

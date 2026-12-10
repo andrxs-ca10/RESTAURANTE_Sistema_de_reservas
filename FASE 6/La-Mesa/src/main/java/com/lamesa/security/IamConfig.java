@@ -32,6 +32,9 @@ public class IamConfig {
             .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
             .requestMatchers("/","/login","/registro","/recuperar/**","/css/**","/js/**","/img/**","/error").permitAll()
             .requestMatchers(HttpMethod.GET,"/estado/vivo","/estado/listo").permitAll()
+            .requestMatchers("/disponibilidad", "/disponibilidad/**").access(org.springframework.security.authorization.AuthorizationManagers.allOf(
+                org.springframework.security.authorization.AuthorityAuthorizationManager.hasAnyRole("CLIENTE","RECEPCIONISTA","ADMINISTRADOR"),
+                org.springframework.security.authorization.AuthorityAuthorizationManager.hasAuthority("CONSULTAR_DISPONIBILIDAD")))
             .requestMatchers("/admin/**").access(org.springframework.security.authorization.AuthorizationManagers.allOf(
                 org.springframework.security.authorization.AuthorityAuthorizationManager.hasRole("ADMINISTRADOR"),
                 org.springframework.security.authorization.AuthorityAuthorizationManager.hasAuthority("GESTIONAR_USUARIOS_ROLES")))

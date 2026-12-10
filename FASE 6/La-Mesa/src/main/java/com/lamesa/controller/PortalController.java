@@ -22,7 +22,7 @@ public class PortalController {
     private final UsuarioRepository usuarios;private final AuthService auth;private final JdbcTemplate jdbc;private final PermisosService permisos;
     public PortalController(UsuarioRepository usuarios,AuthService auth,JdbcTemplate jdbc,PermisosService permisos){this.usuarios=usuarios;this.auth=auth;this.jdbc=jdbc;this.permisos=permisos;}
     @GetMapping("/panel") String panel(@AuthenticationPrincipal UsuarioAutenticado u){return "redirect:"+switch(u.rol()){case "ADMINISTRADOR" -> "/admin";case "RECEPCIONISTA" -> "/recepcion";default -> "/cliente";};}
-    @GetMapping({"/cliente","/recepcion","/admin"}) String portal(@AuthenticationPrincipal UsuarioAutenticado u,Model m){m.addAttribute("cuenta",usuarios.porId(u.id()).orElseThrow());return "auth/panel";}
+    @GetMapping({"/recepcion","/admin"}) String portal(@AuthenticationPrincipal UsuarioAutenticado u,Model m){m.addAttribute("cuenta",usuarios.porId(u.id()).orElseThrow());return "auth/panel";}
     @GetMapping("/mi-perfil") @PreAuthorize("hasAuthority('EDITAR_PERFIL_PROPIO')")
     String perfil(@AuthenticationPrincipal UsuarioAutenticado u,Model m){
         var c=usuarios.porId(u.id()).orElseThrow();var f=new PerfilForm();f.setNombre(c.nombre());f.setCorreo(c.correo());f.setTelefono(c.telefono());m.addAttribute("form",f);return "auth/perfil";
