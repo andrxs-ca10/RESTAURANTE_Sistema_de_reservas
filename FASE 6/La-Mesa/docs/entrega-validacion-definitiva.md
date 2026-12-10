@@ -2,6 +2,16 @@
 
 [Registro sanitizado de pruebas, Docker y recorrido](evidencias/validacion-definitiva.json).
 
+## Cierre técnico tras la integración del PR #25
+
+El 10/12/2026 se actualizó dev por fast-forward a `8357b9880459729b8ad858a628b20cc0dec943eb`. Su árbol completo coincide con `958a14c416b2aa07829139c5a5d71d25386bfdcb`, versión de las **365 pruebas aprobadas y 37 HTTP**. Se conservaron los commits y evidencias de todos los módulos integrados, incluidos B14 y B17 de Laura. Los 205 archivos fuente coinciden con sus hashes registrados; no cambió código, instalación ni scripts respecto al entorno probado, por lo que **no se repitió la regresión**.
+
+Se registra el **cierre técnico de B04** de concurrencia e integridad con B07/B11 y el **cierre técnico de B17** de consolidación de pruebas, matriz y documentación. Esto no declara aceptación humana ni finalización formal de su Definition of Done. Permanecen las limitaciones visuales, de accesibilidad, compatibilidad, SMTP y rendimiento descritas más abajo; no hay un defecto bloqueante técnico reproducido pendiente.
+
+Comprobaciones de cierre: misma imagen Docker saludable y usuario no root, readiness 200, Compose válido mediante `config --quiet`, scripts iguales al laboratorio, doce referencias/SQL intactos, diff sin errores y 291 archivos de texto versionados revisados sin patrones de secretos de alta confianza ni `.env` versionado. La comprobación de instalación reutiliza el build/arranque anteriores y revisa instrucciones/configuración; no afirma una instalación nueva en otro equipo. Los datos y contenedores operativos se conservaron.
+
+La autorización de Luis permite publicar esta nota por PR hacia dev y preparar el PR final **dev hacia main, listo para revisión y sin fusionar**. La nota documental debe incorporarse en dev antes de la entrega definitiva; el PR final seguirá automáticamente la rama dev. Main permanece intacta. Quedan revisión por otro integrante, aceptación humana con los límites documentados y entrega académica; no se inventan aprobaciones.
+
 ## Versión, alcance y contribuciones
 
 Rama `hu-06_estabilizacion-integracion-final`, integrada por merge con dev `71d9185aba77ed8acc089aecd24d5a71dae71a1a` (PR #22–24). Se conservan el historial, las contribuciones de B14/B17, el manual y las capturas originales. Las correcciones visuales locales se conservaron en un commit previo al merge; no hubo conflictos. La autorización vigente permite commit, push de esta rama y PR borrador hacia dev; excluye modificar main o realizar merge remoto. No atribuye aprobación a otros integrantes.
