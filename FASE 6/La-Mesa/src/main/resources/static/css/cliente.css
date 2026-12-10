@@ -32,6 +32,15 @@
 .cliente-encabezado .cliente-descripcion{margin-bottom:0}
 @media(max-width:550px){.cliente-encabezado,.cliente-encabezado>div{width:100%}.cliente-encabezado .boton{width:100%}}
 .cliente-tabla th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#5e5650;background:#fbfaf8}
+/* Bandeja 05B: estado técnico del envío (no lectura); el texto acompaña siempre al color. */
+.notificaciones-lista{list-style:none;padding:0;margin:0}
+.notificacion-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.notificacion-titulo{font-size:18px!important;margin:0}
+.notificacion-mensaje{margin:0 0 16px;overflow-wrap:anywhere}
+.estado-envio{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.envio-enviada{color:#1c6336;background:#ddf1e3}
+.envio-fallida{color:#9b1c1c;background:#fbe3e3}
+.envio-pendiente{color:#6b4500;background:#fff1cc}
 /* Comprobante 08B y acciones agrupadas */
 .comprobante{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
 .comprobante-qr{background:white;border:1px solid var(--borde);border-radius:12px;padding:10px;justify-self:center}

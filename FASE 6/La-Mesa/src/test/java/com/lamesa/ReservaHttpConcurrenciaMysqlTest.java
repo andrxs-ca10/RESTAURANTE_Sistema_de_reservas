@@ -100,7 +100,7 @@ class ReservaHttpConcurrenciaMysqlTest {
         assertThat(detalle).endsWith("/comprobante");
         assertThat(get(titular, detalle).statusCode()).isEqualTo(200);
         assertThat(get(ajeno, detalle).statusCode()).isEqualTo(404);
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM notificaciones n JOIN reservas r ON r.id_reserva=n.id_reserva WHERE r.id_mesa=?", Integer.class, mesa)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM notificaciones n JOIN reservas r ON r.id_reserva=n.id_reserva WHERE r.id_mesa=?", Integer.class, mesa)).isEqualTo(1);
     }
 
     @Test

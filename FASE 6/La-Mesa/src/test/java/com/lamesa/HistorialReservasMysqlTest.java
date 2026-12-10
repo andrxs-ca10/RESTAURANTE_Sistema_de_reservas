@@ -280,8 +280,8 @@ class HistorialReservasMysqlTest {
         reserva(c.id(), "2030-01-16", "13:00", "14:00", "PENDIENTE");
         String pagina = html(mvc.perform(get("/cliente").with(como(c))).andExpect(status().isOk()).andReturn());
         assertThat(pagina).contains("href=\"/disponibilidad\"", "href=\"/cliente/reservas\"", "href=\"/mi-perfil\"")
-            .contains("/comprobante")
-            .doesNotContain("/cliente/notificaciones", "/editar", "/cancelar");
+            .contains("/comprobante", "href=\"/cliente/notificaciones\"")
+            .doesNotContain("/editar", "/cancelar");
     }
 
     @Test void jsonPuntualExistenteSeConserva() throws Exception {
