@@ -5,7 +5,7 @@
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
 <nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
-<main id="principal" class="contenido">
+<main id="principal" class="contenido" tabindex="-1">
     <h1>Trazabilidad administrativa</h1>
     <p>La bitácora muestra hasta cien cambios recientes de roles, permisos y cuentas.</p>
     <section class="tarjeta" th:if="${#lists.isEmpty(registros)}" role="status">

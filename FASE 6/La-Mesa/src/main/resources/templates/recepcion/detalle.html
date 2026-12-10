@@ -11,13 +11,13 @@
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="recepcion-layout">
   <aside class="recepcion-menu" aria-label="Navegación de recepción">
-    <a class="recepcion-marca" th:href="@{/recepcion/reservas}"><span aria-hidden="true">LM</span> La Mesa</a>
+    <a class="recepcion-marca" th:href="@{/recepcion/reservas}"><img th:src="@{/img/logo-pdf.png}" width="32" height="32" alt=""> La Mesa</a>
     <p class="recepcion-etiqueta">Recepción</p>
     <nav><a class="activo" aria-current="page" th:href="@{/recepcion/reservas(fecha=${reserva.fecha})}">Reservas del día</a><a th:href="@{/recepcion}">Mi portal</a></nav>
     <div class="recepcion-salida"><form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form></div>
   </aside>
   <div class="recepcion-pagina">
-    <header class="recepcion-cabecera-movil"><a th:href="@{/recepcion/reservas}" class="recepcion-marca"><span aria-hidden="true">LM</span> La Mesa</a><form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form></header>
+    <header class="recepcion-cabecera-movil"><a th:href="@{/recepcion/reservas}" class="recepcion-marca"><img th:src="@{/img/logo-pdf.png}" width="32" height="32" alt=""> La Mesa</a><form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form></header>
     <main id="contenido" class="recepcion-contenido recepcion-detalle" tabindex="-1">
       <a class="recepcion-volver" th:href="@{/recepcion/reservas(fecha=${reserva.fecha})}">← Volver a reservas del día</a>
       <h1>Detalle de reserva</h1>

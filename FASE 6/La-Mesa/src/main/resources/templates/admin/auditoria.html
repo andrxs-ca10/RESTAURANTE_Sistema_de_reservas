@@ -5,7 +5,7 @@
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
 <nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
-<main id="principal" class="contenido">
+<main id="principal" class="contenido" tabindex="-1">
     <h1>Registro de cambios</h1>
     <p>Últimos cien cambios administrativos registrados.</p>
     <p><a class="boton secundario" th:href="@{/admin/auditoria/bitacora}">Consultar afectado y detalle</a></p>

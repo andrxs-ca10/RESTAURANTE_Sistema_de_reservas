@@ -293,6 +293,15 @@ class HistorialReservasMysqlTest {
         assertThat(historial(como(c))).hasSize(3);
     }
 
+    @Test void navegacionIndicaUbicacionActualSinMostrarModulosDePersonal() throws Exception {
+        var c = cliente();
+        String pagina = html(mvc.perform(get("/cliente/reservas").with(como(c))).andExpect(status().isOk()).andReturn());
+        assertThat(pagina).contains("Navegación del cliente", "href=\"/cliente/reservas\" aria-current=\"page\"", "Notificaciones")
+            .doesNotContain("href=\"/admin/usuarios\"", "href=\"/recepcion\"");
+        String perfil = html(mvc.perform(get("/mi-perfil").with(como(c))).andExpect(status().isOk()).andReturn());
+        assertThat(perfil).contains("href=\"/mi-perfil\" aria-current=\"page\"");
+    }
+
     @Test void dashboardEnlazaSoloRutasExistentes() throws Exception {
         var c = cliente();
         reserva(c.id(), "2030-01-16", "13:00", "14:00", "PENDIENTE");

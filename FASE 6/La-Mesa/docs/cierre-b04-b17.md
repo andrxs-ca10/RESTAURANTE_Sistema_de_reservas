@@ -1,5 +1,7 @@
 # Verificación de cierre B04 y B17
 
+Revisión visual posterior al PR #22: [aceptación visual y accesible](aceptacion-visual-final.md). Registra correcciones y 132 medidas focalizadas actuales, conserva las evidencias técnicas inferiores y distingue la comprobación local de la aceptación humana pendiente. No se vuelve a ejecutar la regresión completa por esa revisión de presentación.
+
 ## Autorización posterior de publicación
 
 Luis autorizó publicar esta revisión mediante commit y push exclusivamente en la rama de estabilización y PR hacia dev. La comprobación previa no encontró cambios nuevos en origin/dev respecto a `818fb6ef`. Se reutilizan las 364 pruebas y evidencias inferiores: el código coincide con la copia probada, por lo que no se repite la regresión completa. Solo se actualiza esta nota documental. La autorización sustituye la restricción histórica de no publicar de las secciones siguientes; no permite merge ni modificar main, y no representa aprobación de otro integrante ni cierre formal B04/B17.

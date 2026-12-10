@@ -10,7 +10,7 @@
 <body>
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
-<main id="principal" class="contenido cliente-contenido">
+<main id="principal" class="contenido cliente-contenido" tabindex="-1">
   <a class="cliente-volver" th:href="@{/cliente}">‹ Volver a mi portal</a>
   <h1>Notificaciones</h1>
   <p class="cliente-descripcion">Avisos sobre tus reservas. «Enviada» indica que el servidor de correo aceptó el mensaje, no que lo hayas leído.</p>

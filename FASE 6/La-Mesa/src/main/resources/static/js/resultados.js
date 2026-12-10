@@ -56,12 +56,20 @@
   const anuncio = panel.querySelector("[data-panel-anuncio]");
   const vacio = panel.querySelector("[data-panel-vacio]");
   const continuar = panel.querySelector("[data-continuar]");
+  const resumenMovil = document.querySelector("[data-resumen-movil]");
 
   function actualizarPanel() {
     const elegido = grupo.querySelector(".mesa-radio:checked");
     const opcion = elegido && elegido.closest("[data-mesa]");
     for (const fila of panel.querySelectorAll("[data-panel-mesa]")) fila.hidden = !opcion;
     vacio.hidden = Boolean(opcion);
+    if (resumenMovil) {
+      resumenMovil.hidden = !opcion;
+      if (opcion) {
+        const personas = document.querySelector("#form-continuar [name=personas]").value;
+        resumenMovil.querySelector("[data-resumen-texto]").textContent = "Mesa " + opcion.dataset.numero + " · " + personas + (Number(personas) === 1 ? " persona" : " personas");
+      }
+    }
     if (continuar) continuar.disabled = !opcion;
     if (continuar) continuar.textContent = opcion ? "Continuar con Mesa " + opcion.dataset.numero : "Continuar con la mesa seleccionada";
 

@@ -1,0 +1,16 @@
+[
+  {
+    "family": "inter",
+    "package": "@fontsource-variable/inter",
+    "version": "5.3.1",
+    "source": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.1.tgz",
+    "integrity": "sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ=="
+  },
+  {
+    "family": "space-grotesk",
+    "package": "@fontsource-variable/space-grotesk",
+    "version": "5.3.1",
+    "source": "https://registry.npmjs.org/@fontsource-variable/space-grotesk/-/space-grotesk-5.3.1.tgz",
+    "integrity": "sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg=="
+  }
+]

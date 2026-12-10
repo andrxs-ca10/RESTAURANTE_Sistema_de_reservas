@@ -1,5 +1,7 @@
 # Validación responsive, accesibilidad y comparación con Figma — B15 / HU-11
 
+Revisión posterior al PR #22: [aceptación visual y accesible](aceptacion-visual-final.md). H-01 y H-05 ya están corregidos; también navegación, fuentes/tokens, portal y controles de recepción. La tabla inferior se conserva como evidencia histórica de su autora, con sus fechas y límites; sus propuestas pendientes se actualizan en el informe nuevo, sin atribuir aprobación ajena.
+
 ## 1. Alcance, entorno y límites
 
 | Dato | Valor |

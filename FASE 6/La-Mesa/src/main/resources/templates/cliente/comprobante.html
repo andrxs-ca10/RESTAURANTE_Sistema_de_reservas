@@ -10,7 +10,7 @@
 <body>
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
-<main id="principal" class="contenido cliente-contenido">
+<main id="principal" class="contenido cliente-contenido" tabindex="-1">
   <a class="cliente-volver" th:href="@{/cliente/reservas}">‹ Volver a mis reservas</a>
   <h1>Comprobante de reserva</h1>
   <p class="cliente-descripcion">Presenta este código al llegar al restaurante. El código QR contiene únicamente el código de la reserva.</p>
