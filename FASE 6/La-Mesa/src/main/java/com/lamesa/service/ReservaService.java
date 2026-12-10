@@ -21,12 +21,15 @@ public class ReservaService {
     private final Validator validator;
     private final Clock reloj;
     private final TraductorErroresReserva errores;
+    private final NotificacionReservaService notificaciones;
 
-    public ReservaService(ReservaRepository reservas, Validator validator, Clock reloj, TraductorErroresReserva errores) {
+    public ReservaService(ReservaRepository reservas, Validator validator, Clock reloj, TraductorErroresReserva errores,
+                          NotificacionReservaService notificaciones) {
         this.reservas = reservas;
         this.validator = validator;
         this.reloj = reloj.withZone(ZoneId.of("America/Bogota"));
         this.errores = errores;
+        this.notificaciones = notificaciones;
     }
 
     @Transactional
@@ -43,6 +46,8 @@ public class ReservaService {
         long idCliente = AuthService.identidad();
         try {
             long idReserva = reservas.insertar(idCliente, form);
+            // B12: misma transacción; la entrega se programa para después del commit.
+            notificaciones.registrarCreacion(idReserva);
             return reservas.buscarPropia(idReserva, idCliente)
                 .orElseThrow(() -> new IllegalStateException("La reserva creada no pudo leerse dentro de su transacción."));
         } catch (DataAccessException error) {

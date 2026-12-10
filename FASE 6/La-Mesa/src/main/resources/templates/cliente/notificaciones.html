@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notificaciones · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido">
+  <a class="cliente-volver" th:href="@{/cliente}">‹ Volver a mi portal</a>
+  <h1>Notificaciones</h1>
+  <p class="cliente-descripcion">Avisos sobre tus reservas. «Enviada» indica que el servidor de correo aceptó el mensaje, no que lo hayas leído.</p>
+
+  <ul class="notificaciones-lista" th:unless="${notificaciones.isEmpty()}" aria-label="Notificaciones de tus reservas">
+    <li class="tarjeta notificacion" th:each="n : ${notificaciones}">
+      <div class="notificacion-cabecera">
+        <h2 class="notificacion-titulo" th:text="${n.tipo == 'CREACION'} ? 'Reserva registrada' : ${n.tipo}">Reserva registrada</h2>
+        <span class="estado-envio" th:classappend="'envio-' + ${#strings.toLowerCase(n.estadoEnvio)}"
+              th:text="${n.estadoEnvio.name() == 'ENVIADA'} ? 'Correo enviado' : (${n.estadoEnvio.name() == 'FALLIDA'} ? 'Correo no enviado' : 'Envío pendiente de confirmación')">Envío</span>
+      </div>
+      <p class="notificacion-mensaje" th:text="${n.mensaje}">Mensaje</p>
+      <dl class="cliente-datos">
+        <div><dt>Reserva</dt><dd th:text="${n.codigoReserva}"></dd></div>
+        <div><dt>Fecha</dt><dd th:text="${#temporals.format(n.fechaReserva, 'dd/MM/yyyy')} + ' · ' + ${#temporals.format(n.horaInicio, 'HH:mm')}"></dd></div>
+        <div th:if="${n.fechaEnvio != null}"><dt>Enviado el</dt><dd th:text="${#temporals.format(n.fechaEnvio, 'dd/MM/yyyy HH:mm')}"></dd></div>
+      </dl>
+      <div class="cliente-acciones-fila">
+        <a class="boton secundario" th:href="@{/cliente/reservas/{id}/comprobante(id=${n.idReserva})}" th:attr="aria-label='Ver comprobante de la reserva ' + ${n.codigoReserva}">Ver comprobante</a>
+        <a class="boton secundario" th:href="@{/cliente/reservas/{id}/detalle(id=${n.idReserva})}" th:attr="aria-label='Ver detalle de la reserva ' + ${n.codigoReserva}">Ver detalle</a>
+      </div>
+    </li>
+  </ul>
+
+  <section class="tarjeta cliente-vacio" th:if="${notificaciones.isEmpty()}">
+    <h2>No tienes notificaciones</h2>
+    <p>Cuando registres una reserva recibirás aquí su aviso con el código.</p>
+    <a class="boton" th:href="@{/disponibilidad}">Buscar mesa</a>
+  </section>
+</main>
+</body>
+</html>

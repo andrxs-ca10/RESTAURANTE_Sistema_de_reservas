@@ -42,6 +42,8 @@
       <strong>Buscar mesa</strong><span>Consulta disponibilidad por fecha, horario y personas.</span></a>
     <a class="tarjeta cliente-acceso" th:href="@{/cliente/reservas}">
       <strong>Mis reservas</strong><span>Revisa tu historial y el estado de cada reserva.</span></a>
+    <a class="tarjeta cliente-acceso" th:href="@{/cliente/notificaciones}">
+      <strong>Notificaciones</strong><span>Avisos de tus reservas y estado de su envío.</span></a>
     <a class="tarjeta cliente-acceso" th:if="${cuenta.permisos.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">
       <strong>Mi perfil</strong><span>Actualiza tu nombre, correo y teléfono.</span></a>
   </nav>
