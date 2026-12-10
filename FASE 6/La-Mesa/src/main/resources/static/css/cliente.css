@@ -41,6 +41,18 @@
 .envio-enviada{color:#1c6336;background:#ddf1e3}
 .envio-fallida{color:#9b1c1c;background:#fbe3e3}
 .envio-pendiente{color:#6b4500;background:#fff1cc}
+/* Modificación 10 y confirmación de cancelación (B11) */
+.gestion-criterios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px;align-items:start}
+.gestion-criterios .gestion-error-intervalo,.gestion-criterios button{grid-column:1/-1}
+.gestion-criterios button{justify-self:start}
+.gestion-cancelar{margin-top:18px;border-top:1px solid var(--borde);padding-top:14px}
+.gestion-cancelar summary{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid #e4b8bd;border-radius:6px;color:#9b1c1c;font-weight:600;cursor:pointer;list-style:none}
+.gestion-cancelar summary::-webkit-details-marker{display:none}
+.gestion-cancelar-confirmacion{margin-top:14px;padding:16px;border:1px solid #e4b8bd;border-radius:8px;background:#fcecee}
+.gestion-cancelar-confirmacion h2{font-size:18px!important;margin:0 0 8px}
+.gestion-cancelar-confirmacion p{margin:0 0 14px}
+@media(max-width:768px){.gestion-criterios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gestion-criterios{grid-template-columns:1fr}.gestion-criterios button,.gestion-cancelar summary{width:100%;justify-content:center}}
 /* Comprobante 08B y acciones agrupadas */
 .comprobante{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
 .comprobante-qr{background:white;border:1px solid var(--borde);border-radius:12px;padding:10px;justify-self:center}
