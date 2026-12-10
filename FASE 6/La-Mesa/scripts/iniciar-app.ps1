@@ -3,7 +3,9 @@ param([switch]$EnSegundoPlano,[switch]$Pruebas)
 Entrar-ProyectoLaMesa
 Importar-EntornoLaMesa
 $nombreProceso='app-local'
-if($Pruebas){$env:DB_URL=[regex]::Replace($env:DB_URL,'^jdbc:mysql://127\.0\.0\.1:[0-9]+/','jdbc:mysql://127.0.0.1:3326/');$env:SERVER_PORT='18082';$nombreProceso='app-it'}
+if($Pruebas){$env:DB_URL=[regex]::Replace($env:DB_URL,'^jdbc:mysql://127\.0\.0\.1:[0-9]+/','jdbc:mysql://127.0.0.1:3326/');$env:SERVER_PORT='18082';$nombreProceso='app-it'
+    # La app IT nunca usa SMTP real aunque el .env privado lo configure: buzón local y credenciales vacías solo en este proceso.
+    $env:MAIL_MODE='local';$env:SMTP_HOST='';$env:SMTP_USER='';$env:SMTP_PASSWORD=''}
 if($EnSegundoPlano){
     $jar=Join-Path (Get-Location) 'target/la-mesa-0.1.0-SNAPSHOT.jar'
     if(-not (Test-Path -LiteralPath $jar)){throw 'Primero compilar con Maven Wrapper verify'}
