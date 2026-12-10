@@ -26,9 +26,9 @@ No se enlazan rutas que aún no existen: modificar y cancelar (B11), notificacio
 - Lectura en transacción `readOnly` con propagación REQUIRED. Un error de base de datos responde 503 genérico mediante `ErroresAdvice`.
 - B10 solo expone GET; no hay formularios que requieran CSRF.
 
-## Desviación temporal del contrato
+## Alineación con el contrato (B13)
 
-El contrato define `ConsultaReservaService.detallePropio(long) : ReservaResumen`. `ReservaResumen` pertenece a B03 (Andrés) y aún no está integrado en dev, por lo que no se copió ni se creó un stub. Mientras tanto, `detallePropio` devuelve `Optional<HistorialReservaItem>`, cuyos campos son un subconjunto de `ReservaResumen`. Cuando B03 se integre se coordinará el ajuste de la firma. El estado se guarda como `String` con el valor del ENUM SQL; no se creó `EstadoReserva`.
+Con B03 integrado en dev, `ConsultaReservaService.detallePropio(long)` devuelve `Optional<ReservaResumen>` (contrato §5) y reutiliza `ReservaRepository.buscarPropia` de Andrés, con la misma identidad de sesión. `HistorialReservaItem.estado` usa el enum compartido `model.EstadoReserva`. La desviación temporal anterior queda cerrada. El detalle, el historial y el panel enlazan también el comprobante 08B.
 
 `detalleRecepcion` y `/recepcion/reservas/{id}/detalle` corresponden al panel de recepción (B07) y no forman parte de este incremento.
 

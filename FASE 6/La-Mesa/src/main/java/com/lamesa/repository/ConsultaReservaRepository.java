@@ -1,6 +1,7 @@
 package com.lamesa.repository;
 
 import com.lamesa.dto.HistorialReservaItem;
+import com.lamesa.model.EstadoReserva;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -37,10 +38,6 @@ public class ConsultaReservaRepository {
             this::fila, idCliente);
     }
 
-    public Optional<HistorialReservaItem> detalle(long idCliente, long idReserva) {
-        return jdbc.query(BASE + " AND r.id_reserva = ?", this::fila, idCliente, idReserva).stream().findFirst();
-    }
-
     /** Reserva activa más cercana que aún no ha terminado, según la fecha y hora de Bogotá recibidas. */
     public Optional<HistorialReservaItem> proxima(long idCliente, LocalDate hoy, LocalTime ahora) {
         return jdbc.query(BASE + """
@@ -55,7 +52,7 @@ public class ConsultaReservaRepository {
         return new HistorialReservaItem(row.getLong("id_reserva"), row.getString("codigo_unico"),
             row.getInt("mesa"), row.getObject("fecha", LocalDate.class),
             row.getObject("hora_inicio", LocalTime.class), row.getObject("hora_fin", LocalTime.class),
-            row.getInt("numero_personas"), row.getString("estado"),
+            row.getInt("numero_personas"), EstadoReserva.valueOf(row.getString("estado")),
             row.getObject("fecha_creacion", LocalDateTime.class));
     }
 }

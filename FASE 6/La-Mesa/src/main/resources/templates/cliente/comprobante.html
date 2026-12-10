@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprobante de reserva · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido">
+  <a class="cliente-volver" th:href="@{/cliente/reservas}">‹ Volver a mis reservas</a>
+  <h1>Comprobante de reserva</h1>
+  <p class="cliente-descripcion">Presenta este código al llegar al restaurante. El código QR contiene únicamente el código de la reserva.</p>
+
+  <section class="tarjeta comprobante" aria-labelledby="titulo-codigo">
+    <div class="comprobante-qr">
+      <img th:src="@{/cliente/reservas/{id}/qr(id=${comprobante.idReserva})}" width="280" height="280"
+           th:alt="'Código QR de la reserva ' + ${comprobante.codigoUnico}" alt="Código QR de la reserva">
+    </div>
+    <div class="comprobante-datos">
+      <p class="cliente-codigo" id="titulo-codigo">Código <strong th:text="${comprobante.codigoUnico}">RES</strong></p>
+      <dl class="cliente-datos">
+        <div><dt>Estado</dt><dd><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(comprobante.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(comprobante.estado))}"></span></dd></div>
+        <div><dt>Fecha</dt><dd th:text="${#temporals.format(comprobante.fecha, 'dd/MM/yyyy')}"></dd></div>
+        <div><dt>Horario</dt><dd th:text="${#temporals.format(comprobante.horaInicio, 'HH:mm')} + ' – ' + ${#temporals.format(comprobante.horaFin, 'HH:mm')}"></dd></div>
+        <div><dt>Mesa</dt><dd th:text="${comprobante.numeroMesa}"></dd></div>
+        <div><dt>Personas</dt><dd th:text="${comprobante.personas}"></dd></div>
+      </dl>
+      <p class="aviso" th:if="${comprobante.estado.name() == 'CANCELADA' or comprobante.estado.name() == 'FINALIZADA'}">Esta reserva ya no está activa; el comprobante se conserva solo como consulta.</p>
+      <div class="comprobante-acciones">
+        <a class="boton secundario" th:href="@{/cliente/reservas/{id}/detalle(id=${comprobante.idReserva})}">Ver detalle</a>
+        <a class="boton secundario" th:href="@{/cliente}">Ir a mi portal</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

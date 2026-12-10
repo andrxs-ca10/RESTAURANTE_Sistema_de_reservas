@@ -129,7 +129,7 @@ class ReservaMysqlTest {
         mvc.perform(crear(idMesa).param("idCliente", Long.toString(idAdministrador))
                 .param("codigoUnico", "NO-DEBE-ACEPTARSE").param("estado", "CANCELADA").param("idReserva", "123"))
             .andExpect(status().is3xxRedirection())
-            .andExpect(redirectedUrlPattern("/cliente/reservas/*/detalle"));
+            .andExpect(redirectedUrlPattern("/cliente/reservas/*/comprobante"));
 
         var fila = jdbc.queryForMap("SELECT id_cliente,codigo_unico,estado,fecha_creacion FROM reservas WHERE id_mesa=?", idMesa);
         assertThat(((Number) fila.get("id_cliente")).longValue()).isEqualTo(idCliente);

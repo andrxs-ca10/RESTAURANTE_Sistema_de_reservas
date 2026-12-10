@@ -24,7 +24,10 @@
       <div><dt>Personas</dt><dd th:text="${reserva.personas}"></dd></div>
       <div><dt>Registrada el</dt><dd th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></dd></div>
     </dl>
-    <p class="aviso" th:if="${reserva.estado == 'CANCELADA' or reserva.estado == 'FINALIZADA'}">Esta reserva se conserva en tu historial y no puede reactivarse.</p>
+    <p class="aviso" th:if="${reserva.estado.name() == 'CANCELADA' or reserva.estado.name() == 'FINALIZADA'}">Esta reserva se conserva en tu historial y no puede reactivarse.</p>
+    <div class="cliente-acciones-fila">
+      <a class="boton secundario" th:href="@{/cliente/reservas/{id}/comprobante(id=${reserva.idReserva})}">Ver comprobante</a>
+    </div>
   </section>
 </main>
 </body>

@@ -32,4 +32,10 @@
 .cliente-encabezado .cliente-descripcion{margin-bottom:0}
 @media(max-width:550px){.cliente-encabezado,.cliente-encabezado>div{width:100%}.cliente-encabezado .boton{width:100%}}
 .cliente-tabla th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#5e5650;background:#fbfaf8}
+/* Comprobante 08B y acciones agrupadas */
+.comprobante{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.comprobante-qr{background:white;border:1px solid var(--borde);border-radius:12px;padding:10px;justify-self:center}
+.comprobante-qr img{display:block;width:240px;height:240px;image-rendering:pixelated}
+.comprobante-acciones,.cliente-acciones-fila{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.comprobante{grid-template-columns:1fr}.comprobante-qr img{width:min(240px,60vw);height:auto}.comprobante-acciones .boton{flex:1 1 140px}}
 @media(max-width:550px){.cliente-contenido h1{font-size:26px}.cliente-tabla caption{display:block;width:100%}.cliente-tabla td.cliente-accion:before{content:none}.cliente-vacio .boton,.cliente-proxima .boton{width:100%}}
