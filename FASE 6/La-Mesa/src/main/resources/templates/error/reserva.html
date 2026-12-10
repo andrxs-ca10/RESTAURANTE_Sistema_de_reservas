@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('No pudimos completar la reserva')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<main id="principal" class="contenido centrado">
+  <a th:replace="~{fragments/iam :: marca}"></a>
+  <section class="tarjeta">
+    <h1>No pudimos completar la operación</h1>
+    <p th:text="${mensajeReserva}">Revisa el estado de la reserva antes de continuar.</p>
+    <a class="boton" th:href="@{/panel}">Volver a mi portal</a>
+  </section>
+</main>
+</body></html>

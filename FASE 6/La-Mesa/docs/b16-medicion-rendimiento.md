@@ -32,3 +32,15 @@ No se ajustaron valores de Hikari ni archivos de infraestructura: el máximo de 
 RNF-01 queda parcialmente cubierto: se midió consulta de disponibilidad, no todas las operaciones principales. RNF-02 cuenta con una medición de sincronización además de las pruebas B05 ya ejecutadas en la suite. RNF-06 no se declara cumplido: un diagnóstico local HTTP 200 no demuestra disponibilidad durante todo el horario operativo ni un SLA de producción.
 
 Esta rama parte de `dev` y no integra B03, B06 ni B07. La prueba no afirma rendimiento de creación/confirmación de reservas, administración de mesas ni recepción. Esos flujos requieren repetición de B16 después de su integración segura. Las conclusiones se limitan a Windows/Docker/MySQL IT de esta ejecución; no representan producción, otra máquina o carga externa sostenida.
+
+## Compatibilidad B02 revisada durante la integración B04
+
+9 de diciembre de 2026. Luis autorizó expresamente una revisión puntual y la corrección exclusiva de la expectativa desactualizada en `B16RendimientoMysqlTest.java`. La prueba y su diseño original pertenecen a Andrés (`andrxs-ca10`), commit `7690df2`; no se altera esa autoría ni se declara su conformidad con esta corrección.
+
+En ese commit, `DisponibilidadController` respondía a `/disponibilidad/resultados` con `disponibilidad/formulario`, cuyo título era «Consultar disponibilidad». B02 (`098a2a7`) incorporó la vista `disponibilidad/resultados` y el título «Elegir mesa · La Mesa». La ruta, la consulta real de disponibilidad y el propósito de medir su rendimiento permanecen vigentes. El fallo anterior era la expectativa del contenido de otra pantalla, no una medición de latencia fallida.
+
+Se sustituye únicamente `contains("Consultar disponibilidad")` por `contains("<title>Elegir mesa · La Mesa</title>")`, manteniendo la verificación de identidad de la página esperada. Permanecen sin cambios HTTP 200, autenticación/CSRF, cinco calentamientos, 30 muestras secuenciales, diez concurrentes, límite estricto menor de 3000 ms, barrera y tiempos máximos, pool Hikari máximo cinco, timeout de adquisición de 5000 ms, pico observado de conexiones, percentiles y medición de sincronización/persistencia. No se elimina, omite ni deshabilita ninguna prueba ni se modifica la aplicación B02 para satisfacerla.
+
+La evidencia original de esta página conserva su fecha y entorno; los resultados de la nueva ejecución integrada se registran separadamente en `concurrencia-reservas.md`. B04 continúa parcial hasta verificar también B07/B11; esta corrección no cierra B16 globalmente ni B17.
+
+La nueva ejecución oficial integrada terminó con **266 aprobadas, 0 fallidas, 0 errores, 0 omitidas y BUILD SUCCESS**, incluidos los dos casos B16 y el empaquetado Spring Boot. En Java 25.0.4.1/MySQL 8.4 aislado: 30 secuenciales p95 262 ms y máximo 310 ms; diez concurrentes p95/máximo 425 ms; Hikari pico activo 3 de 5 y pico en espera 9; sincronización 7 ms sobre 108 mesas con estados conservados. Se mantuvo el límite estricto de 3000 ms. Estas cifras corresponden a esta ejecución local del conjunto integrado, no sustituyen la evidencia histórica ni prueban un SLA.
