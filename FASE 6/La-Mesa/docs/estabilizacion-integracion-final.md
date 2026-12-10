@@ -1,5 +1,17 @@
 # Estabilización e integración final — avance local
 
+## Actualización para publicación autorizada
+
+Luis autorizó posteriormente commit, push exclusivo de `hu-06_estabilizacion-integracion-final` y PR borrador hacia dev, sin merge remoto ni cierre B04/B17. La evidencia y el estado descritos en las secciones históricas inferiores se conservan como históricos del primer avance.
+
+El fetch encontró dev actualizado a `cd89ddfb5add98b7de2adf1e6cc42b4c8885f58e`, con PR #18/#19/#20: comprobante/QR B13, notificaciones B12 y gestión propia B11. El avance local se conservó primero en `5e40ba4` y se integró origin/dev mediante merge local. No se reescriben commits ni autores. Main y dev locales se conservan en sus referencias previas; solo se publica la rama de estabilización.
+
+Se resolvieron tres conflictos: `resultados.html`, `resultados.js` y `ResultadosDisponibilidadMysqlTest`. Se conserva el formulario remoto `form-continuar`, sus criterios, radio requerido y texto dinámico; se mantiene la mejora local que deshabilita Continuar sin mesa. No se descartan verificaciones de rendimiento, seguridad o persistencia. Los nuevos módulos se incorporan con sus implementaciones originales. El redirect temporal al detalle fue sustituido por el comprobante propio de B13, con pruebas de acceso propio/ajeno.
+
+El navegador y las 310 pruebas descritos más abajo corresponden al primer avance. La regresión posterior al merge ejecutó el script oficial sobre MySQL aislado: **349 aprobadas, 0 fallidas, 0 errores y 0 omitidas**, BUILD SUCCESS y empaquetado Spring Boot, en 4 min 41 s. Incluye 23 casos HTTP B04, 2 carreras B11 de servicio, 14 casos de gestión propia, comprobante/QR y notificaciones/SMTP de laboratorio. Se verificaron 200 archivos src idénticos a la copia probada, diff y diff del índice sin errores, doce referencias y copia SQL intactas, JAR con driver MySQL sin entorno privado, y checksums/contenedores operativos conservados. El escaneo del material preparado no encontró tokens, claves privadas ni rutas personales. No se reutiliza evidencia antigua para declarar probados los módulos nuevos. B04/B17 permanecen parciales; faltan matriz HTTP cruzada completa con B11, revisión humana, aceptación visual/accesible y entrega SMTP externa B14.
+
+## Historial del avance anterior al nuevo fetch
+
 ## Alcance y coordinación autorizada
 
 Luis autorizó actualizar dev tras el PR #17, crear `hu-06_estabilizacion-integracion-final`, integrar B07 mediante merge local y corregir integración, navegación, permisos, seguridad y compatibilidad de los módulos existentes. No autoriza publicación en esta etapa. No se implementan B11/B12/B13/B14 de Daniela.

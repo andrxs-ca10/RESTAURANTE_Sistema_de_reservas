@@ -97,10 +97,10 @@ class ReservaHttpConcurrenciaMysqlTest {
         var titular = respuestas.get(0).statusCode() == 303 ? uno : dos;
         var ajeno = respuestas.get(0).statusCode() == 303 ? dos : uno;
         String detalle = exito.headers().firstValue("location").orElseThrow();
-        assertThat(detalle).endsWith("/detalle");
+        assertThat(detalle).endsWith("/comprobante");
         assertThat(get(titular, detalle).statusCode()).isEqualTo(200);
         assertThat(get(ajeno, detalle).statusCode()).isEqualTo(404);
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM notificaciones n JOIN reservas r ON r.id_reserva=n.id_reserva WHERE r.id_mesa=?", Integer.class, mesa)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM notificaciones n JOIN reservas r ON r.id_reserva=n.id_reserva WHERE r.id_mesa=?", Integer.class, mesa)).isEqualTo(1);
     }
 
     @Test
@@ -397,7 +397,7 @@ class ReservaHttpConcurrenciaMysqlTest {
         String correo = "b04-" + sufijo + "@test.test";
         String hash = jdbc.queryForObject("SELECT contrasena_hash FROM usuarios WHERE correo='ana.torres@correo.test'", String.class);
         jdbc.update("INSERT INTO usuarios(nombre,correo,telefono,contrasena_hash,id_rol) VALUES('Fixture B04',?,?,?,?)", correo,
-            Long.toString(System.nanoTime()).substring(0, 15), hash, rol);
+            String.format("%015d", Math.floorMod(System.nanoTime(), 1_000_000_000_000_000L)), hash, rol);
         return login(correo, "DEMO_CLIENTE_PASSWORD");
     }
 

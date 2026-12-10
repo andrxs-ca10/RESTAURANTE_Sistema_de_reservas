@@ -76,9 +76,9 @@ public class ReservaController {
         }
 
         var creada = reservas.crear(form);
-        // Temporal hasta integrar B13: el detalle existente valida permiso e identidad del propietario.
+        // B13: comprobante 08B; valida de nuevo permiso e identidad del propietario.
         solicitud.setAttribute(View.RESPONSE_STATUS_ATTRIBUTE, HttpStatus.SEE_OTHER);
-        return "redirect:/cliente/reservas/" + creada.idReserva() + "/detalle";
+        return "redirect:/cliente/reservas/" + creada.idReserva() + "/comprobante";
     }
 
     private void cargarMesaSeleccionada(CrearReservaForm form, BindingResult errores, Model modelo,

@@ -2,6 +2,16 @@
 
 Revisión local del 10 de diciembre de 2026, rama `hu-06_estabilizacion-integracion-final`. El plazo informado por Luis es 10 de diciembre, 08:00 America/Bogota. Esta matriz identifica cobertura y brechas; no certifica entrega definitiva, aprobación de compañeros ni cierre B17.
 
+## Actualización previa a publicación
+
+El fetch posterior incorporó `origin/dev` en `cd89ddfb5add98b7de2adf1e6cc42b4c8885f58e`, con los PR #18 (B13), #19 (B12) y #20 (B11). Se integran sus commits originales por merge, sin duplicar funcionalidades ni atribuir su autoría al integrador. La matriz siguiente se conserva como **auditoría histórica anterior a ese fetch**: sus referencias a módulos ausentes ya no describen el árbol preparado para publicar.
+
+Estado actualizado: las 17 pantallas principales tienen rutas; la 10 ahora está en `/cliente/reservas/{id}/editar`. Están incorporadas modificación/cancelación propias, bandeja de notificaciones y comprobante/QR protegido. Creación redirige ahora al comprobante del propietario, sustituyendo el detalle temporal. Esto acredita incorporación funcional, no aceptación visual de las 17 pantallas ni finalización de todas las HU.
+
+La regresión posterior al merge se registra en [estabilización](estabilizacion-integracion-final.md). B04 continúa parcial: las carreras propias B11 de servicio no sustituyen la matriz HTTP cruzada completa de creación/modificación/cancelación/recepción. B14 y entrega SMTP externa, revisión humana y aceptación visual/accesible permanecen pendientes. El navegador descrito anteriormente se ejecutó sobre el árbol previo; no se atribuye ese recorrido a los nuevos módulos.
+
+## Auditoría histórica anterior a los PR #18–20
+
 ## Fuentes y método
 
 Se extrajeron los DOCX y PDF conservados en `reference/FASE 1` a `reference/FASE 4` y el PDF corregido de Fase 5 (58 páginas). Se contrastaron criterios de aceptación, 20 RF, 8 RNF, 14 RN, arquitectura, secuencia y estados, esquema SQL, fichas 01–17 y guion T1–T11. Se renderizaron las 17 fichas Desktop de Fase 5, páginas pares 6–38, para revisión panorámica; ese contraste no sustituye una comparación exhaustiva con tokens Figma ni la prueba de todas las variantes Mobile/Tablet.

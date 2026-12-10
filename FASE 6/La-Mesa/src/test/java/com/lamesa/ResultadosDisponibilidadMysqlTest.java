@@ -116,11 +116,15 @@ class ResultadosDisponibilidadMysqlTest {
             .contains("Seleccionar una mesa no la reserva ni la bloquea");
     }
 
-    @Test void seleccionEnlazaAlFormularioRealB03SinEscribirUnaReserva() throws Exception {
-        mesa(4, "Salon B02");
+    @Test void continuarEnviaPorGetALaConfirmacionConCriteriosSinFormulariosDeEscritura() throws Exception {
+        int id = mesa(4, "Salon B02");
         String pagina = html(resultados(consulta("2").with(actor("CLIENTE"))));
-        assertThat(pagina).contains("id=\"seleccion-reserva\"", "action=\"/cliente/reservas/nueva\" method=\"get\"",
-            "form=\"seleccion-reserva\"", "Continuar con la reserva");
+        // B13: paso 3 (08) por GET con los criterios; el radio elegido aporta idMesa mediante form="form-continuar".
+        assertThat(pagina).contains("id=\"form-continuar\"", "action=\"/cliente/reservas/nueva\" method=\"get\"",
+                "name=\"fecha\" value=\"2030-01-16\"", "name=\"horaInicio\" value=\"13:00\"", "name=\"horaFin\" value=\"14:00\"",
+                "name=\"personas\" value=\"2\"", "Continuar con la mesa seleccionada")
+            .contains("name=\"idMesa\" form=\"form-continuar\" required value=\"" + id + "\"");
+
         // El único POST es el cierre de sesión del fragmento compartido de navegación.
         assertThat(pagina.split("method=\"post\"", -1)).hasSize(2);
         assertThat(pagina).contains("action=\"/logout\" method=\"post\"");
@@ -177,7 +181,7 @@ class ResultadosDisponibilidadMysqlTest {
         assertThat(result.getModelAndView().getModel().get("puedeReservar")).isEqualTo(false);
         assertThat(ids(result)).contains((long) id);
         assertThat(html(result)).contains("Mesa " + numero(id), "solo informativa")
-            .doesNotContain("type=\"radio\"", "data-panel", "Seleccionar mesa");
+            .doesNotContain("type=\"radio\"", "data-panel", "Seleccionar mesa", "/cliente/reservas/nueva", "Continuar con");
     }
 
     @Test void anonimoYRolSinPermisoNoVenResultados() throws Exception {

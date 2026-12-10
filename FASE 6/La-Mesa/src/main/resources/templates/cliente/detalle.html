@@ -13,6 +13,8 @@
 <main id="principal" class="contenido cliente-contenido">
   <a class="cliente-volver" th:href="@{/cliente/reservas}">‹ Volver a mis reservas</a>
   <h1>Detalle de la reserva</h1>
+  <p class="mensaje exito" role="status" th:if="${param.modificada != null}">Reserva modificada. El código se conserva y MySQL verificó la nueva disponibilidad.</p>
+  <p class="mensaje exito" role="status" th:if="${param.cancelada != null}">Reserva cancelada. Se conserva en tu historial y su horario quedó libre.</p>
   <section class="tarjeta" aria-labelledby="titulo-codigo">
     <p class="cliente-codigo" id="titulo-codigo">Código <strong th:text="${reserva.codigoUnico}">RES</strong></p>
     <dl class="cliente-datos">
@@ -24,7 +26,22 @@
       <div><dt>Personas</dt><dd th:text="${reserva.personas}"></dd></div>
       <div><dt>Registrada el</dt><dd th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></dd></div>
     </dl>
-    <p class="aviso" th:if="${reserva.estado == 'CANCELADA' or reserva.estado == 'FINALIZADA'}">Esta reserva se conserva en tu historial y no puede reactivarse.</p>
+    <p class="aviso" th:if="${reserva.estado.name() == 'CANCELADA' or reserva.estado.name() == 'FINALIZADA'}">Esta reserva se conserva en tu historial y no puede reactivarse.</p>
+    <div class="cliente-acciones-fila">
+      <a class="boton secundario" th:href="@{/cliente/reservas/{id}/comprobante(id=${reserva.idReserva})}">Ver comprobante</a>
+      <a class="boton secundario" th:if="${reserva.estado.name() == 'PENDIENTE' or reserva.estado.name() == 'CONFIRMADA'}"
+         th:href="@{/cliente/reservas/{id}/editar(id=${reserva.idReserva})}">Modificar</a>
+    </div>
+    <details class="gestion-cancelar" th:if="${reserva.estado.name() == 'PENDIENTE' or reserva.estado.name() == 'CONFIRMADA'}">
+      <summary>Cancelar reserva</summary>
+      <div class="gestion-cancelar-confirmacion">
+        <h2>¿Deseas cancelar esta reserva?</h2>
+        <p>La reserva se conserva en tu historial con estado Cancelada y no podrá reactivarse. Si lo necesitas, podrás crear una nueva.</p>
+        <form th:action="@{/cliente/reservas/{id}/cancelar(id=${reserva.idReserva})}" method="post">
+          <button type="submit">Sí, cancelar reserva</button>
+        </form>
+      </div>
+    </details>
   </section>
 </main>
 </body>

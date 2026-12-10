@@ -30,10 +30,12 @@ Para ejecutar la aplicación con configuración propia válida, usar `scripts/in
 
 HTTP: validación de formularios mediante BindingResult; reglas/conflictos 409 seguros; infraestructura o error técnico no clasificado 503; recurso propio ajeno/inexistente 404; falta de rol/permiso o CSRF 403; acceso sin sesión conforme al login. No se muestran SQL, stack traces ni causas del proveedor. No hay reintentos automáticos ante una escritura o commit de resultado desconocido.
 
-## Componentes que aún impiden la entrega completa
+## Incorporaciones remotas y pendientes de entrega
 
-B11 debe aportar modificación/cancelación propias y sus verificaciones de identidad, estados terminales, liberación de horario y concurrencia. B12/B13/B14 deben aportar notificación transaccional y posterior al commit, bandeja, comprobante/QR propio y evidencia de entrega externa. No se sustituyen por controles provisionales ni se marcan aprobados porque exista una tabla o librería.
+Antes de publicar se incorporó por merge `origin/dev` en `cd89ddfb5add98b7de2adf1e6cc42b4c8885f58e`: B11 (modificar/cancelar), B12 (notificaciones) y B13 (comprobante/QR) conservan historia y autoría originales. No se reimplementaron. La creación ya redirige al comprobante propio y los enlaces de selección usan el contrato remoto `form-continuar`. Consultar las guías `gestion-reservas.md`, `notificaciones-reserva.md` y `comprobante-qr.md` de sus contribuyentes.
 
-Hasta B13, crear redirige temporalmente al detalle propio existente; este ajuste debe reconciliarse con el comprobante real. La función de correo local no acredita SMTP externo. La recuperación de acceso existente conserva su comportamiento y su evidencia separada.
+Las nuevas suites se incluyen en la regresión oficial del árbol reconciliado, documentada en [estabilización](estabilizacion-integracion-final.md). Las verificaciones SMTP de laboratorio no acreditan entrega externa: B14 sigue pendiente. LOCAL conserva PENDIENTE; un resultado indeterminado no se reenvía automáticamente, según el contrato original del módulo.
 
-La aceptación final requiere integrar esos incrementos con revisión humana, repetir regresión y carreras B04 contra B11, completar T3/T5/T6, validar las variantes visuales/accesibles pendientes y revisar la entrega con el equipo. B04/HU-06 y B17 permanecen parciales. No se altera main ni se publica esta rama sin autorización posterior de Luis.
+La aceptación final requiere completar la matriz de carreras HTTP cruzadas con B11 y recepción, recorrer T3/T5/T6 sobre la versión integrada, revisar las 17 pantallas y variantes con sus propietarios, completar accesibilidad y la revisión humana. B04/HU-06 y B17 permanecen parciales. El recorrido de navegador previo no se presenta como prueba de los módulos recién incorporados.
+
+La autorización posterior permite commit, push de esta rama y PR borrador a dev. No permite merge remoto, push directo a dev ni modificación de main. La documentación histórica se conserva diferenciada de este estado actualizado.

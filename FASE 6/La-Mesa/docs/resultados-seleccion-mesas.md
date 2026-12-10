@@ -33,9 +33,9 @@ La referencia visual son los marcos de escritorio `07_Resultados` y `07B_Plano_M
 
 La ruta conserva la protección de B01: rol CLIENTE, RECEPCIONISTA o ADMINISTRADOR más `CONSULTAR_DISPONIBILIDAD`, tanto en el matcher como en el servicio. Solo cuando `puedeReservar` es verdadero (cliente con `GESTIONAR_RESERVAS_PROPIAS`) se muestran los radios y el panel. Recepción y administración ven los resultados como información. `puedeReservar` es una ayuda de presentación: no autoriza ninguna escritura.
 
-## Entrega preparada para B03 (pantalla 08)
+## Integración con B03 (pantalla 08), aplicada en B13
 
-La pantalla 08 de Andrés aún no existe, así que no se enlaza ni hay botón «Continuar». Cuando B03 se integre, el contrato (§6) define:
+El panel de selección incluye ahora `form#form-continuar` (GET `/cliente/reservas/nueva`) con los cuatro criterios ocultos. Los radios pertenecen a ese formulario mediante el atributo `form` y son `required`, de modo que sin JavaScript el navegador exige una mesa. El botón dice «Continuar con la mesa seleccionada» y el JS lo cambia a «Continuar con Mesa N». Recepción y administración siguen sin formulario. La definición original del contrato (§6) era:
 
     GET /cliente/reservas/nueva?fecha=…&horaInicio=…&horaFin=…&personas=…&idMesa=…
 

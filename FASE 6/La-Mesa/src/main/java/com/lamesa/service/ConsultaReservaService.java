@@ -1,7 +1,9 @@
 package com.lamesa.service;
 
 import com.lamesa.dto.HistorialReservaItem;
+import com.lamesa.dto.ReservaResumen;
 import com.lamesa.repository.ConsultaReservaRepository;
+import com.lamesa.repository.ReservaRepository;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -14,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Consulta de reservas propias del cliente autenticado (HU-11). La identidad procede siempre de la sesión.
- * detallePropio devuelve HistorialReservaItem mientras ReservaResumen (B03) no esté integrado en dev.
+ * detallePropio devuelve ReservaResumen (contrato §5) reutilizando la lectura propia de ReservaRepository (B03).
  */
 @Service
 @Profile("mysql")
@@ -22,10 +24,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ConsultaReservaService {
     private final ConsultaReservaRepository reservas;
+    private final ReservaRepository reservasPropias;
     private final Clock reloj;
 
-    public ConsultaReservaService(ConsultaReservaRepository reservas, Clock reloj) {
+    public ConsultaReservaService(ConsultaReservaRepository reservas, ReservaRepository reservasPropias, Clock reloj) {
         this.reservas = reservas;
+        this.reservasPropias = reservasPropias;
         this.reloj = reloj.withZone(ZoneId.of("America/Bogota"));
     }
 
@@ -33,11 +37,11 @@ public class ConsultaReservaService {
         return List.copyOf(reservas.historial(AuthService.identidad()));
     }
 
-    public Optional<HistorialReservaItem> detallePropio(long idReserva) {
+    public Optional<ReservaResumen> detallePropio(long idReserva) {
         if (idReserva <= 0 || idReserva > Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Identificador de reserva inválido.");
         }
-        return reservas.detalle(AuthService.identidad(), idReserva);
+        return reservasPropias.buscarPropia(idReserva, AuthService.identidad());
     }
 
     public Optional<HistorialReservaItem> proximaPropia() {
