@@ -4,6 +4,7 @@ import com.lamesa.dto.CrearReservaForm;
 import com.lamesa.exception.ConsultaDisponibilidadException;
 import com.lamesa.service.DisponibilidadService;
 import com.lamesa.service.ReservaService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import java.time.Clock;
@@ -14,6 +15,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import org.springframework.context.annotation.Profile;
 import org.springframework.format.Formatter;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.View;
 
 @Controller
 @Profile("mysql")
@@ -63,7 +66,7 @@ public class ReservaController {
 
     @PostMapping("/cliente/reservas")
     public String crear(@Valid @ModelAttribute("reserva") CrearReservaForm form,
-                        BindingResult errores, Model modelo, HttpServletResponse respuesta) {
+                        BindingResult errores, Model modelo, HttpServletResponse respuesta, HttpServletRequest solicitud) {
         if (errores.hasErrors()) {
             return "reservas/nueva";
         }
@@ -73,8 +76,9 @@ public class ReservaController {
         }
 
         var creada = reservas.crear(form);
-        // El comprobante 08B lo implementa B13; se conserva la ruta acordada sin duplicar su controlador.
-        return "redirect:/cliente/reservas/" + creada.idReserva() + "/comprobante";
+        // Temporal hasta integrar B13: el detalle existente valida permiso e identidad del propietario.
+        solicitud.setAttribute(View.RESPONSE_STATUS_ATTRIBUTE, HttpStatus.SEE_OTHER);
+        return "redirect:/cliente/reservas/" + creada.idReserva() + "/detalle";
     }
 
     private void cargarMesaSeleccionada(CrearReservaForm form, BindingResult errores, Model modelo,

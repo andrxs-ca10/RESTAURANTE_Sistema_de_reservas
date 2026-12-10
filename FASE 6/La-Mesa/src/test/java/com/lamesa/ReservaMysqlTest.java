@@ -129,7 +129,7 @@ class ReservaMysqlTest {
         mvc.perform(crear(idMesa).param("idCliente", Long.toString(idAdministrador))
                 .param("codigoUnico", "NO-DEBE-ACEPTARSE").param("estado", "CANCELADA").param("idReserva", "123"))
             .andExpect(status().is3xxRedirection())
-            .andExpect(redirectedUrlPattern("/cliente/reservas/*/comprobante"));
+            .andExpect(redirectedUrlPattern("/cliente/reservas/*/detalle"));
 
         var fila = jdbc.queryForMap("SELECT id_cliente,codigo_unico,estado,fecha_creacion FROM reservas WHERE id_mesa=?", idMesa);
         assertThat(((Number) fila.get("id_cliente")).longValue()).isEqualTo(idCliente);
@@ -209,7 +209,8 @@ class ReservaMysqlTest {
     void capacidadInsuficienteLaRechazaMySqlSinGuardarUnaFila() throws Exception {
         int idMesa = mesa(1, "LIBRE");
 
-        var respuesta = mvc.perform(crear(idMesa)).andExpect(status().isServiceUnavailable()).andReturn();
+        // Contrato B03/B04: una regla SQL identificada responde 409, no un fallo de infraestructura.
+        var respuesta = mvc.perform(crear(idMesa)).andExpect(status().isConflict()).andReturn();
 
         assertThat(respuesta.getResponse().getContentAsString()).doesNotContain("SQLException", "45000", "RN-02");
         assertThat(reservasEnMesa(idMesa)).isZero();
@@ -222,7 +223,7 @@ class ReservaMysqlTest {
         jdbc.update("INSERT INTO reservas(id_cliente,id_mesa,fecha,hora_inicio,hora_fin,numero_personas) VALUES(?,?,?,'13:00','14:00',2)",
             idCliente, idMesa, java.sql.Date.valueOf("2030-01-16"));
 
-        var respuesta = mvc.perform(crear(idMesa)).andExpect(status().isServiceUnavailable()).andReturn();
+        var respuesta = mvc.perform(crear(idMesa)).andExpect(status().isConflict()).andReturn();
 
         assertThat(respuesta.getResponse().getContentAsString()).doesNotContain("SQLException", "45000", "RN-01");
         assertThat(reservasEnMesa(idMesa)).isEqualTo(1);

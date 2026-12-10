@@ -176,7 +176,7 @@ class B16RendimientoMysqlTest {
             HttpResponse.BodyHandlers.ofString());
         long duracionMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - inicio);
         assertThat(respuesta.statusCode()).isEqualTo(200);
-        assertThat(respuesta.body()).contains("Consultar disponibilidad");
+        assertThat(respuesta.body()).contains("<title>Elegir mesa · La Mesa</title>");
         return duracionMs;
     }
 

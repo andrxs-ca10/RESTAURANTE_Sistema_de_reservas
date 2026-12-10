@@ -8,6 +8,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import org.springframework.context.annotation.Profile;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +20,13 @@ public class ReservaService {
     private final ReservaRepository reservas;
     private final Validator validator;
     private final Clock reloj;
+    private final TraductorErroresReserva errores;
 
-    public ReservaService(ReservaRepository reservas, Validator validator, Clock reloj) {
+    public ReservaService(ReservaRepository reservas, Validator validator, Clock reloj, TraductorErroresReserva errores) {
         this.reservas = reservas;
         this.validator = validator;
         this.reloj = reloj.withZone(ZoneId.of("America/Bogota"));
+        this.errores = errores;
     }
 
     @Transactional
@@ -38,8 +41,13 @@ public class ReservaService {
         // La disponibilidad previa es orientativa; el trigger SQL vuelve a bloquear y validar la mesa al insertar.
         form.aIntervalo();
         long idCliente = AuthService.identidad();
-        long idReserva = reservas.insertar(idCliente, form);
-        return reservas.buscarPropia(idReserva, idCliente)
-            .orElseThrow(() -> new IllegalStateException("La reserva creada no pudo leerse dentro de su transacción."));
+        try {
+            long idReserva = reservas.insertar(idCliente, form);
+            return reservas.buscarPropia(idReserva, idCliente)
+                .orElseThrow(() -> new IllegalStateException("La reserva creada no pudo leerse dentro de su transacción."));
+        } catch (DataAccessException error) {
+            // Propagar la excepción no comprobada permite al interceptor transaccional revertir toda la operación.
+            throw errores.traducir(error);
+        }
     }
 }
