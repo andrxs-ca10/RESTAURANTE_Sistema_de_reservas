@@ -1,5 +1,10 @@
 # Aceptación visual y accesible — revisión posterior al PR #22
 
+## Estado vigente tras PR #22–24
+
+Ver [validación definitiva](entrega-validacion-definitiva.md): 365 pruebas sin fallos/errores/omisiones, 37 HTTP, Docker y cuatro contextos verificados; correcciones visuales conservadas, B14 externo documentado y B17 de Laura incorporados. La revisión humana y los límites de accesibilidad/compatibilidad permanecen explícitos. Las notas inferiores describen revisiones anteriores y no sustituyen este estado.
+
+
 ## Alcance y referencias
 
 Base: dev `9223ef9`, actualizada por fast-forward, en la rama de estabilización existente. Main intacta; sin publicación de esta revisión. Luis autoriza corregir exclusivamente diferencias visuales/accesibles comprobadas, reutilizando B15 y las 114 medidas de B17. No se repiten auditorías técnicas ni se modifica B14.

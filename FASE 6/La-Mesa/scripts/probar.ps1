@@ -1,6 +1,8 @@
 . "$PSScriptRoot/entorno.ps1"
 Entrar-ProyectoLaMesa
 Importar-EntornoLaMesa
+# Las pruebas nunca usan SMTP real aunque el .env privado lo configure: buzón local y credenciales vacías solo en este proceso.
+$env:MAIL_MODE='local';$env:SMTP_HOST='';$env:SMTP_USER='';$env:SMTP_PASSWORD=''
 docker compose -f compose.pruebas.yaml up -d --wait --wait-timeout 180 mysql
 if ($LASTEXITCODE -ne 0) { throw 'No está saludable la base aislada de integración' }
 & "$PSScriptRoot/migrar-bd.ps1" -Pruebas

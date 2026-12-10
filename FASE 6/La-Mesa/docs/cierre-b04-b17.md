@@ -1,5 +1,10 @@
 # Verificación de cierre B04 y B17
 
+## Estado vigente tras PR #22–24
+
+Ver [validación definitiva](entrega-validacion-definitiva.md): 365 pruebas sin fallos/errores/omisiones, 37 HTTP, Docker y cuatro contextos verificados; correcciones visuales conservadas, B14 externo documentado y B17 de Laura incorporados. La revisión humana y los límites de accesibilidad/compatibilidad permanecen explícitos. Las notas inferiores describen revisiones anteriores y no sustituyen este estado.
+
+
 Revisión visual posterior al PR #22: [aceptación visual y accesible](aceptacion-visual-final.md). Registra correcciones y 132 medidas focalizadas actuales, conserva las evidencias técnicas inferiores y distingue la comprobación local de la aceptación humana pendiente. No se vuelve a ejecutar la regresión completa por esa revisión de presentación.
 
 ## Autorización posterior de publicación
@@ -54,19 +59,19 @@ La corrección Windows/Linux CRLF demostrada en PR #21 se conserva, sin volver a
 
 | HU / RF | Validación disponible | Estado técnico local |
 |---|---|---|
-| 01 / RF01 | Registro, CLIENTE fijo, formatos/duplicados; IAM y 03 | Funcional verificada; aceptación visual final pendiente. |
+| 01 / RF01 | Registro, CLIENTE fijo, formatos/duplicados; IAM y 03 | Funcional verificada; revisión visual ejecutada y aceptación humana pendiente. |
 | 02 / RF02 | Alta/edición, unicidad, capacidad, estados; B06/T8 | Verificada. |
 | 03 / RF03 | SQL real, criterios, lista/plano, selección; B01/B02/T3/T4/B16 | Verificada; rendimiento local, sin SLA productivo. |
-| 04 / RF04–06 | Identidad, código/estado SQL, notificación transaccional/afterCommit, QR propio | B03/B12/B13 integrados; entrega externa B14 pendiente. |
+| 04 / RF04–06 | Identidad, código/estado SQL, notificación transaccional/afterCommit, QR propio | B03/B12/B13 integrados; B14 externo documentado por su autora, recepción confirmada por titular; límites en entrega definitiva. |
 | 05 / RF07–08 | Panel real, orden/fecha/filtros, acciones; B07/T7/HTTP | Verificada. |
-| 06 / RF09–10 | 37 HTTP, conexiones independientes, cruces, rollback y terminales | Brecha técnica HTTP B04 con B07/B11 resuelta localmente; revisión/publicación pendiente. |
+| 06 / RF09–10 | 37 HTTP, conexiones independientes, cruces, rollback y terminales | 37 HTTP aprobados también en regresión definitiva; revisión humana del último PR pendiente. |
 | 07 / RF11–12 | Modificar/cancelar propias, código/historial/liberación; B11/T5/T6 | Verificada; corregido permiso opcional de consulta. |
 | 08 / RF13–14 | Revisar/confirmar, último admin, revocación, auditoría/afectado; B09/IAM/T10 | Verificada; no conformidad humana atribuida. |
 | 09 / RF15–16 | Login, bloqueo/sesión, destinos autorizados, logout; T2/T11 | Verificada. |
 | 10 / RF17 | Perfil por identidad, validación y duplicados; IAM/11 | Verificada. |
 | 11 / RF18 | Portal/historial por titular, orden/estado/detalle/enlaces; B10 | Verificada. |
 | 12 / RF19 | Tres criterios parametrizados, vacío/detalle mínimo/permiso; B08/T9 | Verificada. |
-| Complemento RF20 | Recuperación local, límites, vencimiento/uso único, BCrypt | Automatizado local; SMTP externo B14 pendiente. |
+| Complemento RF20 | Recuperación local, límites, vencimiento/uso único, BCrypt | Automatizado local; SMTP externo documentado por autora y confirmado por titular, sin leer ni usar código. |
 
 ### T1–T11 y fases académicas
 

@@ -1,5 +1,10 @@
 # Entrega técnica — preparación del incremento integrado
 
+## Estado vigente tras PR #22–24
+
+Ver [validación definitiva](entrega-validacion-definitiva.md): 365 pruebas sin fallos/errores/omisiones, 37 HTTP, Docker y cuatro contextos verificados; correcciones visuales conservadas, B14 externo documentado y B17 de Laura incorporados. La revisión humana y los límites de accesibilidad/compatibilidad permanecen explícitos. Las notas inferiores describen revisiones anteriores y no sustituyen este estado.
+
+
 Estado: preparación local, no publicación ni cierre de B17. Consultar [evidencia de estabilización](estabilizacion-integracion-final.md) y [auditoría de fases 1–5](auditoria-cumplimiento-fases-1-5.md) antes de presentar el proyecto como completo.
 
 Después del PR #21, el estado vigente es [cierre B04/B17](cierre-b04-b17.md). La matriz HTTP cruzada y el recorrido integrado se verifican en esa revisión; la entrega externa B14, aceptación visual/accesible y revisión humana siguen pendientes. Los comandos de esta guía se conservan.
