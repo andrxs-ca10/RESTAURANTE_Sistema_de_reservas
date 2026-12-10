@@ -2,6 +2,8 @@
 
 Estado: preparación local, no publicación ni cierre de B17. Consultar [evidencia de estabilización](estabilizacion-integracion-final.md) y [auditoría de fases 1–5](auditoria-cumplimiento-fases-1-5.md) antes de presentar el proyecto como completo.
 
+Después del PR #21, el estado vigente es [cierre B04/B17](cierre-b04-b17.md). La matriz HTTP cruzada y el recorrido integrado se verifican en esa revisión; la entrega externa B14, aceptación visual/accesible y revisión humana siguen pendientes. Los comandos de esta guía se conservan.
+
 ## Plataforma y configuración
 
 Se mantienen Java 25, Spring Boot 4.2.0, Maven Wrapper 3.9.11, MVC/Thymeleaf, Spring Security/IAM existente, JDBC y MySQL 8.4. No hay H2, ORM, servicios alternativos de reserva, nuevas migraciones ni cambios al SQL académico. Zona: America/Bogota; intervalos del mismo día [inicio,fin), con contiguos compatibles.

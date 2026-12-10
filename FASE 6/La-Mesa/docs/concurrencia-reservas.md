@@ -1,5 +1,7 @@
 # B04 — Concurrencia y errores seguros de reservas
 
+**Estado vigente:** [cierre B04/B17](cierre-b04-b17.md) desde dev `818fb6ef`, con 37 casos HTTP reales de creación, modificación/cancelación, confirmación y reubicación. La brecha técnica B07/B11 queda verificada localmente; las secciones siguientes conservan el historial de incrementos anteriores. Revisión/publicación de esta corrección y aceptación final siguen pendientes; no se declara B17 terminada.
+
 Avance independiente de HU-06. No implementa la creación, modificación o cancelación de reservas ni acredita todavía concurrencia HTTP. Los contratos comunes siguen en [contratos técnicos](colaboracion/Contratos-Tecnicos-La-Mesa.md), [matriz de propiedad](colaboracion/Matriz-Propiedad-Archivos-La-Mesa.md) y [guía colaborativa](colaboracion/Guia-Trabajo-Colaborativo-La-Mesa.md).
 
 ## Componentes disponibles

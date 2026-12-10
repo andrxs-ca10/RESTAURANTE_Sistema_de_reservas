@@ -6,7 +6,7 @@ En el repositorio oficial, abrir esta aplicación desde `FASE 6/La-Mesa`. La lí
 
 Para ejecutar una copia del avance sin las credenciales del autor, seguir [las instrucciones de entrega](docs/entrega-avance.md). El script `scripts/preparar-entorno.ps1` genera un .env nuevo solo cuando no existe; conserva las configuraciones privadas existentes.
 
-**Avance integrado local:** disponibilidad, selección/creación, historial, recepción, mesas, búsqueda e IAM conectados. Regresión actual: **349 pruebas aprobadas**; B04/B17 siguen parciales. Consultar [estabilización y verificaciones](docs/estabilizacion-integracion-final.md), [auditoría de las 12 HU y 17 pantallas](docs/auditoria-cumplimiento-fases-1-5.md) y [preparación de entrega](docs/entrega-integracion-final.md). Modificación/cancelación, notificaciones y QR fueron incorporados desde dev con sus commits originales; SMTP externo y las verificaciones finales cruzadas siguen pendientes. Los informes de etapas 2 y 3 se conservan como evidencia histórica.
+**Avance integrado local:** disponibilidad, selección/creación, historial, recepción, mesas, búsqueda, gestión propia, notificaciones, QR e IAM conectados. Regresión actual: **364 pruebas aprobadas**, incluidas 37 HTTP; las 349 anteriores se conservan. Consultar [cierre técnico B04/B17](docs/cierre-b04-b17.md), [auditoría de las 12 HU y 17 pantallas](docs/auditoria-cumplimiento-fases-1-5.md) y [preparación de entrega](docs/entrega-integracion-final.md). Las carreras HTTP B07/B11 ya se verificaron localmente; B14/SMTP externo, aceptación visual/accesible y revisión/publicación autorizada siguen pendientes. B04/B17 no se declaran formalmente terminadas. Los informes anteriores se conservan como históricos.
 
 ## Abrir la aplicación
 

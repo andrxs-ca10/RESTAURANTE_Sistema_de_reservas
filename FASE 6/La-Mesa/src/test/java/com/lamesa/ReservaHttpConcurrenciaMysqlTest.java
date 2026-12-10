@@ -358,6 +358,185 @@ class ReservaHttpConcurrenciaMysqlTest {
         assertThat(jdbc.queryForObject("SELECT fecha FROM reservas WHERE id_reserva=?", LocalDate.class, id)).isEqualTo(fecha);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"crear", "modificar", "reubicar"})
+    void modificacionCompitePorDestinoConCreacionGestionYRecepcion(String rival) throws Exception {
+        var cliente = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        var otro = loginOtro();
+        long propia = reservar(cliente, mesa);
+        int origen = nuevaMesa();
+        long ajena = reservar(otro, origen);
+        int destino = nuevaMesa();
+        String codigoPropia = codigo(propia), codigoAjena = codigo(ajena);
+        long titular = titular(propia), antes = secuencia();
+        var personal = login("recepcion@restaurante.test", "DEMO_RECEPCION_PASSWORD");
+        var punto = new PuntoInsercion(new CyclicBarrier(2), null, "INSERT INTO reservas", "UPDATE reservas SET id_mesa");
+        var respuestas = simultaneas(punto, () -> modificar(cliente, propia, destino), () -> switch (rival) {
+            case "crear" -> crearEn(otro, destino);
+            case "modificar" -> modificar(otro, ajena, destino);
+            default -> mover(personal, ajena, destino, "");
+        });
+        assertThat(respuestas).extracting(HttpResponse::statusCode).containsExactlyInAnyOrder(303, 409);
+        assertThat(punto.conexiones).hasSize(2);
+        respuestas.forEach(this::sinDetallesInternos);
+        assertThat(activas(destino)).isEqualTo(1);
+        assertThat(mesaDe(propia)).isEqualTo(respuestas.get(0).statusCode() == 303 ? destino : mesa);
+        assertThat(codigo(propia)).isEqualTo(codigoPropia);
+        assertThat(codigo(ajena)).isEqualTo(codigoAjena);
+        assertThat(titular(propia)).isEqualTo(titular);
+        assertThat(secuencia()).isEqualTo(antes + (rival.equals("crear") && respuestas.get(1).statusCode() == 303 ? 1 : 0));
+        sinCruces(destino);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"confirmar", "reubicar", "modificar", "cancelar"})
+    void cancelacionSeSerializaConLasAccionesDeGestionYRecepcion(String accion) throws Exception {
+        var cliente = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        var segundaSesion = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        var personal = login("recepcion@restaurante.test", "DEMO_RECEPCION_PASSWORD");
+        long id = reservar(cliente, mesa);
+        int destino = nuevaMesa();
+        String codigo = codigo(id);
+        long titular = titular(id), antes = secuencia();
+        int avisos = avisos(id);
+        var punto = new PuntoInsercion(new CyclicBarrier(2), null, "SELECT estado FROM reservas");
+        var respuestas = simultaneas(punto, () -> cancelar(cliente, id), () -> switch (accion) {
+            case "confirmar" -> confirmar(personal, id);
+            case "reubicar" -> mover(personal, id, destino, "");
+            case "modificar" -> modificar(segundaSesion, id, destino);
+            default -> cancelar(segundaSesion, id);
+        });
+        if (accion.equals("cancelar")) {
+            assertThat(respuestas).extracting(HttpResponse::statusCode).containsExactlyInAnyOrder(303, 409);
+        } else {
+            assertThat(respuestas.get(0).statusCode()).isEqualTo(303);
+            assertThat(respuestas.get(1).statusCode()).isIn(303, 409);
+        }
+        assertThat(punto.conexiones).hasSize(2);
+        respuestas.forEach(this::sinDetallesInternos);
+        assertThat(estado(id)).isEqualTo("CANCELADA");
+        assertThat(codigo(id)).isEqualTo(codigo);
+        assertThat(titular(id)).isEqualTo(titular);
+        assertThat(secuencia()).isEqualTo(antes);
+        assertThat(avisos(id)).isEqualTo(avisos);
+        assertThat(activas(mesa)).isZero();
+        assertThat(activas(destino)).isZero();
+        assertThat(modificar(cliente, id, mesa).statusCode()).isEqualTo(409);
+        assertThat(confirmar(personal, id).statusCode()).isEqualTo(409);
+        assertThat(estado(id)).isEqualTo("CANCELADA");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"confirmar", "reubicar"})
+    void modificacionYRecepcionSobreMismaReservaConservanLaEscrituraSerializada(String accion) throws Exception {
+        var cliente = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        var personal = login("recepcion@restaurante.test", "DEMO_RECEPCION_PASSWORD");
+        long id = reservar(cliente, mesa);
+        int destinoCliente = nuevaMesa(), destinoPersonal = nuevaMesa();
+        String codigo = codigo(id);
+        long antes = secuencia();
+        var punto = new PuntoInsercion(new CyclicBarrier(2), null, "SELECT estado FROM reservas");
+        var respuestas = simultaneas(punto, () -> modificar(cliente, id, destinoCliente),
+            () -> accion.equals("confirmar") ? confirmar(personal, id) : mover(personal, id, destinoPersonal, ""));
+        assertThat(respuestas).extracting(HttpResponse::statusCode).containsExactly(303, 303);
+        assertThat(punto.conexiones).hasSize(2);
+        respuestas.forEach(this::sinDetallesInternos);
+        if (accion.equals("confirmar")) {
+            assertThat(estado(id)).isEqualTo("CONFIRMADA");
+            assertThat(mesaDe(id)).isEqualTo(destinoCliente);
+        } else {
+            assertThat(estado(id)).isEqualTo("PENDIENTE");
+            assertThat(mesaDe(id)).isIn(destinoCliente, destinoPersonal);
+            assertThat(activas(destinoCliente) + activas(destinoPersonal)).isEqualTo(1);
+        }
+        assertThat(codigo(id)).isEqualTo(codigo);
+        assertThat(secuencia()).isEqualTo(antes);
+        sinCruces(destinoCliente); sinCruces(destinoPersonal);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"crear", "modificar", "reubicar"})
+    void cancelacionConcurrenteLiberaElIntervaloSinReservasSuperpuestas(String accion) throws Exception {
+        var cliente = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        var otro = loginOtro();
+        var personal = login("recepcion@restaurante.test", "DEMO_RECEPCION_PASSWORD");
+        long id = reservar(cliente, mesa);
+        int origen = nuevaMesa();
+        long segunda = reservar(otro, origen);
+        String codigo = codigo(id);
+        long antes = secuencia();
+        // Antes de los bloqueos: una carrera puede rechazar el hueco aún ocupado o verlo liberado.
+        var punto = new PuntoInsercion(new CyclicBarrier(2), null, "SELECT estado FROM reservas", "INSERT INTO reservas");
+        var respuestas = simultaneas(punto, () -> cancelar(cliente, id), () -> switch (accion) {
+            case "crear" -> crearEn(otro, mesa);
+            case "modificar" -> modificar(otro, segunda, mesa);
+            default -> mover(personal, segunda, mesa, "");
+        });
+        assertThat(respuestas.get(0).statusCode()).isIn(303, 409);
+        assertThat(respuestas.get(1).statusCode()).isIn(303, 409);
+        assertThat(punto.conexiones).hasSize(2);
+        respuestas.forEach(this::sinDetallesInternos);
+        assertThat(codigo(id)).isEqualTo(codigo);
+        if (respuestas.get(0).statusCode() == 409) {
+            // El trigger de alta y la cancelación pueden producir un deadlock real: ambos revierten.
+            assertThat(respuestas.get(0).body()).contains("conflicto temporal");
+            assertThat(respuestas.get(1).statusCode()).isEqualTo(409);
+            assertThat(estado(id)).isEqualTo("PENDIENTE");
+            assertThat(activas(mesa)).isEqualTo(1);
+        } else {
+            assertThat(estado(id)).isEqualTo("CANCELADA");
+            assertThat(activas(mesa)).isEqualTo(respuestas.get(1).statusCode() == 303 ? 1 : 0);
+        }
+        assertThat(secuencia()).isEqualTo(antes + (accion.equals("crear") && respuestas.get(1).statusCode() == 303 ? 1 : 0));
+        sinCruces(mesa);
+        // El reintento explícito posterior al commit comprueba la liberación real, sin retry automático.
+        if (respuestas.get(0).statusCode() == 409) assertThat(cancelar(cliente, id).statusCode()).isEqualTo(303);
+        if (respuestas.get(1).statusCode() == 409) {
+            assertThat(accion.equals("crear") ? crearEn(otro, mesa).statusCode()
+                : accion.equals("modificar") ? modificar(otro, segunda, mesa).statusCode()
+                : mover(personal, segunda, mesa, "").statusCode()).isEqualTo(303);
+        }
+        assertThat(activas(mesa)).isEqualTo(1);
+        sinCruces(mesa);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"modificar", "cancelar"})
+    void falloTecnicoPosteriorAlUpdateB11RevierteLaReservaCompleta(String accion) throws Exception {
+        var cliente = login("ana.torres@correo.test", "DEMO_CLIENTE_PASSWORD");
+        long id = reservar(cliente, mesa);
+        String codigo = codigo(id);
+        long titular = titular(id), antes = secuencia();
+        int destino = nuevaMesa(), avisos = avisos(id);
+        var punto = new PuntoInsercion(null, MomentoFallo.DESPUES, "UPDATE reservas SET");
+        PUNTO.set(punto);
+        HttpResponse<String> respuesta;
+        try { respuesta = accion.equals("modificar") ? modificar(cliente, id, destino) : cancelar(cliente, id); }
+        finally { PUNTO.set(null); }
+        assertThat(respuesta.statusCode()).isEqualTo(503);
+        assertThat(punto.escrituras).isEqualTo(1);
+        sinDetallesInternos(respuesta);
+        assertThat(mesaDe(id)).isEqualTo(mesa);
+        assertThat(estado(id)).isEqualTo("PENDIENTE");
+        assertThat(codigo(id)).isEqualTo(codigo);
+        assertThat(titular(id)).isEqualTo(titular);
+        assertThat(secuencia()).isEqualTo(antes);
+        assertThat(avisos(id)).isEqualTo(avisos);
+        assertThat(activas(destino)).isZero();
+    }
+
+    private long titular(long id) { return jdbc.queryForObject("SELECT id_cliente FROM reservas WHERE id_reserva=?", Long.class, id); }
+    private int avisos(long id) { return jdbc.queryForObject("SELECT COUNT(*) FROM notificaciones WHERE id_reserva=?", Integer.class, id); }
+    private void sinCruces(int destino) {
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reservas a JOIN reservas b ON a.id_reserva<b.id_reserva AND a.id_mesa=b.id_mesa AND a.fecha=b.fecha AND a.hora_inicio<b.hora_fin AND b.hora_inicio<a.hora_fin WHERE a.id_mesa=? AND a.estado IN ('PENDIENTE','CONFIRMADA') AND b.estado IN ('PENDIENTE','CONFIRMADA')", Integer.class, destino)).isZero();
+    }
+    private HttpResponse<String> modificar(Cliente cliente, long id, int destino) throws Exception {
+        return post(cliente.http, "/cliente/reservas/" + id + "/modificar", datos("13:00", "14:00").replace("idMesa=" + mesa + "&", "idMesa=" + destino + "&") + "&_csrf=" + codificar(cliente.csrf));
+    }
+    private HttpResponse<String> cancelar(Cliente cliente, long id) throws Exception {
+        return post(cliente.http, "/cliente/reservas/" + id + "/cancelar", "_csrf=" + codificar(cliente.csrf));
+    }
+
     private List<HttpResponse<String>> simultaneas(PuntoInsercion punto,
             java.util.concurrent.Callable<HttpResponse<String>> uno, java.util.concurrent.Callable<HttpResponse<String>> dos) throws Exception {
         PUNTO.set(punto);

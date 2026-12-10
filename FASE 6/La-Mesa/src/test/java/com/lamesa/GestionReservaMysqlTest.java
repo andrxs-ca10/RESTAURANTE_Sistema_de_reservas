@@ -68,6 +68,7 @@ class GestionReservaMysqlTest {
     @Autowired Clock reloj;
     @Autowired GestionReservaService gestion;
     @Autowired ReservaService reservas;
+    @Autowired com.lamesa.service.PermisosService permisos;
     MockMvc mvc;
     boolean fechaSqlControlada;
 
@@ -87,6 +88,25 @@ class GestionReservaMysqlTest {
     @AfterEach void limpiar() {
         try { if (fechaSqlControlada) jdbc.execute("SET timestamp=DEFAULT"); }
         finally { SecurityContextHolder.clearContext(); }
+    }
+
+    @Test void gestionPropiaSinConsultarDisponibilidadConservaEdicionDeMesaActual() throws Exception {
+        long c = cliente(); int a = mesa(4);
+        long id = reserva(c, a, "2030-01-16", "13:00", "14:00", "PENDIENTE");
+        int rol = jdbc.queryForObject("SELECT id_rol FROM roles WHERE nombre='CLIENTE'", Integer.class);
+        var seleccion = jdbc.queryForList("SELECT rp.id_permiso FROM roles_permisos rp JOIN permisos p ON p.id_permiso=rp.id_permiso WHERE rp.id_rol=? AND p.nombre<>'CONSULTAR_DISPONIBILIDAD'", Integer.class, rol);
+        var admin = new UsuarioAutenticado(usuarios.porCorreo("admin@restaurante.test").orElseThrow(), reloj);
+        SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(admin, null, admin.getAuthorities()));
+        try { permisos.cambiarPermisos(rol, seleccion); }
+        finally { SecurityContextHolder.clearContext(); }
+        String pagina = html(mvc.perform(get("/cliente/reservas/{id}/editar", id).with(como(c)))
+            .andExpect(status().isOk()).andReturn());
+        assertThat(pagina).contains("Mantener mesa", "Guardar cambios", "no tiene permiso para consultar mesas alternativas");
+        mvc.perform(get("/disponibilidad").with(como(c))).andExpect(status().isForbidden());
+        mvc.perform(modificar(id, a, "2030-01-16", "14:00", "15:00", 2).with(como(c)).with(csrf()))
+            .andExpect(status().isSeeOther());
+        assertThat(fila(id).get("hora_inicio").toString()).startsWith("14:00");
+        // La transacción del test revierte permisos, auditoría y reserva; no toca el entorno operativo.
     }
 
     long cliente() {

@@ -1,6 +1,6 @@
 # Pruebas — evidencia histórica de etapas 2 y 3
 
-La regresión del incremento local de estabilización ejecutó **349 pruebas, 0 fallidas, 0 errores y 0 omitidas**, incluido el empaquetado, con el procedimiento oficial y MySQL aislado. Sus resultados, intentos previos y límites están en [estabilización de integración](estabilizacion-integracion-final.md). Las 45 pruebas de este documento corresponden a la línea base histórica.
+La regresión de cierre local ejecutó **364 pruebas, 0 fallidas, 0 errores y 0 omitidas**, conservando las 349 anteriores, incluido el empaquetado, con el procedimiento oficial y MySQL aislado. Resultados, intentos focalizados y límites en [cierre B04/B17](cierre-b04-b17.md); historial en [estabilización de integración](estabilizacion-integracion-final.md). Las 45 pruebas inferiores corresponden a la línea base histórica.
 
 Fecha: 2 de diciembre de 2026, America/Bogota. **45 pruebas Java/MySQL aprobadas, 0 fallidas, 0 errores y 0 omitidas.** No se utilizó H2. La integración antes omitida sí se ejecutó contra MySQL real.
 

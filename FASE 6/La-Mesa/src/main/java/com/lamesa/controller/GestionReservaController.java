@@ -19,6 +19,7 @@ import java.util.Locale;
 import org.springframework.context.annotation.Profile;
 import org.springframework.format.Formatter;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -64,6 +65,12 @@ public class GestionReservaController {
     @ModelAttribute("fechaHoy")
     LocalDate fechaHoy() { return LocalDate.now(reloj); }
 
+    @ModelAttribute("puedeConsultarDisponibilidad")
+    boolean puedeConsultarDisponibilidad(Authentication usuario) {
+        return usuario != null && usuario.getAuthorities().stream()
+            .anyMatch(a -> "CONSULTAR_DISPONIBILIDAD".equals(a.getAuthority()));
+    }
+
     /** Sin parámetros muestra los datos actuales; con ellos consulta mesas para los nuevos criterios. */
     @GetMapping("/cliente/reservas/{id}/editar")
     public String editar(@PathVariable long id, @ModelAttribute("modificacion") ModificarReservaForm form,
@@ -108,7 +115,7 @@ public class GestionReservaController {
     private String pantalla(ReservaResumen reserva, ModificarReservaForm form, BindingResult errores, Model modelo,
                             HttpServletResponse respuesta) {
         List<MesaDisponible> mesas = List.of();
-        if (!errores.hasErrors()) {
+        if (!errores.hasErrors() && Boolean.TRUE.equals(modelo.getAttribute("puedeConsultarDisponibilidad"))) {
             try {
                 // Orientativo: la mesa actual se ofrece aparte; MySQL revalida al guardar.
                 mesas = disponibilidad.consultar(form.aConsultaDisponibilidad()).stream()
@@ -120,6 +127,9 @@ public class GestionReservaController {
                 if (excepcion.campo() == null) errores.reject("disponibilidad", excepcion.getMessage());
                 else errores.rejectValue(excepcion.campo(), "disponibilidad", excepcion.getMessage());
             }
+        }
+        if (!Boolean.TRUE.equals(modelo.getAttribute("puedeConsultarDisponibilidad"))) {
+            modelo.addAttribute("avisoDisponibilidad", "Tu cuenta no tiene permiso para consultar mesas alternativas. Puedes revisar los datos y conservar la mesa actual; al guardar se vuelven a validar las reglas.");
         }
         modelo.addAttribute("reserva", reserva);
         modelo.addAttribute("mesas", mesas);

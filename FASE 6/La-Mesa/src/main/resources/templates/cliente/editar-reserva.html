@@ -14,6 +14,7 @@
   <a class="cliente-volver" th:href="@{/cliente/reservas/{id}/detalle(id=${reserva.idReserva})}">‹ Volver al detalle</a>
   <h1>Modificar reserva</h1>
   <p class="cliente-descripcion">El código <strong th:text="${reserva.codigoUnico}">RES</strong> no cambia. La nueva fecha y horario deben respetar el horario de atención y la anticipación mínima del restaurante.</p>
+  <p class="aviso" th:if="${avisoDisponibilidad != null}" th:text="${avisoDisponibilidad}"></p>
 
   <div th:object="${modificacion}">
     <div class="mensaje" role="alert" th:if="${#fields.hasErrors('*')}">
@@ -51,7 +52,7 @@
       </div>
       <span id="error-intervalo" class="error-campo gestion-error-intervalo"><span th:if="${#fields.hasErrors('intervaloValido')}" th:errors="*{intervaloValido}"></span></span>
       <input type="hidden" name="idMesa" th:value="*{idMesa}">
-      <button type="submit" class="secundario">Ver mesas para estos datos</button>
+      <button type="submit" class="secundario" th:text="${puedeConsultarDisponibilidad} ? 'Ver mesas para estos datos' : 'Revisar datos de la reserva'">Ver mesas para estos datos</button>
     </form>
   </section>
 
