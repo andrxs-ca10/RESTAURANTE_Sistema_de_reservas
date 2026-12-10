@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de mesas · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/mesas.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido pagina-mesas" tabindex="-1">
+  <p class="ruta"><a th:href="@{/panel}">Mi portal</a> / Mesas</p>
+  <h1>Gestión de mesas</h1>
+  <p class="descripcion">Registra y actualiza el inventario de mesas del restaurante.</p>
+
+  <p class="mensaje exito" th:if="${param.creada != null}" role="status">La mesa quedó registrada.</p>
+  <p class="mensaje exito" th:if="${param.actualizada != null}" role="status">Los cambios quedaron guardados.</p>
+
+  <section class="tarjeta" aria-labelledby="titulo-alta">
+    <h2 id="titulo-alta">Registrar mesa</h2>
+    <form th:action="@{/recepcion/mesas}" th:object="${crearMesa}" method="post" class="formulario-mesa">
+      <div class="campo">
+        <label for="numero">Número de mesa</label>
+        <input id="numero" type="number" min="1" step="1" inputmode="numeric" th:field="*{numero}"
+               th:attr="aria-invalid=${#fields.hasErrors('numero')}, aria-describedby=${#fields.hasErrors('numero') ? 'numero-error' : null}" required>
+        <small id="numero-error" class="error-campo" th:if="${#fields.hasErrors('numero')}" th:errors="*{numero}"></small>
+      </div>
+      <div class="campo">
+        <label for="capacidad">Capacidad de personas</label>
+        <input id="capacidad" type="number" min="1" step="1" inputmode="numeric" th:field="*{capacidad}"
+               th:attr="aria-invalid=${#fields.hasErrors('capacidad')}, aria-describedby=${#fields.hasErrors('capacidad') ? 'capacidad-error' : null}" required>
+        <small id="capacidad-error" class="error-campo" th:if="${#fields.hasErrors('capacidad')}" th:errors="*{capacidad}"></small>
+      </div>
+      <div class="campo campo-ubicacion">
+        <label for="ubicacion">Ubicación</label>
+        <input id="ubicacion" type="text" maxlength="50" th:field="*{ubicacion}"
+               th:attr="aria-invalid=${#fields.hasErrors('ubicacion')}, aria-describedby=${#fields.hasErrors('ubicacion') ? 'ubicacion-error' : null}" required>
+        <small id="ubicacion-error" class="error-campo" th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></small>
+      </div>
+      <button type="submit" class="accion-mesa">Guardar mesa</button>
+    </form>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-lista">
+    <div class="encabezado-lista">
+      <div>
+        <h2 id="titulo-lista">Mesas registradas</h2>
+        <p class="nota-estado">RESERVADA resume las reservas confirmadas de hoy. La disponibilidad futura depende de la fecha y el horario consultados.</p>
+      </div>
+      <span class="contador" th:text="${mesas.size()} + (${mesas.size()} == 1 ? ' mesa' : ' mesas')">0 mesas</span>
+    </div>
+    <div th:if="${mesas.isEmpty()}" class="vacio" role="status">
+      <h3>Aún no hay mesas registradas</h3>
+      <p>Usa el formulario para agregar la primera mesa.</p>
+    </div>
+    <div class="tabla-contenedor" th:unless="${mesas.isEmpty()}">
+      <table class="tabla">
+        <caption class="solo-lectores">Mesas registradas, capacidad, ubicación y estado operativo</caption>
+        <thead>
+        <tr><th scope="col">Número</th><th scope="col">Capacidad</th><th scope="col">Ubicación</th><th scope="col">Estado</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="mesa : ${mesas}">
+          <td data-label="Número" th:text="${mesa.numero}"></td>
+          <td data-label="Capacidad" th:text="${mesa.capacidad} + (${mesa.capacidad} == 1 ? ' persona' : ' personas')"></td>
+          <td data-label="Ubicación" th:text="${mesa.ubicacion}"></td>
+          <td data-label="Estado"><span class="estado" th:text="${mesa.estado}"></span></td>
+          <td data-label="Acciones"><a class="boton secundario enlace-editar" th:href="@{/recepcion/mesas/{id}/editar(id=${mesa.idMesa})}">Editar</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

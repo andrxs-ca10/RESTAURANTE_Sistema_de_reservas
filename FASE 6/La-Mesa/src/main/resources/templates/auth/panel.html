@@ -1,1 +1,22 @@
-<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/iam :: head('Mi portal')}"></head><body><a class="salto" href="#principal">Saltar al contenido</a><header th:replace="~{fragments/iam :: navegacion}"></header><main id="principal" class="contenido"><section class="tarjeta"><span class="etiqueta" th:text="${cuenta.rol}"></span><h1 th:text="'Hola, '+${cuenta.nombre}"></h1><p>Tu sesión está activa. Aquí encontrarás las funciones autorizadas para tu cuenta.</p><div class="enlaces-panel"><a th:if="${cuenta.permisos.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">Mi perfil</a><a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/usuarios}">Usuarios</a><a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/permisos}">Roles y permisos</a><a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/auditoria}">Registro de cambios</a></div><p class="aviso">Los módulos de reservas, mesas y recepción se habilitarán en sus siguientes etapas de desarrollo.</p></section></main></body></html>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Mi portal')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido" tabindex="-1"><section class="tarjeta">
+  <span class="etiqueta" th:text="${cuenta.rol}"></span>
+  <h1 th:text="'Hola, '+${cuenta.nombre}"></h1>
+  <p>Tu sesión está activa. Selecciona una función disponible para tu cuenta.</p>
+  <div class="enlaces-panel">
+    <a th:if="${cuenta.permisos.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">Mi perfil</a>
+    <a th:if="${cuenta.permisos.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Disponibilidad</a>
+    <a th:if="${(cuenta.rol == 'ADMINISTRADOR' or cuenta.rol == 'RECEPCIONISTA') and cuenta.permisos.contains('VER_PANEL_RESERVAS')}" th:href="@{/recepcion}">Reservas del día</a>
+    <a th:if="${(cuenta.rol == 'ADMINISTRADOR' or cuenta.rol == 'RECEPCIONISTA') and cuenta.permisos.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Gestión de mesas</a>
+    <a th:if="${(cuenta.rol == 'ADMINISTRADOR' or cuenta.rol == 'RECEPCIONISTA') and cuenta.permisos.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Buscar clientes</a>
+    <a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/usuarios}">Usuarios</a>
+    <a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/permisos}">Roles y permisos</a>
+    <a th:if="${cuenta.rol == 'ADMINISTRADOR' and cuenta.permisos.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/auditoria}">Registro de cambios</a>
+  </div>
+</section></main>
+</body></html>

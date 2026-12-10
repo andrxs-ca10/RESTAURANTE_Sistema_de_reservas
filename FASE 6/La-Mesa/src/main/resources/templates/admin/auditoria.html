@@ -1,1 +1,32 @@
-<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/iam :: head('Registro de cambios')}"></head><body><a class="salto" href="#principal">Saltar al contenido</a><header th:replace="~{fragments/iam :: navegacion}"></header><main id="principal" class="contenido"><h1>Registro de cambios</h1><p>Últimos cien cambios administrativos registrados.</p><section class="tarjeta"><table class="tabla"><thead><tr><th>Responsable</th><th>Descripción</th><th>Fecha y hora</th></tr></thead><tbody><tr th:each="r:${registros}"><td data-label="Responsable" th:text="${r.responsable}"></td><td data-label="Descripción" th:text="${r.descripcion}"></td><td data-label="Fecha y hora" th:text="${r.fecha_hora}"></td></tr></tbody></table></section></main></body></html>
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Registro de cambios')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
+<main id="principal" class="contenido" tabindex="-1">
+    <h1>Registro de cambios</h1>
+    <p>Últimos cien cambios administrativos registrados.</p>
+    <p><a class="boton secundario" th:href="@{/admin/auditoria/bitacora}">Consultar afectado y detalle</a></p>
+    <section class="tarjeta" th:if="${#lists.isEmpty(registros)}" role="status">
+        <p>No hay cambios administrativos registrados.</p>
+    </section>
+    <section class="tarjeta" th:unless="${#lists.isEmpty(registros)}">
+        <table class="tabla">
+            <caption class="centrado">Responsables, descripción y fecha de los cambios recientes</caption>
+            <thead><tr><th scope="col">Responsable</th><th scope="col">Descripción</th><th scope="col">Fecha y hora</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td data-label="Responsable" th:text="${r.responsable}"></td>
+                <td data-label="Descripción" th:text="${r.descripcion}"></td>
+                <td data-label="Fecha y hora" th:text="${r.fecha_hora}"></td>
+                <td data-label="Detalle"><a class="boton secundario" th:href="@{/admin/auditoria/registros/{id}(id=${r.id_registro})}"
+                    th:attr="aria-label=|Ver detalle del cambio ${r.id_registro}|">Ver detalle</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

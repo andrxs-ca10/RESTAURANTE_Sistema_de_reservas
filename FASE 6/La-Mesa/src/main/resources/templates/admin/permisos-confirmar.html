@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Confirmar permisos')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
+<main id="principal" class="contenido" tabindex="-1">
+    <h1>Confirmar cambios de permisos</h1>
+    <p>Revisa el resultado. El cambio se aplicará al confirmarlo y quedará registrado en la auditoría.</p>
+    <section class="tarjeta">
+        <h2 th:text="'Rol: '+${rol.nombre}">Rol</h2>
+        <h3>Permisos que se agregarán</h3>
+        <ul th:if="${!#lists.isEmpty(agregados)}"><li th:each="p : ${agregados}" th:text="${p.descripcion != null ? p.descripcion : p.nombre}"></li></ul>
+        <p th:if="${#lists.isEmpty(agregados)}">No se agregarán permisos.</p>
+        <h3>Permisos que se retirarán</h3>
+        <ul th:if="${!#lists.isEmpty(retirados)}"><li th:each="p : ${retirados}" th:text="${p.descripcion != null ? p.descripcion : p.nombre}"></li></ul>
+        <p th:if="${#lists.isEmpty(retirados)}">No se retirarán permisos.</p>
+        <h3>Permisos al guardar</h3>
+        <ul th:if="${!#lists.isEmpty(seleccionados)}"><li th:each="p : ${seleccionados}" th:text="${p.descripcion != null ? p.descripcion : p.nombre}"></li></ul>
+        <p th:if="${#lists.isEmpty(seleccionados)}">El rol quedará sin permisos asignados.</p>
+        <form th:action="@{/admin/permisos/{id}/guardar(id=${rol.id})}" method="post">
+            <input type="hidden" name="seleccion" th:each="p : ${seleccionados}" th:value="${p.id}">
+            <button type="submit">Confirmar y guardar permisos</button>
+            <a class="boton secundario" th:href="@{/admin/permisos}">Cancelar</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

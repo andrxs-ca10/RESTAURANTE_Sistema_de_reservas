@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Detalle de auditoría')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
+<main id="principal" class="contenido" tabindex="-1">
+    <h1>Detalle del cambio</h1>
+    <section class="tarjeta">
+        <dl>
+            <dt>Registro</dt><dd th:text="${registro.id}"></dd>
+            <dt>Responsable</dt><dd th:text="${registro.responsable}"></dd>
+            <dt>Afectado</dt><dd th:text="${registro.afectado}"></dd>
+            <dt>Identificador afectado</dt>
+            <dd th:if="${registro.afectadoId != null}" th:text="${registro.afectadoId}"></dd>
+            <dd th:if="${registro.afectadoId == null}">No aplica: cambio de rol o permiso.</dd>
+            <dt>Descripción</dt><dd th:text="${registro.descripcion}"></dd>
+            <dt>Fecha y hora</dt><dd th:text="${registro.fechaHora}"></dd>
+        </dl>
+        <a class="boton secundario" th:href="@{/admin/auditoria/bitacora}">Volver a la bitácora</a>
+    </section>
+</main>
+</body>
+</html>

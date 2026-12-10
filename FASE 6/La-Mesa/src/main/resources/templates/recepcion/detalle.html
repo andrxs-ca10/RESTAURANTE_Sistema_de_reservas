@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de reserva · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/recepcion.css}">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="recepcion-layout">
+  <aside class="recepcion-menu" aria-label="Navegación de recepción">
+    <a class="recepcion-marca" th:href="@{/recepcion/reservas}"><img th:src="@{/img/logo-pdf.png}" width="32" height="32" alt=""> La Mesa</a>
+    <p class="recepcion-etiqueta">Recepción</p>
+    <nav><a class="activo" aria-current="page" th:href="@{/recepcion/reservas(fecha=${reserva.fecha})}">Reservas del día</a><a th:href="@{/recepcion}">Mi portal</a></nav>
+    <div class="recepcion-salida"><form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form></div>
+  </aside>
+  <div class="recepcion-pagina">
+    <header class="recepcion-cabecera-movil"><a th:href="@{/recepcion/reservas}" class="recepcion-marca"><img th:src="@{/img/logo-pdf.png}" width="32" height="32" alt=""> La Mesa</a><form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form></header>
+    <main id="contenido" class="recepcion-contenido recepcion-detalle" tabindex="-1">
+      <a class="recepcion-volver" th:href="@{/recepcion/reservas(fecha=${reserva.fecha})}">← Volver a reservas del día</a>
+      <h1>Detalle de reserva</h1>
+      <div class="mensaje exito" role="status" th:if="${param.reubicada}">La mesa de la reserva se actualizó.</div>
+      <div class="mensaje" role="alert" th:if="${errorDisponibilidad}" th:text="${errorDisponibilidad}"></div>
+      <section class="tarjeta recepcion-ficha" aria-labelledby="codigo-reserva">
+        <div class="recepcion-ficha-titulo"><div><p class="recepcion-etiqueta">Reserva</p><h2 id="codigo-reserva" class="codigo" th:text="${reserva.codigoUnico}">RES-001</h2></div>
+          <span class="recepcion-estado" th:classappend="${#strings.toLowerCase(reserva.estado.name())}" th:text="${reserva.estado}">PENDIENTE</span></div>
+        <dl>
+          <div><dt>Mesa</dt><dd><span th:text="${reserva.numeroMesa}">5</span> · <span th:text="${reserva.ubicacion}">Terraza</span></dd></div>
+          <div><dt>Fecha</dt><dd th:text="${#temporals.format(reserva.fecha, 'dd/MM/yyyy')}">16/01/2030</dd></div>
+          <div><dt>Horario</dt><dd><span th:text="${#temporals.format(reserva.horaInicio, 'HH:mm')}">13:00</span>–<span th:text="${#temporals.format(reserva.horaFin, 'HH:mm')}">14:00</span></dd></div>
+          <div><dt>Cliente</dt><dd th:text="${reserva.nombreCliente}">Ana Torres</dd></div>
+          <div><dt>Teléfono</dt><dd th:text="${reserva.telefonoCliente}">310 555 0101</dd></div>
+          <div><dt>Personas</dt><dd th:text="${reserva.personas}">4</dd></div>
+        </dl>
+      </section>
+
+      <section class="recepcion-acciones" aria-labelledby="titulo-acciones" th:if="${puedeGestionar}">
+        <h2 id="titulo-acciones">Acciones de recepción</h2>
+        <form th:if="${reserva.estado == T(com.lamesa.model.EstadoReserva).PENDIENTE}"
+              th:action="@{/recepcion/reservas/{id}/confirmar(id=${reserva.idReserva})}" method="post">
+          <input type="hidden" name="fecha" th:value="${reserva.fecha}">
+          <button type="submit">Confirmar reserva</button>
+        </form>
+        <div class="recepcion-reubicacion" th:if="${reserva.estado == T(com.lamesa.model.EstadoReserva).PENDIENTE || reserva.estado == T(com.lamesa.model.EstadoReserva).CONFIRMADA}">
+          <h3>Reubicar mesa</h3>
+          <p>Al guardar, MySQL volverá a validar capacidad, horario y cruces.</p>
+          <form th:action="@{/recepcion/reservas/{id}/reubicar(id=${reserva.idReserva})}" method="post" th:object="${reubicacion}">
+            <label for="idMesa">Mesa disponible</label>
+            <select id="idMesa" th:field="*{idMesa}" required>
+              <option value="0" disabled>Selecciona una mesa</option>
+              <option th:each="mesa : ${mesasDisponibles}" th:value="${mesa.idMesa}"
+                      th:text="${'Mesa ' + mesa.numero + ' · ' + mesa.ubicacion + ' · capacidad ' + mesa.capacidad}">Mesa 6 · Terraza · capacidad 4</option>
+            </select>
+            <span class="error-campo" th:if="${#fields.hasErrors('idMesa')}" th:errors="*{idMesa}"></span>
+            <div class="mensaje" role="alert" th:if="${#fields.hasErrors('*')}">
+              <span th:each="error : ${#fields.allErrors()}" th:text="${error}"></span>
+            </div>
+            <button type="submit" th:disabled="${#lists.isEmpty(mesasDisponibles)}">Reubicar reserva</button>
+          </form>
+          <p class="recepcion-sin-alternativas" th:if="${#lists.isEmpty(mesasDisponibles)}">No hay mesas alternativas disponibles para este horario.</p>
+        </div>
+      </section>
+      <p class="recepcion-sin-permiso" th:if="${!puedeGestionar}">Tu cuenta puede consultar el panel, pero no tiene permiso para confirmar o reubicar reservas.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

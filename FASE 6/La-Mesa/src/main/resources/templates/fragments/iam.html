@@ -9,5 +9,23 @@
 <div th:fragment="politica" class="politica"><div class="fuerza"><meter min="0" max="5" low="2" high="4" optimum="5" value="0" aria-label="Fortaleza de contraseña"></meter><span data-fuerza aria-live="polite">Seguridad: por completar</span></div>
 <ul class="requisitos" aria-label="Requisitos de contraseña"><li data-regla="longitud">Mínimo 8 caracteres</li><li data-regla="mayuscula">Una letra mayúscula</li><li data-regla="minuscula">Una letra minúscula</li><li data-regla="numero">Un número</li><li data-regla="simbolo">Un símbolo</li></ul><small>Máximo 72 bytes UTF-8.</small></div>
 <ol th:fragment="pasos(actual)" class="pasos" aria-label="Pasos de recuperación"><li th:classappend="${actual == 1}?'actual'"><b>1</b><span>Solicitar</span></li><li th:classappend="${actual == 2}?'actual'"><b>2</b><span>Verificar código</span></li><li th:classappend="${actual == 3}?'actual'"><b>3</b><span>Nueva contraseña</span></li><li th:classappend="${actual == 4}?'actual'"><b>4</b><span>Listo</span></li></ol>
-<header th:fragment="navegacion" class="navegacion"><a th:replace="~{fragments/iam :: marca}"></a><nav aria-label="Navegación principal"><a th:href="@{/panel}">Mi portal</a><form th:action="@{/logout}" method="post"><button class="secundario">Cerrar sesión</button></form></nav></header>
+<header th:fragment="navegacion" class="navegacion" th:with="cliente=${accesosVista.contains('ROLE_CLIENTE') and accesosVista.contains('GESTIONAR_RESERVAS_PROPIAS')},personal=${accesosVista.contains('ROLE_ADMINISTRADOR') or accesosVista.contains('ROLE_RECEPCIONISTA')}">
+  <a th:replace="~{fragments/iam :: marca}"></a>
+  <nav class="navegacion-cuenta" aria-label="Cuenta y sesión">
+    <a th:unless="${cliente}" th:href="@{/panel}">Mi portal</a>
+    <a th:if="${cliente}" th:href="@{/cliente/notificaciones}" th:attr="aria-current=${rutaVista == '/cliente/notificaciones'} ? 'page' : null">Notificaciones</a>
+    <a th:if="${personal and accesosVista.contains('VER_PANEL_RESERVAS')}" th:href="@{/recepcion}">Reservas del día</a>
+    <a th:if="${personal and accesosVista.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Mesas</a>
+    <a th:if="${personal and accesosVista.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Clientes</a>
+    <a th:if="${accesosVista.contains('ROLE_ADMINISTRADOR') and accesosVista.contains('GESTIONAR_USUARIOS_ROLES')}" th:href="@{/admin/usuarios}">Administración</a>
+    <a th:if="${!cliente and accesosVista.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">Mi perfil</a>
+    <form th:action="@{/logout}" method="post"><button class="secundario">Cerrar sesión</button></form>
+  </nav>
+  <nav th:if="${cliente}" class="cliente-tabs" aria-label="Navegación del cliente">
+    <a th:href="@{/cliente}" th:attr="aria-current=${rutaVista == '/cliente'} ? 'page' : null">Inicio</a>
+    <a th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}" th:attr="aria-current=${rutaVista.startsWith('/disponibilidad') or rutaVista == '/cliente/reservas/nueva'} ? 'page' : null">Buscar mesa</a>
+    <a th:href="@{/cliente/reservas}" th:attr="aria-current=${rutaVista.startsWith('/cliente/reservas') and rutaVista != '/cliente/reservas/nueva'} ? 'page' : null">Mis reservas</a>
+    <a th:if="${accesosVista.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}" th:attr="aria-current=${rutaVista == '/mi-perfil'} ? 'page' : null">Mi perfil</a>
+  </nav>
+</header>
 </body></html>

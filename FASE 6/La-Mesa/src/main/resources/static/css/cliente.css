@@ -1,0 +1,77 @@
+/* Pantallas 05 y 09 y detalle propio: estilos propios que reutilizan los tokens existentes. */
+.cliente-contenido{max-width:960px}
+.cliente-contenido h1{font-size:30px;margin:14px 0 8px}
+.cliente-saludo{overflow-wrap:anywhere}
+.cliente-descripcion{color:var(--muted);font-size:14px;margin-bottom:24px}
+.cliente-volver{display:inline-flex;align-items:center;min-height:48px;font-size:14px}
+.cliente-codigo{font-size:15px;margin:0 0 16px;overflow-wrap:anywhere}
+.cliente-codigo strong{font-size:20px;color:var(--vino);letter-spacing:.5px}
+.cliente-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 20px;margin:0 0 22px}
+.cliente-datos div{min-width:0}
+.cliente-datos dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.cliente-datos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.cliente-vacio p{color:var(--muted)}
+.cliente-accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cliente-acceso{display:flex;flex-direction:column;gap:6px;min-height:48px;margin:0;text-decoration:none;color:var(--tinta)}
+.cliente-acceso strong{color:var(--vino);font-size:17px}
+.cliente-acceso span{font-size:13px;color:var(--muted)}
+.cliente-acceso:hover{border-color:var(--vino)}
+.cliente-tabla caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
+.cliente-accion a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--borde);border-radius:6px;background:white;color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap}
+.cliente-accion a:hover{border-color:var(--vino);color:var(--vino)}
+.cliente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Estados según Figma 09 (muestreo de la captura oficial); el texto siempre acompaña al color. */
+.estado-reserva{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.estado-reserva:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.estado-pendiente{color:#6b4500;background:#fff1cc}
+.estado-confirmada{color:#1c6336;background:#ddf1e3}
+.estado-cancelada{color:#9b1c1c;background:#fbe3e3}
+.estado-finalizada{color:#1f4f8a;background:#e3ecf8}
+.cliente-encabezado{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cliente-encabezado>div{flex:1 1 0;min-width:min(100%,320px)}
+.cliente-encabezado .cliente-descripcion{margin-bottom:0}
+@media(max-width:550px){.cliente-encabezado,.cliente-encabezado>div{width:100%}.cliente-encabezado .boton{width:100%}}
+.cliente-tabla th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#5e5650;background:#fbfaf8}
+/* Bandeja 05B: estado técnico del envío (no lectura); el texto acompaña siempre al color. */
+.notificaciones-lista{list-style:none;padding:0;margin:0}
+.notificacion-cabecera{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.notificacion-titulo{font-size:18px!important;margin:0}
+.notificacion-mensaje{margin:0 0 16px;overflow-wrap:anywhere}
+.estado-envio{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.envio-enviada{color:#1c6336;background:#ddf1e3}
+.envio-fallida{color:#9b1c1c;background:#fbe3e3}
+.envio-pendiente{color:#6b4500;background:#fff1cc}
+/* Modificación 10 y confirmación de cancelación (B11) */
+.gestion-criterios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px;align-items:start}
+.gestion-criterios .gestion-error-intervalo,.gestion-criterios button{grid-column:1/-1}
+.gestion-criterios button{justify-self:start}
+.gestion-cancelar{margin-top:18px;border-top:1px solid var(--borde);padding-top:14px}
+.gestion-cancelar summary{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid #e4b8bd;border-radius:6px;color:#9b1c1c;font-weight:600;cursor:pointer;list-style:none}
+.gestion-cancelar summary::-webkit-details-marker{display:none}
+.gestion-cancelar-confirmacion{margin-top:14px;padding:16px;border:1px solid #e4b8bd;border-radius:8px;background:#fcecee}
+.gestion-cancelar-confirmacion h2{font-size:18px!important;margin:0 0 8px}
+.gestion-cancelar-confirmacion p{margin:0 0 14px}
+@media(max-width:768px){.gestion-criterios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gestion-criterios{grid-template-columns:1fr}.gestion-criterios button,.gestion-cancelar summary{width:100%;justify-content:center}}
+/* Comprobante 08B y acciones agrupadas */
+.comprobante{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.comprobante-qr{background:white;border:1px solid var(--borde);border-radius:12px;padding:10px;justify-self:center}
+.comprobante-qr img{display:block;width:240px;height:240px;image-rendering:pixelated}
+.comprobante-acciones,.cliente-acciones-fila{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.comprobante{grid-template-columns:1fr}.comprobante-qr img{width:min(240px,60vw);height:auto}.comprobante-acciones .boton{flex:1 1 140px}}
+@media(max-width:550px){.cliente-contenido h1{font-size:26px}.cliente-tabla caption{display:block;width:100%}.cliente-tabla td.cliente-accion:before{content:none}.cliente-vacio .boton,.cliente-proxima .boton{width:100%}}
+
+/* Pantalla 05: jerarquía de la ficha oficial p.14–15, conservando los datos y rutas existentes. */
+.cliente-bienvenida{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:12px;background:var(--vino);color:white;margin-bottom:24px}
+.cliente-bienvenida .etiqueta{background:transparent;color:inherit;padding:0}
+.cliente-bienvenida .cliente-descripcion{color:#fff;margin-bottom:0}
+.cliente-bienvenida .boton{flex-shrink:0;color:var(--vino)}
+.cliente-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:20px;align-items:start}
+.cliente-panel .cliente-accesos{grid-template-columns:1fr;gap:10px}
+.cliente-resumen{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+.cliente-fecha{display:flex;flex-direction:column;align-items:center;align-self:start;background:#f4e6e8;color:var(--vino);padding:10px 4px;border-radius:8px;text-transform:uppercase;font-size:11px;font-weight:600}
+.cliente-fecha strong{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;line-height:1.2}
+.cliente-proxima .cliente-datos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cliente-panel .cliente-proxima{margin-bottom:0}
+@media(max-width:700px){.cliente-panel{grid-template-columns:1fr}.cliente-bienvenida{flex-direction:column;align-items:stretch;padding:20px}.cliente-bienvenida .boton{width:100%}}
+@media(max-width:350px){.cliente-resumen{grid-template-columns:48px minmax(0,1fr);gap:10px}.cliente-proxima .cliente-datos{grid-template-columns:1fr}}

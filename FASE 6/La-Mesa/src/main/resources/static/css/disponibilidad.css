@@ -1,0 +1,26 @@
+/* Pantalla 06: estilos propios que reutilizan los tokens existentes. */
+.consulta-contenido{max-width:720px;margin:0 auto;padding:30px 24px 56px}
+.consulta-contenido h1{text-align:center;font-size:30px;margin:24px 0 10px}
+.consulta-descripcion{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+.consulta-pasos{display:flex;justify-content:center;gap:26px;padding:0;list-style:none;font-size:13px}
+.consulta-pasos li{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.consulta-pasos span{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--borde);border-radius:50%;background:var(--papel)}
+.consulta-pasos [aria-current]{color:var(--vino);font-weight:bold}
+.consulta-pasos [aria-current] span{background:var(--vino);color:white;border-color:var(--vino)}
+.consulta-tarjeta{padding:24px;background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio)}
+.consulta-bloque+ .consulta-bloque{border-top:1px solid var(--borde);padding-top:18px;margin-top:8px}
+.consulta-bloque h2{font-size:17px;letter-spacing:0;margin:0 0 14px}
+.consulta-horas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.consulta-label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.consulta-contador{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.consulta-contador button{padding:8px;width:48px;min-height:48px;font-size:21px}
+.consulta-contador input{width:90px;text-align:center}
+.consulta-contador span{font-size:13px;color:var(--muted)}
+.consulta-nota{background:var(--fondo);border:1px solid var(--borde);border-radius:6px;padding:12px;font-size:13px;color:var(--muted);margin:18px 0 0}
+.consulta-acciones{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.consulta-volver{margin-right:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 8px}
+.consulta-resumen{margin-top:24px;overflow-wrap:anywhere}
+.consulta-resumen h2{font-size:18px;margin-bottom:8px}
+.consulta-resumen p,.consulta-tarjeta .mensaje p{margin:6px 0 0}
+@media(max-width:550px){.consulta-contenido{padding:20px 16px 40px}.consulta-contenido h1{font-size:26px;text-align:left}.consulta-descripcion{text-align:left}.consulta-pasos{gap:12px;font-size:11px}.consulta-tarjeta{padding:18px}.consulta-acciones button{width:100%}.consulta-acciones .boton{flex:1}.consulta-volver{margin-right:0}.consulta-contador input{width:82px}}
+@media(max-width:350px){.consulta-horas{grid-template-columns:1fr;gap:0}.consulta-pasos{gap:7px;font-size:10px}.consulta-pasos span{width:23px;height:23px}.consulta-tarjeta{padding:14px}}

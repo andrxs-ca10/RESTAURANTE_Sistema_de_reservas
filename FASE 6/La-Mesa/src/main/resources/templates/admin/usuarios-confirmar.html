@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/iam :: head('Confirmar cambio de cuenta')}"></head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<nav th:replace="~{admin/componentes :: navegacionAdmin}"></nav>
+<main id="principal" class="contenido" tabindex="-1">
+    <h1>Confirmar cambio de cuenta</h1>
+    <p>Confirma los datos revisados. El cambio se registrará con tu usuario y fecha.</p>
+    <section class="tarjeta">
+        <h2 th:text="${cuenta.nombre}">Cuenta</h2>
+        <dl>
+            <dt>Rol actual</dt><dd th:text="${cuenta.rolNombre}"></dd>
+            <dt>Rol nuevo</dt><dd th:text="${rolNuevo.nombre}"></dd>
+            <dt>Estado actual</dt><dd th:text="${cuenta.estado}"></dd>
+            <dt>Estado nuevo</dt><dd th:text="${estadoNuevo}"></dd>
+        </dl>
+        <p class="aviso" th:if="${estadoNuevo == 'INACTIVO'}">Al inactivar la cuenta, las sesiones existentes se revocarán.</p>
+        <form th:action="@{/admin/usuarios/{id}/guardar(id=${cuenta.id})}" method="post">
+            <input type="hidden" name="rol" th:value="${cuentaForm.rol}">
+            <input type="hidden" name="estado" th:value="${cuentaForm.estado}">
+            <button type="submit">Confirmar y guardar</button>
+            <a class="boton secundario" th:href="@{/admin/usuarios}">Cancelar</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

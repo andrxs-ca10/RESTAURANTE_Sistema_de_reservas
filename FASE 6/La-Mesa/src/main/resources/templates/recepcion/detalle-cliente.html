@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del cliente · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/busqueda-clientes.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido pagina-busqueda-clientes" tabindex="-1">
+  <p class="ruta"><a th:href="@{/panel}">Mi portal</a> / <a th:href="@{/recepcion/clientes}">Clientes</a> / Detalle</p>
+  <section class="tarjeta" aria-labelledby="titulo-cliente">
+    <h1 id="titulo-cliente" th:text="${cliente.nombre}">Nombre del cliente</h1>
+    <dl class="detalle-cliente">
+      <div><dt>Teléfono</dt><dd th:text="${cliente.telefono}"></dd></div>
+      <div><dt>Correo</dt><dd th:text="${cliente.correo}"></dd></div>
+      <div><dt>Estado</dt><dd th:text="${cliente.estado}"></dd></div>
+    </dl>
+    <a class="boton secundario" th:href="@{/recepcion/clientes}">Volver a búsqueda</a>
+  </section>
+</main>
+</body>
+</html>

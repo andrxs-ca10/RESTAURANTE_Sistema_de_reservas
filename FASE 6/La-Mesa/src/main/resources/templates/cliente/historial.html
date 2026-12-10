@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reservas · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido" tabindex="-1">
+  <a class="cliente-volver" th:href="@{/cliente}">‹ Volver a mi portal</a>
+  <div class="cliente-encabezado">
+    <div>
+      <h1>Mis reservas</h1>
+      <p class="cliente-descripcion">Historial de tus reservas, de la más reciente a la más antigua. Las reservas canceladas o finalizadas se conservan en el historial.</p>
+    </div>
+    <a class="boton" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Nueva reserva</a>
+  </div>
+
+  <section class="tarjeta" th:if="${!reservas.isEmpty()}">
+    <table class="tabla cliente-tabla">
+      <caption>Reservas registradas a tu nombre</caption>
+      <thead>
+        <tr><th scope="col">Código</th><th scope="col">Fecha</th><th scope="col">Hora</th><th scope="col">Mesa</th><th scope="col">Personas</th><th scope="col">Estado</th><th scope="col"><span class="cliente-oculto">Acciones</span></th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="r : ${reservas}">
+          <td data-label="Código" th:text="${r.codigoUnico}"></td>
+          <td data-label="Fecha" th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy')}"></td>
+          <td data-label="Hora" th:text="${#temporals.format(r.horaInicio, 'HH:mm')} + ' – ' + ${#temporals.format(r.horaFin, 'HH:mm')}"></td>
+          <td data-label="Mesa" th:text="${r.numeroMesa}"></td>
+          <td data-label="Personas" th:text="${r.personas}"></td>
+          <td data-label="Estado"><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(r.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(r.estado))}"></span></td>
+          <td class="cliente-accion"><span class="cliente-acciones-fila"><a th:href="@{/cliente/reservas/{id}/detalle(id=${r.idReserva})}" th:attr="aria-label='Ver detalle de la reserva ' + ${r.codigoUnico}">Ver detalle</a><a th:href="@{/cliente/reservas/{id}/comprobante(id=${r.idReserva})}" th:attr="aria-label='Ver comprobante de la reserva ' + ${r.codigoUnico}">Comprobante</a><a th:if="${r.estado.name() == 'PENDIENTE' or r.estado.name() == 'CONFIRMADA'}" th:href="@{/cliente/reservas/{id}/editar(id=${r.idReserva})}" th:attr="aria-label='Modificar la reserva ' + ${r.codigoUnico}">Modificar</a></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tarjeta cliente-vacio" th:if="${reservas.isEmpty()}">
+    <h2>Aún no tienes reservas</h2>
+    <p>Cuando registres una reserva aparecerá aquí con su código y estado.</p>
+    <a class="boton" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Buscar mesa</a>
+  </section>
+</main>
+</body>
+</html>

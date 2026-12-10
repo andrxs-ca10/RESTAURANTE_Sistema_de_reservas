@@ -1,4 +1,6 @@
-# Pruebas — resultado actual de etapas 2 y 3
+# Pruebas — evidencia histórica de etapas 2 y 3
+
+La regresión de cierre local ejecutó **364 pruebas, 0 fallidas, 0 errores y 0 omitidas**, conservando las 349 anteriores, incluido el empaquetado, con el procedimiento oficial y MySQL aislado. Resultados, intentos focalizados y límites en [cierre B04/B17](cierre-b04-b17.md); historial en [estabilización de integración](estabilizacion-integracion-final.md). Las 45 pruebas inferiores corresponden a la línea base histórica.
 
 Fecha: 2 de diciembre de 2026, America/Bogota. **45 pruebas Java/MySQL aprobadas, 0 fallidas, 0 errores y 0 omitidas.** No se utilizó H2. La integración antes omitida sí se ejecutó contra MySQL real.
 
@@ -49,7 +51,7 @@ El script de navegador es scripts/pruebas-ui.cjs. Requiere Playwright instalado 
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/iniciar-app.ps1 -Pruebas -EnSegundoPlano
-$env:PLAYWRIGHT_MODULE = 'C:\Users\PC\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+$env:PLAYWRIGHT_MODULE = (Read-Host 'Ruta absoluta al modulo playwright instalado como herramienta externa')
 node scripts/pruebas-ui.cjs
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/detener-app.ps1 -Pruebas
 ```

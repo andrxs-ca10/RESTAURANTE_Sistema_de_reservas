@@ -1,0 +1,370 @@
+{
+  "remoteDev": "71d9185aba77ed8acc089aecd24d5a71dae71a1a",
+  "branch": "hu-06_estabilizacion-integracion-final",
+  "tests": {
+    "tests": 365,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "prior364Preserved": true,
+  "http": 37,
+  "suites": [
+    {
+      "name": "com.lamesa.AdminRolesMysqlTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "15.576"
+    },
+    {
+      "name": "com.lamesa.ArranqueSinBaseDatosTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.422"
+    },
+    {
+      "name": "com.lamesa.B16RendimientoMysqlTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.276"
+    },
+    {
+      "name": "com.lamesa.BusquedaClienteMysqlTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.533"
+    },
+    {
+      "name": "com.lamesa.ComprobanteQrMysqlTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.994"
+    },
+    {
+      "name": "com.lamesa.config.SincronizacionMesasConfigTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.511"
+    },
+    {
+      "name": "com.lamesa.controller.AdminRolesControllerUnitTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.27"
+    },
+    {
+      "name": "com.lamesa.DisponibilidadMysqlTest",
+      "tests": "36",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.31"
+    },
+    {
+      "name": "com.lamesa.EntregaNotificacionSmtpMysqlTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.121"
+    },
+    {
+      "name": "com.lamesa.exception.ReservaErroresAdviceTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "com.lamesa.GestionMesasConcurrenciaMysqlTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.588"
+    },
+    {
+      "name": "com.lamesa.GestionMesasMysqlTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.856"
+    },
+    {
+      "name": "com.lamesa.GestionReservaConcurrenciaMysqlTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.173"
+    },
+    {
+      "name": "com.lamesa.GestionReservaMysqlTest",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.184"
+    },
+    {
+      "name": "com.lamesa.HistorialReservasMysqlTest",
+      "tests": "25",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.184"
+    },
+    {
+      "name": "com.lamesa.IamMysqlTest",
+      "tests": "24",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "17.021"
+    },
+    {
+      "name": "com.lamesa.MysqlIntegracionTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.895"
+    },
+    {
+      "name": "com.lamesa.NotificacionReservaMysqlTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.565"
+    },
+    {
+      "name": "com.lamesa.PoliticaContrasenaTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "com.lamesa.RecepcionMysqlTest",
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.157"
+    },
+    {
+      "name": "com.lamesa.ReglasMysqlTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.315"
+    },
+    {
+      "name": "com.lamesa.repository.DisponibilidadRepositoryTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.846"
+    },
+    {
+      "name": "com.lamesa.repository.EsquemaRepositoryTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.337"
+    },
+    {
+      "name": "com.lamesa.repository.MesaRepositoryTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.02"
+    },
+    {
+      "name": "com.lamesa.ReservaConcurrenciaMysqlTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.074"
+    },
+    {
+      "name": "com.lamesa.ReservaHttpConcurrenciaMysqlTest",
+      "tests": "37",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "39.549"
+    },
+    {
+      "name": "com.lamesa.ReservaMysqlTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.968"
+    },
+    {
+      "name": "com.lamesa.ResultadosDisponibilidadMysqlTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.045"
+    },
+    {
+      "name": "com.lamesa.security.DestinoPortalTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.018"
+    },
+    {
+      "name": "com.lamesa.service.BusquedaClienteServiceTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.117"
+    },
+    {
+      "name": "com.lamesa.service.ComprobacionBaseDatosTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.092"
+    },
+    {
+      "name": "com.lamesa.service.DisponibilidadServiceTest",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.075"
+    },
+    {
+      "name": "com.lamesa.service.MesaServiceTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.031"
+    },
+    {
+      "name": "com.lamesa.service.SincronizacionMesasServiceTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.045"
+    },
+    {
+      "name": "com.lamesa.service.TraductorErroresReservaTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.164"
+    },
+    {
+      "name": "com.lamesa.SincronizacionMesasMysqlTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.197"
+    }
+  ],
+  "metrics": [
+    "B16_METRICA operacion=sincronizacion_mesas duracion_ms=16 mesas=592 persistencia=estable",
+    "B16_METRICA ruta=disponibilidad secuencial_n=30 secuencial_p95_ms=172 secuencial_max_ms=196 concurrente_n=10 concurrente_p95_ms=546 concurrente_max_ms=546 hikari_max=5 activos_pico=3 esperando_pico=9"
+  ],
+  "sourcesMatchingLab": 205,
+  "diffCheck": true,
+  "mainUnchanged": true,
+  "reusedVisualMeasures": 132,
+  "lauraB17HistoricalMeasures": 66,
+  "smtp": "evidencia de recepciÃ³n externa confirmada por titular en verificacion-smtp.md; no reenviada ni observada independientemente en esta revisiÃ³n",
+  "date": "2026-12-10",
+  "timezone": "America/Bogota",
+  "procedure": "scripts/probar.ps1 / clean verify",
+  "mysql": "MySQL 8.4 aislado 3326",
+  "mailMode": "local; SMTP externo desactivado en proceso IT",
+  "sourceManifestSha256": "438dfafbcba899d3aeec9e0814b90b66122ac9a129281532d4a633dcf832756a",
+  "browser": {
+    "contexts": [
+      {
+        "context": "visitante",
+        "inicio": true,
+        "recursoProtegidoRedirigeLogin": true
+      },
+      {
+        "context": "cliente",
+        "portal": true,
+        "historial": true,
+        "notificaciones": true,
+        "adminDenegado": true,
+        "salida": true
+      },
+      {
+        "context": "recepcion",
+        "panel": true,
+        "mesas": true,
+        "busqueda": true
+      },
+      {
+        "context": "administracion",
+        "portal": true,
+        "usuarios": true,
+        "permisos": true,
+        "auditoria": true,
+        "salidaYRecursoProtegido": true
+      }
+    ],
+    "ok": true,
+    "consoleErrors": []
+  },
+  "docker": {
+    "healthy": true,
+    "user": "10001:10001",
+    "imageId": "sha256:eb40653cfdff57abf1ca02e8116b2d9bb4e6f540348dcb1927672883d10a5bf0",
+    "port": "127.0.0.1:18082",
+    "persistence": "reinicio previo IT conservado como evidencia; no repetido"
+  },
+  "operationalTablesAndContainersPreserved": true,
+  "originalReferencesVerified": 12,
+  "pending": [
+    "Revisión humana del último PR",
+    "Aceptación humana de variantes visuales y límites de accesibilidad/compatibilidad"
+  ],
+  "limits": [
+    "SMTP documentado por autora y titular; sin nueva recepción independiente",
+    "Sin lector de pantalla ni certificación WCAG",
+    "Sin Firefox/Safari/dispositivos físicos/host Linux nativo",
+    "Sin SLA o carga sostenida productiva"
+  ]
+}
