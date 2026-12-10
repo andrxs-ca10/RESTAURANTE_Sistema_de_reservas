@@ -26,7 +26,7 @@
         <div><dt>Personas</dt><dd th:text="${proxima.personas}"></dd></div>
         <div><dt>Estado</dt><dd><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(proxima.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(proxima.estado))}"></span></dd></div>
       </dl>
-      <a class="boton secundario" th:href="@{/cliente/reservas/{id}/detalle(id=${proxima.idReserva})}">Ver detalle</a>
+      <a class="boton" th:href="@{/cliente/reservas/{id}/detalle(id=${proxima.idReserva})}">Ver detalle</a>
     </th:block>
     <div th:if="${proxima == null}" class="cliente-vacio">
       <p>No tienes reservas próximas.</p>

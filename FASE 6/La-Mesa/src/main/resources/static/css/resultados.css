@@ -34,9 +34,9 @@
 .resultados-cuerpo.con-panel{grid-template-columns:minmax(0,1fr) 320px}
 .resultados-mesas{border:0;margin:0;padding:0;min-width:0}
 .resultados-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-.mesa-opcion{position:relative;display:flex;flex-direction:column;background:white;border:1px solid #e3ddd6;border-radius:12px;overflow:hidden;min-width:0}
+.mesa-opcion{position:relative;display:flex;flex-direction:column;background:white;border:1px solid #e3ddd6;border-radius:12px;min-width:0}
 .mesa-radio{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
-.mesa-dibujo{display:grid;place-items:center;min-height:140px;background:#faf6f3;border-bottom:1px solid #eee7e1}
+.mesa-dibujo{display:grid;place-items:center;min-height:140px;background:#faf6f3;border-bottom:1px solid #eee7e1;border-radius:11px 11px 0 0}
 .mesa-forma{display:grid;place-items:center;border:2px solid #cfc5bc;background:white;font-size:24px;font-weight:700;color:var(--tinta)}
 .mesa-forma-redonda{width:78px;height:78px;border-radius:50%;box-shadow:0 -44px 0 -30px #e8d3d6,0 44px 0 -30px #e8d3d6}
 .mesa-forma-larga{width:128px;height:62px;border-radius:10px;box-shadow:0 -40px 0 -28px #e5dfd8,0 40px 0 -28px #e5dfd8}
@@ -48,7 +48,7 @@
 .mesa-capacidad{font-size:14px;color:var(--muted)}
 .mesa-solo-lectura .mesa-datos{padding-bottom:18px}
 .mesa-accion{display:block;padding:14px 18px 18px}
-.mesa-accion>span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--borde);border-radius:6px;font-weight:600}
+.mesa-accion>span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px;border:1px solid var(--borde);border-radius:6px;font-weight:600;text-align:center;overflow-wrap:anywhere}
 .mesa-accion-elegida{display:none!important}
 .mesa-seleccionable:hover{border-color:#b98d94}
 .mesa-seleccionable:has(.mesa-radio:focus-visible){outline:3px solid #a4580d;outline-offset:3px}

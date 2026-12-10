@@ -17,11 +17,19 @@
 .cliente-acceso span{font-size:13px;color:var(--muted)}
 .cliente-acceso:hover{border-color:var(--vino)}
 .cliente-tabla caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
-.cliente-accion a{display:inline-flex;align-items:center;min-height:48px}
+.cliente-accion a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--borde);border-radius:6px;background:white;color:var(--tinta);font-weight:600;text-decoration:none;white-space:nowrap}
+.cliente-accion a:hover{border-color:var(--vino);color:var(--vino)}
 .cliente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.estado-reserva{display:inline-block;border:1px solid currentColor;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
-.estado-pendiente{color:#7a4a06;background:#fdf3e2}
-.estado-confirmada{color:var(--exito);background:#eef7f0}
-.estado-cancelada{color:var(--error);background:#fcecee}
-.estado-finalizada{color:var(--muted);background:#efebe5}
+/* Estados según Figma 09 (muestreo de la captura oficial); el texto siempre acompaña al color. */
+.estado-reserva{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.estado-reserva:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.estado-pendiente{color:#6b4500;background:#fff1cc}
+.estado-confirmada{color:#1c6336;background:#ddf1e3}
+.estado-cancelada{color:#9b1c1c;background:#fbe3e3}
+.estado-finalizada{color:#1f4f8a;background:#e3ecf8}
+.cliente-encabezado{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.cliente-encabezado>div{flex:1 1 0;min-width:min(100%,320px)}
+.cliente-encabezado .cliente-descripcion{margin-bottom:0}
+@media(max-width:550px){.cliente-encabezado,.cliente-encabezado>div{width:100%}.cliente-encabezado .boton{width:100%}}
+.cliente-tabla th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#5e5650;background:#fbfaf8}
 @media(max-width:550px){.cliente-contenido h1{font-size:26px}.cliente-tabla caption{display:block;width:100%}.cliente-tabla td.cliente-accion:before{content:none}.cliente-vacio .boton,.cliente-proxima .boton{width:100%}}

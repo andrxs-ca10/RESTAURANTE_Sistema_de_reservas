@@ -12,8 +12,13 @@
 <header th:replace="~{fragments/iam :: navegacion}"></header>
 <main id="principal" class="contenido cliente-contenido">
   <a class="cliente-volver" th:href="@{/cliente}">‹ Volver a mi portal</a>
-  <h1>Mis reservas</h1>
-  <p class="cliente-descripcion">Historial de tus reservas, de la más reciente a la más antigua. Las reservas canceladas o finalizadas se conservan en el historial.</p>
+  <div class="cliente-encabezado">
+    <div>
+      <h1>Mis reservas</h1>
+      <p class="cliente-descripcion">Historial de tus reservas, de la más reciente a la más antigua. Las reservas canceladas o finalizadas se conservan en el historial.</p>
+    </div>
+    <a class="boton" th:href="@{/disponibilidad}">Nueva reserva</a>
+  </div>
 
   <section class="tarjeta" th:if="${!reservas.isEmpty()}">
     <table class="tabla cliente-tabla">
