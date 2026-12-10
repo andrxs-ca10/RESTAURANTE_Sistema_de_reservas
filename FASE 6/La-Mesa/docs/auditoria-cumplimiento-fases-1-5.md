@@ -2,7 +2,11 @@
 
 Revisión local del 10 de diciembre de 2026, rama `hu-06_estabilizacion-integracion-final`. El plazo informado por Luis es 10 de diciembre, 08:00 America/Bogota. Esta matriz identifica cobertura y brechas; no certifica entrega definitiva, aprobación de compañeros ni cierre B17.
 
-## Actualización previa a publicación
+## Estado vigente tras PR #21
+
+Ver [cierre B04/B17](cierre-b04-b17.md), desde dev `818fb6ef`: matriz actualizada de doce HU/veinte RF y T1–T11, HTTP B07/B11, Docker/persistencia, cuatro contextos y 17 pantallas más 05B/08B en seis anchos. Las secciones inferiores son históricas: sus módulos ausentes y carreras pendientes se sustituyen por el estado vigente. B14 y aceptación humana/visual siguen abiertas.
+
+## Actualización histórica previa a publicación
 
 El fetch posterior incorporó `origin/dev` en `cd89ddfb5add98b7de2adf1e6cc42b4c8885f58e`, con los PR #18 (B13), #19 (B12) y #20 (B11). Se integran sus commits originales por merge, sin duplicar funcionalidades ni atribuir su autoría al integrador. La matriz siguiente se conserva como **auditoría histórica anterior a ese fetch**: sus referencias a módulos ausentes ya no describen el árbol preparado para publicar.
 

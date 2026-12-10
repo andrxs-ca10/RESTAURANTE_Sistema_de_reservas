@@ -1,5 +1,7 @@
 # B17 — Regresión del backend de Andrés
 
+Actualización integrada posterior, conservando esta evidencia y autoría: [cierre B04/B17](cierre-b04-b17.md), desde dev `818fb6ef`. Las dependencias enumeradas al final de este registro son históricas; consultar la matriz vigente y sus pendientes B14/aceptación final.
+
 Fecha de registro: 9 de diciembre de 2026. Rama: `hu-08_regresion-backend`.
 
 ## Alcance de esta evidencia

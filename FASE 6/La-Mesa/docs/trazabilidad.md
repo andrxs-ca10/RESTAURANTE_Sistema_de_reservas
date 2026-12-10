@@ -2,7 +2,11 @@
 
 Fuentes: fase 1 (§5), fase 2 (§1–3 y §5), fase 3 (casos de uso y secuencia), fase 4 corregida y SQL original, fase 5 corregida (capítulos 9–11). Revisión y límites en `analisis-fuentes.md`. La matriz de abajo conserva la especificación y etapas de destino. El estado actualizado está en la tabla siguiente; disponer de tablas no equivale a implementar los módulos operativos.
 
-## Estado de implementación de este incremento
+## Estado vigente y conservación de la matriz
+
+La validación integrada de doce HU, RF01–20, 17 pantallas y T1–T11 está en [cierre B04/B17](cierre-b04-b17.md), desde dev `818fb6ef`. Las tablas inferiores conservan requisitos y evidencia histórica IAM; sus 45 pruebas y módulos pendientes no describen el árbol actual. No se cambia la definición de requisitos para ajustarla a la implementación.
+
+## Estado histórico de implementación de la línea base
 
 | Requisitos | Estado | Evidencia |
 | --- | --- | --- |

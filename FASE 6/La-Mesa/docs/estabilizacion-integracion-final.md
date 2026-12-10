@@ -1,5 +1,7 @@
 # Estabilización e integración final — avance local
 
+Estado posterior al PR #21 integrado: [verificación de cierre B04/B17](cierre-b04-b17.md). Se conserva este historial de publicación y sus cifras anteriores; las carreras HTTP con B11 y el recorrido integrado se documentan en la revisión vigente, todavía sin publicar.
+
 ## Actualización para publicación autorizada
 
 Luis autorizó posteriormente commit, push exclusivo de `hu-06_estabilizacion-integracion-final` y PR borrador hacia dev, sin merge remoto ni cierre B04/B17. La evidencia y el estado descritos en las secciones históricas inferiores se conservan como históricos del primer avance.
