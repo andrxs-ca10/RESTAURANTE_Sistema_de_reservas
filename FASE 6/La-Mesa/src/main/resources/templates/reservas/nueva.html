@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmar reserva · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/reserva-confirmacion.css}">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="contenido" class="reserva-contenido" tabindex="-1">
+  <ol class="reserva-pasos" aria-label="Pasos de la reserva">
+    <li><span aria-hidden="true">✓</span> Consultar</li>
+    <li><span aria-hidden="true">✓</span> Elegir mesa</li>
+    <li aria-current="step"><span aria-hidden="true">3</span> Confirmar</li>
+  </ol>
+
+  <h1>Revisa tu reserva</h1>
+  <p class="reserva-descripcion">Verifica los datos antes de confirmar.</p>
+
+  <form th:action="@{/cliente/reservas}" method="post" th:object="${reserva}">
+    <input type="hidden" th:field="*{idMesa}">
+    <input type="hidden" th:field="*{fecha}">
+    <input type="hidden" th:field="*{horaInicio}">
+    <input type="hidden" th:field="*{horaFin}">
+    <input type="hidden" th:field="*{personas}">
+
+    <div class="mensaje" role="alert" th:if="${#fields.hasErrors('*')}">
+      <strong>Revisa la selección para continuar.</strong>
+      <ul>
+        <li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li>
+      </ul>
+    </div>
+
+    <div class="reserva-revision">
+      <section class="tarjeta reserva-datos" aria-labelledby="titulo-resumen" th:if="${mesaSeleccionada != null}">
+        <h2 id="titulo-resumen">Tu selección</h2>
+        <dl>
+          <div><dt>Mesa</dt><dd><span th:text="${mesaSeleccionada.numero}">5</span> · <span th:text="${mesaSeleccionada.ubicacion}">Terraza</span></dd></div>
+          <div><dt>Fecha</dt><dd th:text="${#temporals.format(reserva.fecha, 'dd/MM/yyyy')}">20/11/2030</dd></div>
+          <div><dt>Horario</dt><dd><span th:text="${#temporals.format(reserva.horaInicio, 'HH:mm')}">19:00</span> – <span th:text="${#temporals.format(reserva.horaFin, 'HH:mm')}">21:00</span></dd></div>
+          <div><dt>Personas</dt><dd th:text="${reserva.personas}">4</dd></div>
+        </dl>
+      </section>
+
+      <aside class="reserva-aviso" aria-labelledby="titulo-confirmacion">
+        <h2 id="titulo-confirmacion">Al confirmar</h2>
+        <ul>
+          <li>MySQL comprobará de nuevo la disponibilidad y la capacidad de la mesa.</li>
+          <li>El código único y el estado inicial proceden de la configuración del restaurante.</li>
+          <li>Después de crearla podrás consultar la reserva desde tu portal.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="reserva-acciones">
+      <a class="boton secundario" th:href="@{/disponibilidad/resultados(fecha=${reserva.fecha},horaInicio=${reserva.horaInicio},horaFin=${reserva.horaFin},personas=${reserva.personas})}">Volver a elegir mesa</a>
+      <button type="submit" th:disabled="${mesaSeleccionada == null || #fields.hasErrors('*')}">Confirmar reserva</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
