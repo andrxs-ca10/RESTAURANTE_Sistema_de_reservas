@@ -86,8 +86,16 @@ class IamMysqlTest {
         var c=usuarios.porCorreo(f.getCorreo()).orElseThrow();assertThat(c.rol()).isEqualTo("CLIENTE");assertThat(c.activa()).isTrue();assertThat(encoder.matches(clave(),c.hash())).isTrue();
     }
     @Test @Transactional void camposInvalidosClaveDebilYConfirmacionNoCoincidente() throws Exception {
-        mvc.perform(post("/registro").with(csrf()).param("nombre","").param("correo","invalido").param("telefono","123").param("contrasena","debil").param("confirmacion","otra"))
-            .andExpect(status().isOk()).andExpect(model().attributeHasFieldErrors("form","nombre","correo","telefono","claveValida","coinciden"));
+        var pagina=mvc.perform(post("/registro").with(csrf()).param("nombre","").param("correo","invalido").param("telefono","123").param("contrasena","debil").param("confirmacion","otra"))
+            .andExpect(status().isOk()).andExpect(model().attributeHasFieldErrors("form","nombre","correo","telefono","claveValida","coinciden")).andReturn();
+        var nueva=mvc.perform(post("/recuperar/nueva").with(csrf()).param("contrasena","debil").param("confirmacion","otra"))
+            .andExpect(status().isOk()).andExpect(model().attributeHasFieldErrors("form","claveValida","coinciden")).andReturn();
+        for(var resultado:List.of(pagina,nueva)) {
+            String html=resultado.getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+            assertThat(html).containsPattern("<input[^>]*id=\"contrasena\"[^>]*aria-invalid=\"true\"")
+                .containsPattern("<input[^>]*id=\"confirmacion\"[^>]*aria-invalid=\"true\"")
+                .contains("id=\"error-clave\"", "id=\"error-confirmacion\"");
+        }
     }
     @Test @Transactional void duplicadosEnBd() {
         var primero=cliente();var correo=formulario();correo.setCorreo(primero.getCorreo());
@@ -183,6 +191,11 @@ class IamMysqlTest {
     }
     @Test void vistasPublicasYErroresNoExponenDatos() throws Exception {
         for(String ruta:List.of("/","/login","/registro","/recuperar"))mvc.perform(get(ruta)).andExpect(status().isOk());
+        for(String fuente:List.of("inter","space-grotesk")) {
+            var recurso=mvc.perform(get("/fonts/"+fuente+"-latin-wght-normal.woff2"))
+                .andExpect(status().isOk()).andReturn();
+            assertThat(recurso.getResponse().getContentAsByteArray()).startsWith(new byte[]{'w','O','F','2'});
+        }
         var sesion=login("admin@restaurante.test",System.getenv("DEMO_ADMIN_PASSWORD"),"/admin");
         for(String ruta:List.of("/admin/usuarios","/admin/permisos","/admin/auditoria","/mi-perfil"))mvc.perform(get(ruta).session(sesion)).andExpect(status().isOk());
         mvc.perform(get("/pagina-que-no-existe").session(sesion)).andExpect(status().isNotFound());

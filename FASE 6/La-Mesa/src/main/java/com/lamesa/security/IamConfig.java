@@ -30,7 +30,7 @@ public class IamConfig {
     @Bean SecurityFilterChain filtrosIam(HttpSecurity http,UsuarioRepository usuarios,Clock reloj,SeguridadCuentaService cuentas,SessionRegistry sesiones) throws Exception {
         http.authorizeHttpRequests(r -> r
             .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
-            .requestMatchers("/","/login","/registro","/recuperar/**","/css/**","/js/**","/img/**","/error").permitAll()
+            .requestMatchers("/","/login","/registro","/recuperar/**","/css/**","/js/**","/img/**","/fonts/**","/error").permitAll()
             .requestMatchers(HttpMethod.GET,"/estado/vivo","/estado/listo").permitAll()
             .requestMatchers("/disponibilidad", "/disponibilidad/**").access(org.springframework.security.authorization.AuthorizationManagers.allOf(
                 org.springframework.security.authorization.AuthorityAuthorizationManager.hasAnyRole("CLIENTE","RECEPCIONISTA","ADMINISTRADOR"),

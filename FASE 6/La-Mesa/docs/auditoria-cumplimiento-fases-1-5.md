@@ -1,5 +1,10 @@
 # Auditoría de cumplimiento — fuentes Fase 1 a Fase 5
 
+## Estado vigente tras PR #22–24
+
+Ver [validación definitiva](entrega-validacion-definitiva.md): 365 pruebas sin fallos/errores/omisiones, 37 HTTP, Docker y cuatro contextos verificados; correcciones visuales conservadas, B14 externo documentado y B17 de Laura incorporados. La revisión humana y los límites de accesibilidad/compatibilidad permanecen explícitos. Las notas inferiores describen revisiones anteriores y no sustituyen este estado.
+
+
 Revisión local del 10 de diciembre de 2026, rama `hu-06_estabilizacion-integracion-final`. El plazo informado por Luis es 10 de diciembre, 08:00 America/Bogota. Esta matriz identifica cobertura y brechas; no certifica entrega definitiva, aprobación de compañeros ni cierre B17.
 
 ## Estado vigente tras PR #21

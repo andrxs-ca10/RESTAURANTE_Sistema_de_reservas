@@ -1,5 +1,6 @@
 package com.lamesa.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.context.annotation.Profile;
@@ -11,6 +12,11 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 @ControllerAdvice
 @Profile("mysql")
 public class NavegacionAdvice {
+    @ModelAttribute("rutaVista")
+    public String ruta(HttpServletRequest solicitud) {
+        return solicitud.getRequestURI().substring(solicitud.getContextPath().length());
+    }
+
     @ModelAttribute("accesosVista")
     public Set<String> accesos(Authentication usuario) {
         return usuario == null ? Set.of() : usuario.getAuthorities().stream()

@@ -4,7 +4,7 @@
 <body>
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
-<main id="principal" class="contenido"><section class="tarjeta">
+<main id="principal" class="contenido" tabindex="-1"><section class="tarjeta">
   <span class="etiqueta" th:text="${cuenta.rol}"></span>
   <h1 th:text="'Hola, '+${cuenta.nombre}"></h1>
   <p>Tu sesión está activa. Selecciona una función disponible para tu cuenta.</p>

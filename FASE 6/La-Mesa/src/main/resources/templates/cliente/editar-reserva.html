@@ -10,7 +10,7 @@
 <body>
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
-<main id="principal" class="contenido cliente-contenido">
+<main id="principal" class="contenido cliente-contenido" tabindex="-1">
   <a class="cliente-volver" th:href="@{/cliente/reservas/{id}/detalle(id=${reserva.idReserva})}">‹ Volver al detalle</a>
   <h1>Modificar reserva</h1>
   <p class="cliente-descripcion">El código <strong th:text="${reserva.codigoUnico}">RES</strong> no cambia. La nueva fecha y horario deben respetar el horario de atención y la anticipación mínima del restaurante.</p>

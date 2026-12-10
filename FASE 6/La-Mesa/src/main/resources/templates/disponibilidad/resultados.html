@@ -16,7 +16,7 @@
                fechaTexto=${dias[criterios.fecha.dayOfWeek.value - 1] + ' ' + #temporals.format(criterios.fecha, 'dd/MM/yyyy')},
                inicioTexto=${criterios.horaInicio.second == 0 ? #temporals.format(criterios.horaInicio, 'HH:mm') : #temporals.format(criterios.horaInicio, 'HH:mm:ss')},
                finTexto=${criterios.horaFin.second == 0 ? #temporals.format(criterios.horaFin, 'HH:mm') : #temporals.format(criterios.horaFin, 'HH:mm:ss')},
-               personasTexto=${criterios.personas == 1 ? '1 persona' : criterios.personas + ' personas'}">
+               personasTexto=${criterios.personas == 1 ? '1 persona' : criterios.personas + ' personas'}" tabindex="-1">
   <ol class="consulta-pasos" aria-label="Pasos de reserva">
     <li class="resultados-paso-hecho"><span aria-hidden="true">✓</span> Consultar</li>
     <li aria-current="step"><span>2</span> Elegir mesa</li>
@@ -98,6 +98,11 @@
           <li th:if="${puedeReservar}"><span class="leyenda-muestra leyenda-seleccionada" aria-hidden="true"></span> Seleccionada</li>
         </ul>
       </fieldset>
+
+      <div th:if="${puedeReservar}" class="resultados-barra-movil" data-resumen-movil hidden role="region" aria-label="Continuar con la selección">
+        <p><span>Mesa seleccionada</span><strong id="resumen-movil-texto" data-resumen-texto></strong></p>
+        <button type="submit" form="form-continuar" aria-describedby="resumen-movil-texto">Continuar</button>
+      </div>
 
       <aside th:if="${puedeReservar}" class="tarjeta resultados-panel" aria-labelledby="titulo-panel" data-panel>
         <h2 id="titulo-panel" class="resultados-panel-titulo">Mesa seleccionada</h2>

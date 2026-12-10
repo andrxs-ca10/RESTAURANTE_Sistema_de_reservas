@@ -6,7 +6,7 @@ En el repositorio oficial, abrir esta aplicación desde `FASE 6/La-Mesa`. La lí
 
 Para ejecutar una copia del avance sin las credenciales del autor, seguir [las instrucciones de entrega](docs/entrega-avance.md). El script `scripts/preparar-entorno.ps1` genera un .env nuevo solo cuando no existe; conserva las configuraciones privadas existentes.
 
-**Avance integrado local:** disponibilidad, selección/creación, historial, recepción, mesas, búsqueda, gestión propia, notificaciones, QR e IAM conectados. Regresión actual: **364 pruebas aprobadas**, incluidas 37 HTTP; las 349 anteriores se conservan. Consultar [cierre técnico B04/B17](docs/cierre-b04-b17.md), [auditoría de las 12 HU y 17 pantallas](docs/auditoria-cumplimiento-fases-1-5.md) y [preparación de entrega](docs/entrega-integracion-final.md). Las carreras HTTP B07/B11 ya se verificaron localmente; B14/SMTP externo, aceptación visual/accesible y revisión/publicación autorizada siguen pendientes. B04/B17 no se declaran formalmente terminadas. Los informes anteriores se conservan como históricos.
+**Validación integrada final:** **365 pruebas aprobadas, 0 fallidas/errores/omitidas**, incluidas **37 HTTP**; se conservan las 364 anteriores. Docker saludable y recorrido breve de visitante, cliente, recepción y administración. Reutilizadas 132 medidas visuales y evidencia B17 de Laura; B14 cuenta con recepción SMTP externa documentada por su autora y confirmada por el titular. Consultar [resultados y límites definitivos](docs/entrega-validacion-definitiva.md), [matriz de las 12 HU y 17 pantallas](docs/cierre-b04-b17.md), [manual de usuario](docs/manual-usuario.md) y [SMTP](docs/verificacion-smtp.md). Pendientes: revisión humana del PR y aceptación visual/accesible con sus límites; B04/B17 no se declaran formalmente terminadas. Main y datos operativos conservados.
 
 ## Abrir la aplicación
 
@@ -43,7 +43,7 @@ La imagen no incluye `.env`; las variables privadas se proporcionan al ejecutar 
 
 ## Iniciar desde Visual Studio Code
 
-Requisitos comprobados: JDK 25.0.4.1, Docker Desktop funcionando y Compose 5.3.1. Maven global no es necesario; Wrapper fija 3.9.11 y su SHA-256. Spring Boot 4.2.0, MVC, JDBC/JdbcTemplate, Security, Thymeleaf, Validation y Mail; ZXing preparado para la etapa de comprobantes. No se usa H2, ORM ni backend Node.js.
+Requisitos comprobados: JDK 25.0.4.1, Docker Desktop funcionando y Compose 5.3.1. Maven global no es necesario; Wrapper fija 3.9.11 y su SHA-256. Spring Boot 4.2.0, MVC, JDBC/JdbcTemplate, Security, Thymeleaf, Validation y Mail; ZXing para comprobantes QR protegidos. No se usa H2, ORM ni backend Node.js.
 
 Desde la terminal PowerShell de La-Mesa:
 
@@ -93,9 +93,9 @@ La base conserva `la-mesa-mysql-data`. No usar down -v, prune ni eliminar volúm
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/probar.ps1
 ```
 
-Este script inicia un segundo contenedor identificado `la-mesa-mysql-it`, en 127.0.0.1:3326, aplica V001 allí y ejecuta **Maven Wrapper clean verify**. La base operativa 3306 no recibe datos de esas pruebas. Resultado registrado: **45 aprobadas, 0 fallidas, 0 omitidas**. JAR: `target/la-mesa-0.1.0-SNAPSHOT.jar`.
+Este script inicia un segundo contenedor identificado `la-mesa-mysql-it`, en 127.0.0.1:3326, aplica V001 allí y ejecuta **Maven Wrapper clean verify**. La base operativa 3306 no recibe datos de esas pruebas. Resultado definitivo del 10/12/2026: **365 aprobadas, 0 fallidas, 0 errores y 0 omitidas**, incluidas 37 HTTP. JAR: `target/la-mesa-0.1.0-SNAPSHOT.jar`.
 
-Chrome/Playwright ejecutó adicionalmente el flujo completo y 45 comprobaciones de vistas/anchos. Es automatización de pruebas, no un backend JavaScript ni una dependencia de la aplicación. Instrucciones y límites de accesibilidad en [pruebas](docs/pruebas.md).
+La validación visual reutiliza 132 medidas (22 estados × 6 anchos) de la revisión local y 66 medidas históricas aportadas en B17 por Laura, con procedencias y solapamientos separados en [validación definitiva](docs/entrega-validacion-definitiva.md). Es automatización de pruebas, no un backend JavaScript ni una dependencia de la aplicación. Instrucciones y límites de accesibilidad en [pruebas](docs/pruebas.md).
 
 ## MySQL Workbench
 
@@ -115,11 +115,11 @@ Root no es el usuario habitual. Los triggers se inspeccionan con el script de di
 
 En desarrollo `mysql,dev`, el correo se representa en **.local-mail/**, fuera del árbol web y excluido de Git. Abrir el archivo .eml más reciente correspondiente al correo solicitado; el código no aparece en logs ni chat. Esto permite probar recuperación sin afirmar entrega de correos reales.
 
-Para SMTP configurar las variables de .env.example y el modo smtp. Producción debe usar mysql,prod y HTTPS; ese perfil fuerza cookies Secure y SMTP, y bloquea la salida local y el inicializador demo. **No se verificó un SMTP externo**.
+Para SMTP configurar las variables de .env.example y el modo smtp. Producción debe usar mysql,prod y HTTPS; ese perfil fuerza cookies Secure y SMTP, y bloquea la salida local y el inicializador demo. La [evidencia B14](docs/verificacion-smtp.md) documenta recepción externa Gmail confirmada por el titular; esta integración no repite envíos ni afirma recepción independiente. Las pruebas oficiales y el arranque con `-Pruebas` fuerzan correo local y vacían credenciales SMTP solo en su proceso.
 
 ## Consulta de disponibilidad B01
 
-Con el perfil `mysql` y una cuenta autorizada, abrir `/disponibilidad` para consultar fecha, intervalo y personas. La pantalla 06 usa MySQL real y muestra un resumen o resultado vacío. La selección gráfica 07/07B y la creación de reservas son integraciones pendientes de sus respectivos módulos; este avance no completa HU-03.
+Con el perfil `mysql` y una cuenta autorizada, abrir `/disponibilidad` para consultar fecha, intervalo y personas. La pantalla 06 usa MySQL real y muestra un resumen o resultado vacío. La selección gráfica 07/07B continúa al formulario B03 conservando mesa y criterios; solo el POST autorizado y transaccional crea la reserva y redirige al comprobante propio. La selección no garantiza disponibilidad al confirmar.
 
 Contratos de datos, reglas y resultados de pruebas en [consulta de disponibilidad](docs/consulta-disponibilidad.md).
 
@@ -133,7 +133,7 @@ Contratos de datos, reglas y resultados de pruebas en [consulta de disponibilida
 - [Diseño Figma](https://www.figma.com/design/9tGeDbUiONlMmT0u7ZmVQb/Fase-5---Sistema-de-Reservas-de-Restaurante?node-id=91-4461).
 - [Prototipo oficial](https://www.figma.com/proto/9tGeDbUiONlMmT0u7ZmVQb/Fase-5---Sistema-de-Reservas-de-Restaurante?node-id=4-2&page-id=0%3A1&starting-point-node-id=4%3A2).
 
-Los doce originales permanecen intactos. Se utilizó visualmente el PDF corregido como alternativa autorizada al acceso Figma rechazado. No se declara fidelidad completa a Figma, conformidad WCAG total ni software completo listo para producción. Los resultados anteriores son evidencia histórica; esta incorporación documental no ejecuta nuevas pruebas de producto ni acredita implementación de los módulos pendientes.
+Los doce originales permanecen intactos. El contraste usa el PDF corregido, B15 y la lectura pública de M07B; el conector Figma requiere acceso de edición que no estuvo disponible. No se declara fidelidad exhaustiva a Figma, certificación WCAG ni disponibilidad productiva demostrada. La validación definitiva distingue las pruebas actuales de las evidencias históricas y documenta las limitaciones reales de accesibilidad y compatibilidad.
 
 
 ## Acuerdos de colaboración

@@ -21,7 +21,7 @@ Muestra tu **próxima reserva** (código, fecha, horario, mesa, personas y estad
 
 ### 2.2 Reservar una mesa (06 → 07 → 08 → 08B)
 1. **Buscar mesa (06):** elige la fecha, la hora de inicio y de fin, y el número de personas. Pulsa **Buscar mesas disponibles**. El sistema verifica el horario de atención, la anticipación mínima y la capacidad.
-2. **Elegir mesa (07):** aparecen solo las mesas libres para ese horario. Puedes verlas en **Lista** o en **Plano** (agrupadas por zona). Elige una mesa y pulsa **Continuar con Mesa N**. Con **Cambiar búsqueda** modificas los datos sin empezar de nuevo.
+2. **Elegir mesa (07):** aparecen solo las mesas libres para ese horario. Puedes verlas en **Lista** o en **Plano** (agrupadas por zona). Elige una mesa y pulsa **Continuar con Mesa N**; en móvil aparece el resumen compacto con **Continuar** sobre la navegación inferior. Con **Cambiar búsqueda** modificas los datos sin empezar de nuevo.
 
    ![Selección de mesa](evidencias/ui/resultados-continuar-1440.png)
 

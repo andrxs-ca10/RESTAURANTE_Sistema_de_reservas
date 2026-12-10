@@ -10,14 +10,18 @@
 <body>
 <a class="salto" href="#principal">Saltar al contenido</a>
 <header th:replace="~{fragments/iam :: navegacion}"></header>
-<main id="principal" class="contenido cliente-contenido">
+<main id="principal" class="contenido cliente-contenido" tabindex="-1">
+  <section class="cliente-bienvenida" aria-labelledby="saludo-cliente"><div>
   <span class="etiqueta">Cliente</span>
-  <h1 class="cliente-saludo" th:text="'Hola, ' + ${cuenta.nombre}">Hola</h1>
+  <h1 id="saludo-cliente" class="cliente-saludo" th:text="'Hola, ' + ${cuenta.nombre}">Hola</h1>
   <p class="cliente-descripcion">Consulta tu próxima reserva y accede a tus opciones de autoservicio.</p>
 
+  </div><a class="boton secundario" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Buscar mesa</a></section>
+  <div class="cliente-panel">
   <section class="tarjeta cliente-proxima" aria-labelledby="titulo-proxima">
     <h2 id="titulo-proxima">Tu próxima reserva</h2>
     <th:block th:if="${proxima != null}">
+      <div class="cliente-resumen"><div class="cliente-fecha" aria-hidden="true"><span th:text="${#temporals.format(proxima.fecha, 'MMM')}"></span><strong th:text="${#temporals.format(proxima.fecha, 'dd')}"></strong><span th:text="${#temporals.format(proxima.fecha, 'EEE')}"></span></div><div>
       <p class="cliente-codigo">Código <strong th:text="${proxima.codigoUnico}">RES</strong></p>
       <dl class="cliente-datos">
         <div><dt>Fecha</dt><dd th:text="${#temporals.format(proxima.fecha, 'dd/MM/yyyy')}"></dd></div>
@@ -26,6 +30,7 @@
         <div><dt>Personas</dt><dd th:text="${proxima.personas}"></dd></div>
         <div><dt>Estado</dt><dd><span class="estado-reserva" th:classappend="'estado-' + ${#strings.toLowerCase(proxima.estado)}" th:text="${#strings.capitalize(#strings.toLowerCase(proxima.estado))}"></span></dd></div>
       </dl>
+      </div></div>
       <div class="cliente-acciones-fila">
         <a class="boton" th:href="@{/cliente/reservas/{id}/detalle(id=${proxima.idReserva})}">Ver detalle</a>
         <a class="boton secundario" th:href="@{/cliente/reservas/{id}/comprobante(id=${proxima.idReserva})}">Ver comprobante</a>
@@ -38,8 +43,6 @@
   </section>
 
   <nav class="cliente-accesos" aria-label="Accesos rápidos">
-    <a class="tarjeta cliente-acceso" th:if="${cuenta.permisos.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">
-      <strong>Buscar mesa</strong><span>Consulta disponibilidad por fecha, horario y personas.</span></a>
     <a class="tarjeta cliente-acceso" th:href="@{/cliente/reservas}">
       <strong>Mis reservas</strong><span>Revisa tu historial y el estado de cada reserva.</span></a>
     <a class="tarjeta cliente-acceso" th:href="@{/cliente/notificaciones}">
@@ -47,6 +50,7 @@
     <a class="tarjeta cliente-acceso" th:if="${cuenta.permisos.contains('EDITAR_PERFIL_PROPIO')}" th:href="@{/mi-perfil}">
       <strong>Mi perfil</strong><span>Actualiza tu nombre, correo y teléfono.</span></a>
   </nav>
+  </div>
 </main>
 </body>
 </html>

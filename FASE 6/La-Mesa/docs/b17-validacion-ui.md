@@ -1,5 +1,8 @@
 # B17 — Validación UI, regresión de pantallas del cliente y documentación (Daniela)
 
+Nota posterior de integración: se conserva este informe y sus capturas como evidencia de Laura. Los resultados definitivos, corrección del espaciado del código de reserva y límites vigentes se registran en [validación definitiva](entrega-validacion-definitiva.md); sus 365 pruebas no se suman a los totales históricos inferiores.
+
+
 Fecha: 10/12/2026. Rama `hu-11_pruebas-ui-documentacion` desde dev `e8c7123` (incluye B13, B12, B11 y B14).
 
 ## Alcance y documentos que no se repiten
