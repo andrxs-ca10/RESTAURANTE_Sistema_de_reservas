@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modificar reserva · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/cliente.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido cliente-contenido">
+  <a class="cliente-volver" th:href="@{/cliente/reservas/{id}/detalle(id=${reserva.idReserva})}">‹ Volver al detalle</a>
+  <h1>Modificar reserva</h1>
+  <p class="cliente-descripcion">El código <strong th:text="${reserva.codigoUnico}">RES</strong> no cambia. La nueva fecha y horario deben respetar el horario de atención y la anticipación mínima del restaurante.</p>
+
+  <div th:object="${modificacion}">
+    <div class="mensaje" role="alert" th:if="${#fields.hasErrors('*')}">
+      <strong>Revisa los datos antes de continuar.</strong>
+      <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+    </div>
+  </div>
+
+  <section class="tarjeta" aria-labelledby="titulo-paso1">
+    <h2 id="titulo-paso1">1. Nueva fecha y horario</h2>
+    <form class="gestion-criterios" th:action="@{/cliente/reservas/{id}/editar(id=${reserva.idReserva})}" method="get" th:object="${modificacion}">
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" th:field="*{fecha}" th:min="${fechaHoy}" max="9999-12-31" required
+               th:attr="aria-invalid=${#fields.hasErrors('fecha')}" aria-describedby="error-fecha">
+        <span id="error-fecha" class="error-campo"><span th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></span></span>
+      </div>
+      <div class="campo">
+        <label for="horaInicio">Hora de inicio</label>
+        <input id="horaInicio" type="time" step="1" th:field="*{horaInicio}" required
+               th:attr="aria-invalid=${#fields.hasErrors('horaInicio') or #fields.hasErrors('intervaloValido')}" aria-describedby="error-inicio error-intervalo">
+        <span id="error-inicio" class="error-campo"><span th:if="${#fields.hasErrors('horaInicio')}" th:errors="*{horaInicio}"></span></span>
+      </div>
+      <div class="campo">
+        <label for="horaFin">Hora de fin</label>
+        <input id="horaFin" type="time" step="1" th:field="*{horaFin}" required
+               th:attr="aria-invalid=${#fields.hasErrors('horaFin') or #fields.hasErrors('intervaloValido')}" aria-describedby="error-fin error-intervalo">
+        <span id="error-fin" class="error-campo"><span th:if="${#fields.hasErrors('horaFin')}" th:errors="*{horaFin}"></span></span>
+      </div>
+      <div class="campo">
+        <label for="personas">Personas</label>
+        <input id="personas" type="number" th:field="*{personas}" min="1" max="2147483647" step="1" inputmode="numeric" required
+               th:attr="aria-invalid=${#fields.hasErrors('personas')}" aria-describedby="error-personas">
+        <span id="error-personas" class="error-campo"><span th:if="${#fields.hasErrors('personas')}" th:errors="*{personas}"></span></span>
+      </div>
+      <span id="error-intervalo" class="error-campo gestion-error-intervalo"><span th:if="${#fields.hasErrors('intervaloValido')}" th:errors="*{intervaloValido}"></span></span>
+      <input type="hidden" name="idMesa" th:value="*{idMesa}">
+      <button type="submit" class="secundario">Ver mesas para estos datos</button>
+    </form>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-paso2" th:unless="${#fields.hasErrors('${modificacion.*}')}">
+    <h2 id="titulo-paso2">2. Mesa y confirmación</h2>
+    <form th:action="@{/cliente/reservas/{id}/modificar(id=${reserva.idReserva})}" method="post">
+      <input type="hidden" name="fecha" th:value="${modificacion.fecha}">
+      <input type="hidden" name="horaInicio" th:value="${modificacion.horaInicio}">
+      <input type="hidden" name="horaFin" th:value="${modificacion.horaFin}">
+      <input type="hidden" name="personas" th:value="${modificacion.personas}">
+      <dl class="cliente-datos">
+        <div><dt>Fecha</dt><dd th:text="${#temporals.format(modificacion.fecha, 'dd/MM/yyyy')}"></dd></div>
+        <div><dt>Horario</dt><dd th:text="${#temporals.format(modificacion.horaInicio, 'HH:mm')} + ' – ' + ${#temporals.format(modificacion.horaFin, 'HH:mm')}"></dd></div>
+        <div><dt>Personas</dt><dd th:text="${modificacion.personas}"></dd></div>
+      </dl>
+      <div class="campo">
+        <label for="idMesa">Mesa</label>
+        <select id="idMesa" name="idMesa">
+          <option th:value="${reserva.idMesa}" th:selected="${modificacion.idMesa == reserva.idMesa}" th:text="'Mantener mesa ' + ${reserva.numeroMesa} + ' (actual)'">Mantener mesa actual</option>
+          <option th:each="m : ${mesas}" th:value="${m.idMesa}" th:selected="${modificacion.idMesa == m.idMesa}"
+                  th:text="'Mesa ' + ${m.numero} + ' · ' + ${m.ubicacion} + ' · hasta ' + ${m.capacidad} + ' personas'">Mesa</option>
+        </select>
+        <small>Las otras mesas se listan para los datos del paso 1. Si cambias esos datos, pulsa «Ver mesas para estos datos» antes de guardar.</small>
+      </div>
+      <p class="aviso">Al guardar, MySQL vuelve a verificar la disponibilidad, la capacidad y la anticipación. Si otra reserva ocupó el horario, la reserva no cambia.</p>
+      <div class="cliente-acciones-fila">
+        <button type="submit">Guardar cambios</button>
+        <a class="boton secundario" th:href="@{/cliente/reservas/{id}/detalle(id=${reserva.idReserva})}">Cancelar edición</a>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
