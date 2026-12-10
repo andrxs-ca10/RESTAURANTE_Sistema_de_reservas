@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas del día · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/recepcion.css}">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="recepcion-layout">
+  <aside class="recepcion-menu" aria-label="Navegación de recepción">
+    <a class="recepcion-marca" th:href="@{/recepcion/reservas}"><span aria-hidden="true">LM</span> La Mesa</a>
+    <p class="recepcion-etiqueta">Recepción</p>
+    <nav>
+      <a class="activo" aria-current="page" th:href="@{/recepcion/reservas}">Reservas del día</a>
+      <a th:if="${accesosVista.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Gestión de mesas</a>
+      <a th:if="${accesosVista.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Buscar clientes</a>
+      <a th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Disponibilidad</a>
+    </nav>
+    <div class="recepcion-salida">
+      <form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form>
+    </div>
+  </aside>
+
+  <div class="recepcion-pagina">
+    <header class="recepcion-cabecera-movil">
+      <a th:href="@{/recepcion/reservas}" class="recepcion-marca"><span aria-hidden="true">LM</span> La Mesa</a>
+      <form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form>
+    </header>
+    <main id="contenido" class="recepcion-contenido" tabindex="-1">
+      <nav class="recepcion-accesos" aria-label="Accesos de recepción">
+        <a th:if="${accesosVista.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Gestión de mesas</a>
+        <a th:if="${accesosVista.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Buscar clientes</a>
+        <a th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Disponibilidad</a>
+      </nav>
+      <header class="recepcion-titulo">
+        <div><p class="recepcion-etiqueta">Operación del salón</p><h1>Reservas del día</h1>
+          <p class="recepcion-subtitulo" th:text="${#temporals.format(filtro.fecha, 'dd/MM/yyyy')} + ' · ordenadas por hora'">16/01/2030 · ordenadas por hora</p>
+        </div>
+        <form class="recepcion-filtros-fecha" th:action="@{/recepcion/reservas}" method="get" th:object="${filtro}">
+          <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date" th:field="*{fecha}" max="9999-12-31" required></div>
+          <div class="campo"><label for="estado">Estado</label><select id="estado" th:field="*{estado}">
+            <option value="">Todos</option>
+            <option th:each="estadoDisponible : ${estadosFiltro}" th:value="${estadoDisponible}" th:text="${estadoDisponible}">PENDIENTE</option>
+          </select></div>
+          <button type="submit">Aplicar</button>
+          <div class="mensaje recepcion-error-filtros" role="alert" th:if="${#fields.hasErrors('*')}">
+            <strong>El filtro no es válido. Revisa la fecha y el estado.</strong>
+          </div>
+        </form>
+      </header>
+      <div class="mensaje exito" role="status" th:if="${exitoAccion}" th:text="${exitoAccion}"></div>
+      <div class="mensaje" role="alert" th:if="${errorAccion}" th:text="${errorAccion}"></div>
+
+      <section class="recepcion-resumen" aria-label="Resumen de reservas para la fecha">
+        <article class="recepcion-indicador total"><span>Reservas del día</span><strong th:text="${totalReservas}">0</strong></article>
+        <article class="recepcion-indicador pendiente"><span>Pendientes</span><strong th:text="${pendientes}">0</strong></article>
+        <article class="recepcion-indicador confirmada"><span>Confirmadas</span><strong th:text="${confirmadas}">0</strong></article>
+        <article class="recepcion-indicador cancelada"><span>Canceladas</span><strong th:text="${canceladas}">0</strong></article>
+      </section>
+
+      <nav class="recepcion-chips" aria-label="Filtrar reservas por estado">
+        <a th:href="@{/recepcion/reservas(fecha=${filtro.fecha})}"
+           th:attr="aria-current=${filtro.estado == null ? 'page' : null}" th:classappend="${filtro.estado == null ? ' activo' : ''}">
+          Todas <span th:text="${totalReservas}">0</span>
+        </a>
+        <a th:each="estadoDisponible : ${estadosFiltro}"
+           th:href="@{/recepcion/reservas(fecha=${filtro.fecha},estado=${estadoDisponible})}"
+           th:attr="aria-current=${filtro.estado == estadoDisponible ? 'page' : null}"
+           th:classappend="${filtro.estado == estadoDisponible ? ' activo' : ''}">
+          <span th:text="${estadoDisponible}">PENDIENTE</span>
+          <span th:text="${estadoDisponible == T(com.lamesa.model.EstadoReserva).PENDIENTE ? pendientes : (estadoDisponible == T(com.lamesa.model.EstadoReserva).CONFIRMADA ? confirmadas : canceladas)}">0</span>
+        </a>
+      </nav>
+
+      <div class="recepcion-tabla-contenedor">
+        <table class="recepcion-tabla" role="table" aria-label="Reservas para la fecha seleccionada">
+          <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">Hora</th><th scope="col" role="columnheader">Código</th><th scope="col" role="columnheader">Mesa</th>
+            <th scope="col" role="columnheader">Cliente</th><th scope="col" role="columnheader">Personas</th><th scope="col" role="columnheader">Estado</th><th scope="col" role="columnheader">Acciones</th>
+          </tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row" th:each="reserva : ${reservas}">
+              <td role="cell" data-label="Hora"><span th:text="${#temporals.format(reserva.horaInicio, 'HH:mm')}">12:00</span>–<span th:text="${#temporals.format(reserva.horaFin, 'HH:mm')}">13:30</span></td>
+              <td role="cell" data-label="Código" class="codigo" th:text="${reserva.codigoUnico}">RES-001</td>
+              <td role="cell" data-label="Mesa"><strong th:text="${reserva.numeroMesa}">5</strong><span class="celda-secundaria" th:text="${reserva.ubicacion}">Terraza</span></td>
+              <td role="cell" data-label="Cliente"><strong th:text="${reserva.nombreCliente}">Ana Torres</strong><span class="celda-secundaria" th:text="${reserva.telefonoCliente}">310 555 0101</span></td>
+              <td role="cell" data-label="Personas" th:text="${reserva.personas}">4</td>
+              <td role="cell" data-label="Estado"><span class="recepcion-estado" th:classappend="${#strings.toLowerCase(reserva.estado.name())}" th:text="${reserva.estado}">PENDIENTE</span></td>
+              <td role="cell" data-label="Acciones"><a class="recepcion-detalle-link" th:href="@{/recepcion/reservas/{id}/detalle(id=${reserva.idReserva})}">Ver detalle</a></td>
+            </tr>
+            <tr role="row" class="recepcion-vacia" th:if="${#lists.isEmpty(reservas)}"><td role="cell" colspan="7">No hay reservas para los filtros seleccionados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

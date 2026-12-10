@@ -62,7 +62,9 @@
     const opcion = elegido && elegido.closest("[data-mesa]");
     for (const fila of panel.querySelectorAll("[data-panel-mesa]")) fila.hidden = !opcion;
     vacio.hidden = Boolean(opcion);
+    if (continuar) continuar.disabled = !opcion;
     if (continuar) continuar.textContent = opcion ? "Continuar con Mesa " + opcion.dataset.numero : "Continuar con la mesa seleccionada";
+
     if (!opcion) { anuncio.textContent = ""; return; }
     const capacidad = Number(opcion.dataset.capacidad);
     panel.querySelector("[data-campo=numero]").textContent = opcion.dataset.numero;

@@ -3,3 +3,7 @@
 # Los espacios finales en Markdown pueden representar saltos de línea.
 *.md whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 *.MD whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Los scripts ejecutados por Linux deben conservar LF incluso con core.autocrlf=true en Windows.
+*.sh text eol=lf
+mvnw text eol=lf

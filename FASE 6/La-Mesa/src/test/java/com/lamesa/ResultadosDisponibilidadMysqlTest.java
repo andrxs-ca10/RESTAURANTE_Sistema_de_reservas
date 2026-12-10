@@ -124,6 +124,7 @@ class ResultadosDisponibilidadMysqlTest {
                 "name=\"fecha\" value=\"2030-01-16\"", "name=\"horaInicio\" value=\"13:00\"", "name=\"horaFin\" value=\"14:00\"",
                 "name=\"personas\" value=\"2\"", "Continuar con la mesa seleccionada")
             .contains("name=\"idMesa\" form=\"form-continuar\" required value=\"" + id + "\"");
+
         // El único POST es el cierre de sesión del fragmento compartido de navegación.
         assertThat(pagina.split("method=\"post\"", -1)).hasSize(2);
         assertThat(pagina).contains("action=\"/logout\" method=\"post\"");
