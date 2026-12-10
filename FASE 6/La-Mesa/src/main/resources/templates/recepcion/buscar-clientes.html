@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar clientes · La Mesa</title>
+  <link rel="stylesheet" th:href="@{/css/la-mesa.css}">
+  <link rel="stylesheet" th:href="@{/css/busqueda-clientes.css}">
+  <script defer th:src="@{/js/iam.js}"></script>
+</head>
+<body>
+<a class="salto" href="#principal">Saltar al contenido</a>
+<header th:replace="~{fragments/iam :: navegacion}"></header>
+<main id="principal" class="contenido pagina-busqueda-clientes">
+  <p class="ruta"><a th:href="@{/panel}">Mi portal</a> / Clientes</p>
+  <h1>Buscar clientes</h1>
+  <p class="descripcion">Busca por un criterio para encontrar los datos básicos del cliente.</p>
+
+  <section class="tarjeta" aria-labelledby="titulo-busqueda">
+    <h2 id="titulo-busqueda">Criterios de búsqueda</h2>
+    <form th:action="@{/recepcion/clientes}" th:object="${busqueda}" method="get" class="formulario-busqueda">
+      <div class="campo">
+        <label for="criterio">Buscar por</label>
+        <select id="criterio" th:field="*{criterio}" required
+                th:attr="aria-invalid=${#fields.hasErrors('criterio')}, aria-describedby=${#fields.hasErrors('criterio') ? 'criterio-error' : null}">
+          <option value="">Selecciona un criterio</option>
+          <option th:each="opcion : ${criterios}" th:value="${opcion}" th:text="${opcion}"></option>
+        </select>
+        <small id="criterio-error" class="error-campo" th:if="${#fields.hasErrors('criterio')}" th:errors="*{criterio}"></small>
+      </div>
+      <div class="campo">
+        <label for="texto">Nombre, teléfono o correo</label>
+        <input id="texto" type="search" th:field="*{texto}" maxlength="120" autocomplete="off" required
+               th:attr="aria-invalid=${#fields.hasErrors('texto')}, aria-describedby=${#fields.hasErrors('texto') ? 'texto-error' : null}">
+        <small id="texto-error" class="error-campo" th:if="${#fields.hasErrors('texto')}" th:errors="*{texto}"></small>
+      </div>
+      <button type="submit">Buscar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta resultados-clientes" aria-labelledby="titulo-resultados" th:if="${busquedaRealizada}">
+    <h2 id="titulo-resultados">Resultados</h2>
+    <p class="vacio" role="status" th:if="${sinResultados}">No encontramos clientes con ese criterio.</p>
+    <div class="tabla-contenedor" role="region" aria-label="Resultados de clientes" tabindex="0"
+         th:if="${!#lists.isEmpty(resultados)}">
+      <table class="tabla">
+        <caption class="solo-lectores">Coincidencias de clientes</caption>
+        <thead><tr><th scope="col">Nombre</th><th scope="col">Teléfono</th><th scope="col">Correo</th><th scope="col">Estado</th><th scope="col"><span class="solo-lectores">Acciones</span></th></tr></thead>
+        <tbody>
+        <tr th:each="cliente : ${resultados}">
+          <td data-label="Nombre"><span class="etiqueta-movil">Nombre: </span><span th:text="${cliente.nombre}"></span></td>
+          <td data-label="Teléfono"><span class="etiqueta-movil">Teléfono: </span><span th:text="${cliente.telefono}"></span></td>
+          <td data-label="Correo"><span class="etiqueta-movil">Correo: </span><span th:text="${cliente.correo}"></span></td>
+          <td data-label="Estado"><span class="etiqueta-movil">Estado: </span><span th:text="${cliente.estado}"></span></td>
+          <td data-label="Acciones"><a class="boton secundario" th:href="@{/recepcion/clientes/{id}/detalle(id=${cliente.idCliente})}">Ver detalle</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>
