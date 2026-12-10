@@ -17,7 +17,7 @@
       <h1>Mis reservas</h1>
       <p class="cliente-descripcion">Historial de tus reservas, de la más reciente a la más antigua. Las reservas canceladas o finalizadas se conservan en el historial.</p>
     </div>
-    <a class="boton" th:href="@{/disponibilidad}">Nueva reserva</a>
+    <a class="boton" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Nueva reserva</a>
   </div>
 
   <section class="tarjeta" th:if="${!reservas.isEmpty()}">
@@ -43,7 +43,7 @@
   <section class="tarjeta cliente-vacio" th:if="${reservas.isEmpty()}">
     <h2>Aún no tienes reservas</h2>
     <p>Cuando registres una reserva aparecerá aquí con su código y estado.</p>
-    <a class="boton" th:href="@{/disponibilidad}">Buscar mesa</a>
+    <a class="boton" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Buscar mesa</a>
   </section>
 </main>
 </body>

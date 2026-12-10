@@ -55,12 +55,14 @@
   if (!panel) return;
   const anuncio = panel.querySelector("[data-panel-anuncio]");
   const vacio = panel.querySelector("[data-panel-vacio]");
+  const continuar = panel.querySelector("[data-continuar]");
 
   function actualizarPanel() {
     const elegido = grupo.querySelector(".mesa-radio:checked");
     const opcion = elegido && elegido.closest("[data-mesa]");
     for (const fila of panel.querySelectorAll("[data-panel-mesa]")) fila.hidden = !opcion;
     vacio.hidden = Boolean(opcion);
+    if (continuar) continuar.disabled = !opcion;
     if (!opcion) { anuncio.textContent = ""; return; }
     const capacidad = Number(opcion.dataset.capacidad);
     panel.querySelector("[data-campo=numero]").textContent = opcion.dataset.numero;

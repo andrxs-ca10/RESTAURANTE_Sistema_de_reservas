@@ -203,7 +203,7 @@ class RecepcionMysqlTest {
         long id = reserva(mesa(4), "13:00", "14:00", 2, EstadoReserva.CANCELADA);
 
         mvc.perform(post("/recepcion/reservas/{id}/confirmar", id).with(recepcionista()).with(csrf()))
-            .andExpect(status().is3xxRedirection());
+            .andExpect(status().isConflict());
 
         assertThat(estado(id)).isEqualTo("CANCELADA");
     }
@@ -230,7 +230,7 @@ class RecepcionMysqlTest {
 
         var respuesta = mvc.perform(post("/recepcion/reservas/{id}/reubicar", id).with(recepcionista()).with(csrf())
                 .param("idMesa", Integer.toString(insuficiente)))
-            .andExpect(status().isServiceUnavailable()).andReturn();
+            .andExpect(status().isConflict()).andReturn();
 
         assertThat(mesaDe(id)).isEqualTo(original);
         assertThat(respuesta.getResponse().getContentAsString()).doesNotContain("SQLException", "45000", "RN-02", "sp_validar_reserva");
@@ -245,7 +245,7 @@ class RecepcionMysqlTest {
 
         var respuesta = mvc.perform(post("/recepcion/reservas/{id}/reubicar", id).with(recepcionista()).with(csrf())
                 .param("idMesa", Integer.toString(ocupada)))
-            .andExpect(status().isServiceUnavailable()).andReturn();
+            .andExpect(status().isConflict()).andReturn();
 
         assertThat(mesaDe(id)).isEqualTo(original);
         assertThat(respuesta.getResponse().getContentAsString()).doesNotContain("SQLException", "45000", "RN-01", "sp_validar_reserva");
@@ -258,9 +258,7 @@ class RecepcionMysqlTest {
 
         mvc.perform(post("/recepcion/reservas/{id}/reubicar", id).with(recepcionista()).with(csrf())
                 .param("idMesa", Integer.toString(mesa(4))))
-            .andExpect(status().isOk())
-            .andExpect(view().name("recepcion/detalle"))
-            .andExpect(model().attributeHasErrors("reubicacion"));
+            .andExpect(status().isConflict());
 
         assertThat(mesaDe(id)).isEqualTo(original);
     }
@@ -302,8 +300,59 @@ class RecepcionMysqlTest {
     void identificadoresFueraDelIntSqlSeRechazanAntesDeMutar() throws Exception {
         int totalAntes = jdbc.queryForObject("SELECT COUNT(*) FROM reservas", Integer.class);
         mvc.perform(post("/recepcion/reservas/2147483648/confirmar").with(recepcionista()).with(csrf()))
-            .andExpect(status().is3xxRedirection());
+            .andExpect(status().isBadRequest());
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reservas", Integer.class)).isEqualTo(totalAntes);
+    }
+
+    @Test
+    void entradaDeRecepcionMuestraElPanelReal() throws Exception {
+        mvc.perform(get("/recepcion").with(recepcionista()).param("fecha", FECHA.toString()))
+            .andExpect(status().isOk()).andExpect(view().name("recepcion/panel"));
+    }
+
+    @Test
+    void lecturaDeDetalleNoExigePermisoDeConsultaDeDisponibilidad() throws Exception {
+        long id = reserva(mesa(4), "13:00", "14:00", 2, EstadoReserva.PENDIENTE);
+        mvc.perform(get("/recepcion/reservas/{id}/detalle", id).with(user("solo-lectura")
+                .authorities(AuthorityUtils.createAuthorityList("ROLE_RECEPCIONISTA", "VER_PANEL_RESERVAS"))))
+            .andExpect(status().isOk()).andExpect(model().attribute("puedeGestionar", false))
+            .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("action=\"/recepcion/reservas/" + id + "/confirmar\""))));
+    }
+
+    @Test
+    void gestionSinConsultaPuedeLeerDetalleSinRelajarLaGuardiaDeDisponibilidad() throws Exception {
+        long id = reserva(mesa(4), "13:00", "14:00", 2, EstadoReserva.PENDIENTE);
+        mvc.perform(get("/recepcion/reservas/{id}/detalle", id).with(user("gestion")
+                .authorities(AuthorityUtils.createAuthorityList("ROLE_RECEPCIONISTA", "VER_PANEL_RESERVAS", "GESTIONAR_RESERVAS_TODAS"))))
+            .andExpect(status().isOk()).andExpect(model().attribute("puedeGestionar", true))
+            .andExpect(model().attributeExists("errorDisponibilidad"));
+    }
+
+    @Test
+    void permisosDeMesasYClientesNoExigenElPermisoIndependienteDelPanel() throws Exception {
+        mvc.perform(get("/recepcion/mesas").with(user("mesas")
+                .authorities(AuthorityUtils.createAuthorityList("ROLE_RECEPCIONISTA", "GESTIONAR_MESAS"))))
+            .andExpect(status().isOk());
+        mvc.perform(get("/recepcion/clientes").with(user("clientes")
+                .authorities(AuthorityUtils.createAuthorityList("ROLE_RECEPCIONISTA", "BUSCAR_CLIENTES"))))
+            .andExpect(status().isOk());
+        mvc.perform(get("/recepcion").with(user("mesas")
+                .authorities(AuthorityUtils.createAuthorityList("ROLE_RECEPCIONISTA", "GESTIONAR_MESAS"))))
+            .andExpect(status().isForbidden());
+        for (String ruta : java.util.List.of("/recepcion/mesas", "/recepcion/clientes")) {
+            mvc.perform(get(ruta).with(user("cliente")
+                    .authorities(AuthorityUtils.createAuthorityList("ROLE_CLIENTE", "GESTIONAR_MESAS", "BUSCAR_CLIENTES"))))
+                .andExpect(status().isForbidden());
+        }
+    }
+
+    @Test
+    void accionesSobreReservaInexistenteDevuelven404() throws Exception {
+        mvc.perform(post("/recepcion/reservas/2147483647/confirmar").with(recepcionista()).with(csrf()))
+            .andExpect(status().isNotFound());
+        mvc.perform(post("/recepcion/reservas/2147483647/reubicar").with(recepcionista()).with(csrf())
+                .param("idMesa", Integer.toString(mesa(4))))
+            .andExpect(status().isNotFound());
     }
 
     private String estado(long id) {

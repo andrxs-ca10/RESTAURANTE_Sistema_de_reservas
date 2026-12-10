@@ -116,10 +116,11 @@ class ResultadosDisponibilidadMysqlTest {
             .contains("Seleccionar una mesa no la reserva ni la bloquea");
     }
 
-    @Test void noEnlazaNiEnviaARutasInexistentesNiCreaFormulariosDeEscritura() throws Exception {
+    @Test void seleccionEnlazaAlFormularioRealB03SinEscribirUnaReserva() throws Exception {
         mesa(4, "Salon B02");
         String pagina = html(resultados(consulta("2").with(actor("CLIENTE"))));
-        assertThat(pagina).doesNotContain("/cliente/reservas", "Continuar con");
+        assertThat(pagina).contains("id=\"seleccion-reserva\"", "action=\"/cliente/reservas/nueva\" method=\"get\"",
+            "form=\"seleccion-reserva\"", "Continuar con la reserva");
         // El único POST es el cierre de sesión del fragmento compartido de navegación.
         assertThat(pagina.split("method=\"post\"", -1)).hasSize(2);
         assertThat(pagina).contains("action=\"/logout\" method=\"post\"");

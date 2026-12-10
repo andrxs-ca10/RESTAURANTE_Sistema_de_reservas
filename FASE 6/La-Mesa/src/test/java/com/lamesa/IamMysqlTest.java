@@ -70,6 +70,16 @@ class IamMysqlTest {
         throw new AssertionError("No llegó el correo local completo dentro del plazo");
     }
 
+    @Test @Transactional void loginEligeUnModuloPermitidoCuandoElClienteNoTieneAccesoAlPortalDeReservas() throws Exception {
+        var f=cliente();
+        int rol=jdbc.queryForObject("SELECT id_rol FROM roles WHERE nombre='CLIENTE'",Integer.class);
+        var seleccion=jdbc.queryForList("SELECT rp.id_permiso FROM roles_permisos rp JOIN permisos p ON p.id_permiso=rp.id_permiso WHERE rp.id_rol=? AND p.nombre<>'GESTIONAR_RESERVAS_PROPIAS'",Integer.class,rol);
+        comoAdmin(()->permisos.cambiarPermisos(rol,seleccion));
+        var sesion=login(f.getCorreo(),clave(),"/disponibilidad");
+        mvc.perform(get("/disponibilidad").session(sesion)).andExpect(status().isOk());
+        mvc.perform(get("/cliente").session(sesion)).andExpect(status().isForbidden());
+    }
+
     @Test @Transactional void registroAsignaSoloClienteYHashReal() throws Exception {
         var f=formulario();mvc.perform(post("/registro").with(csrf()).param("nombre",f.getNombre()).param("correo",f.getCorreo()).param("telefono",f.getTelefono()).param("contrasena",clave()).param("confirmacion",clave()).param("rol","ADMINISTRADOR").param("estado","INACTIVO"))
             .andExpect(status().isFound()).andExpect(redirectedUrl("/login?registro"));

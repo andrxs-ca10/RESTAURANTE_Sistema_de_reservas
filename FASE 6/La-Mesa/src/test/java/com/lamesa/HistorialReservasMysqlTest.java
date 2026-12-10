@@ -77,6 +77,7 @@ class HistorialReservasMysqlTest {
     @Autowired BCryptPasswordEncoder encoder;
     @Autowired Clock reloj;
     @Autowired ConsultaReservaService servicio;
+    @Autowired com.lamesa.service.PermisosService permisos;
     @MockitoSpyBean ConsultaReservaRepository consultas;
     MockMvc mvc;
     boolean fechaSqlControlada;
@@ -85,6 +86,23 @@ class HistorialReservasMysqlTest {
         @Bean @Primary Clock relojHistorialPruebas() {
             return Clock.fixed(Instant.parse("2030-01-15T20:00:00Z"), ZoneId.of("America/Bogota"));
         }
+    }
+
+    @Test
+    void clienteSinConsultaNoRecibeEnlacesDeBusquedaEnPortalNiHistorial() throws Exception {
+        int rol = jdbc.queryForObject("SELECT id_rol FROM roles WHERE nombre='CLIENTE'", Integer.class);
+        var seleccion = jdbc.queryForList("SELECT rp.id_permiso FROM roles_permisos rp JOIN permisos p ON p.id_permiso=rp.id_permiso WHERE rp.id_rol=? AND p.nombre<>'CONSULTAR_DISPONIBILIDAD'", Integer.class, rol);
+        var admin = new UsuarioAutenticado(usuarios.porCorreo("admin@restaurante.test").orElseThrow(), reloj);
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(admin, null, admin.getAuthorities()));
+        try { permisos.cambiarPermisos(rol, seleccion); }
+        finally { SecurityContextHolder.clearContext(); }
+        var cliente = cliente();
+        for (String ruta : List.of("/cliente", "/cliente/reservas")) {
+            var respuesta = mvc.perform(get(ruta).with(como(cliente))).andExpect(status().isOk()).andReturn();
+            assertThat(html(respuesta)).doesNotContain("href=\"/disponibilidad\"");
+        }
+        mvc.perform(get("/disponibilidad").with(como(cliente))).andExpect(status().isForbidden());
+        // La transacción externa de este test de lectura revierte los permisos; no se usa en las carreras HTTP.
     }
 
     record ClientePrueba(long id, String correo, String clave) {}
@@ -289,9 +307,9 @@ class HistorialReservasMysqlTest {
         mvc.perform(get("/cliente/reservas/{id}", ajena).with(como(propio))).andExpect(status().isNotFound());
     }
 
-    @Test void portalProvisionalDeRecepcionYAdministracionSeConserva() throws Exception {
+    @Test void recepcionUsaSuPanelRealYAdministracionConservaSuPortal() throws Exception {
         mvc.perform(get("/recepcion").with(como("recepcion@restaurante.test"))).andExpect(status().isOk())
-            .andExpect(view().name("auth/panel"));
+            .andExpect(view().name("recepcion/panel"));
         mvc.perform(get("/admin").with(como("admin@restaurante.test"))).andExpect(status().isOk())
             .andExpect(view().name("auth/panel"));
     }

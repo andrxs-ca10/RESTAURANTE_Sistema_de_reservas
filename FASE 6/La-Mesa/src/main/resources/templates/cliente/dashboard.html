@@ -30,7 +30,7 @@
     </th:block>
     <div th:if="${proxima == null}" class="cliente-vacio">
       <p>No tienes reservas próximas.</p>
-      <a class="boton" th:href="@{/disponibilidad}">Buscar mesa</a>
+      <a class="boton" th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Buscar mesa</a>
     </div>
   </section>
 

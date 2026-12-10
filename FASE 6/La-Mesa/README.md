@@ -6,7 +6,7 @@ En el repositorio oficial, abrir esta aplicación desde `FASE 6/La-Mesa`. La lí
 
 Para ejecutar una copia del avance sin las credenciales del autor, seguir [las instrucciones de entrega](docs/entrega-avance.md). El script `scripts/preparar-entorno.ps1` genera un .env nuevo solo cuando no existe; conserva las configuraciones privadas existentes.
 
-**Etapa 2 completada:** MySQL 8.4 en Docker, SQL original importado y probado, conexión JDBC y persistencia verificadas. **Etapa 3:** IAM funcional implementado, con cuatro pantallas públicas y variantes, paneles por rol, perfil y administración inicial. Los módulos operativos completos de reservas/recepción continúan en las siguientes etapas.
+**Avance integrado local:** disponibilidad, selección/creación, historial, recepción, mesas, búsqueda e IAM conectados. Regresión actual: **310 pruebas aprobadas**; B04/B17 siguen parciales. Consultar [estabilización y verificaciones](docs/estabilizacion-integracion-final.md), [auditoría de las 12 HU y 17 pantallas](docs/auditoria-cumplimiento-fases-1-5.md) y [preparación de entrega](docs/entrega-integracion-final.md). Modificación/cancelación, notificaciones, QR y SMTP externo siguen pendientes de integración. Los informes de etapas 2 y 3 se conservan como evidencia histórica.
 
 ## Abrir la aplicación
 

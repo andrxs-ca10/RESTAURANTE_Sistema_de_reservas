@@ -15,7 +15,9 @@
     <p class="recepcion-etiqueta">Recepción</p>
     <nav>
       <a class="activo" aria-current="page" th:href="@{/recepcion/reservas}">Reservas del día</a>
-      <a th:href="@{/recepcion}">Mi portal</a>
+      <a th:if="${accesosVista.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Gestión de mesas</a>
+      <a th:if="${accesosVista.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Buscar clientes</a>
+      <a th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Disponibilidad</a>
     </nav>
     <div class="recepcion-salida">
       <form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form>
@@ -28,6 +30,11 @@
       <form th:action="@{/logout}" method="post"><button class="secundario" type="submit">Cerrar sesión</button></form>
     </header>
     <main id="contenido" class="recepcion-contenido" tabindex="-1">
+      <nav class="recepcion-accesos" aria-label="Accesos de recepción">
+        <a th:if="${accesosVista.contains('GESTIONAR_MESAS')}" th:href="@{/recepcion/mesas}">Gestión de mesas</a>
+        <a th:if="${accesosVista.contains('BUSCAR_CLIENTES')}" th:href="@{/recepcion/clientes}">Buscar clientes</a>
+        <a th:if="${accesosVista.contains('CONSULTAR_DISPONIBILIDAD')}" th:href="@{/disponibilidad}">Disponibilidad</a>
+      </nav>
       <header class="recepcion-titulo">
         <div><p class="recepcion-etiqueta">Operación del salón</p><h1>Reservas del día</h1>
           <p class="recepcion-subtitulo" th:text="${#temporals.format(filtro.fecha, 'dd/MM/yyyy')} + ' · ordenadas por hora'">16/01/2030 · ordenadas por hora</p>
